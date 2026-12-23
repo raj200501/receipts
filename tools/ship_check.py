@@ -5391,9 +5391,10 @@ def g10(ctx: Context) -> str:
     """Claim integrity: make claimcheck and make freshness pass on README.md and REPORT.md.
 
     Freshness rebuilds the numbers registry and re-derives every derived artifact
-    (``receipts.report.derived``: the smoke summary and the E1 to E4 study artifacts,
-    D56 and D65), so a bound number is current only if its artifact is what its committed
-    script writes from the banked inputs; the limit allows one fresh derivation of each."""
+    (``receipts.report.derived``: the smoke summary, the E0 summaries and completeness
+    check, and the E1 to E4 study artifacts, D56, D65, and D89), so a bound number is
+    current only if its artifact is what its committed script writes from the banked
+    inputs; the limit allows one fresh derivation of each."""
     ctx.make("setup", 900)
     claim = ctx.make("claimcheck", 600)
     fresh = ctx.make("freshness", REDERIVE_ALL_TIMEOUT_S)

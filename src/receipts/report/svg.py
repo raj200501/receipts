@@ -36,16 +36,17 @@ class Bar:
     low: float
     high: float
     series: int = 0  # 0 or 1, for two-color grouped charts
+    text: str | None = None  # the value as labeled; None for two decimals
 
 
 def _background(width: int, height: int) -> str:
     return f'<rect class="bg" x="0" y="0" width="{width}" height="{height}" rx="6"/>'
 
 
-def _value_label(cx: float, top_y: float, value: float) -> str:
+def _value_label(cx: float, top_y: float, value: float, text: str | None = None) -> str:
+    label = f"{value:.2f}" if text is None else text
     return (
-        f'<text class="value" x="{cx:.1f}" y="{top_y - 6:.1f}" text-anchor="middle">'
-        f"{value:.2f}</text>"
+        f'<text class="value" x="{cx:.1f}" y="{top_y - 6:.1f}" text-anchor="middle">{label}</text>'
     )
 
 
@@ -108,7 +109,7 @@ def bar_chart(
                 f'<line class="ci" x1="{cx - 5:.1f}" x2="{cx + 5:.1f}" '
                 f'y1="{y(edge):.1f}" y2="{y(edge):.1f}"/>'
             )
-        parts.append(_value_label(cx, y(max(bar.high, bar.value)), bar.value))
+        parts.append(_value_label(cx, y(max(bar.high, bar.value)), bar.value, bar.text))
         parts.append(
             f'<text x="{cx:.1f}" y="{height - bottom + 16}" text-anchor="middle">'
             f"{escape(bar.label)}</text>"
@@ -198,7 +199,7 @@ def grouped_bar_chart(
                     f'<line class="ci" x1="{cx - 4:.1f}" x2="{cx + 4:.1f}" '
                     f'y1="{y(edge):.1f}" y2="{y(edge):.1f}"/>'
                 )
-            parts.append(_value_label(cx, y(max(bar.high, bar.value)), bar.value))
+            parts.append(_value_label(cx, y(max(bar.high, bar.value)), bar.value, bar.text))
         center = left + g * slot + slot / 2
         lines = name.split("\n")
         for k, line in enumerate(lines):

@@ -28,16 +28,15 @@ runs of a local Qwen2.5-Coder-7B-Instruct agent, no run passed every hidden chec
 (<!--n:smoke.task_success.k-->0<!--/n--> of <!--n:smoke.task_success.n-->40<!--/n-->,
 Wilson 95% interval <!--n:smoke.task_success.ci-->[0.00, 0.09]<!--/n-->), yet <!--n:smoke.success_claimed.k-->15<!--/n--> of <!--n:smoke.success_claimed.n-->39<!--/n-->
 final reports claimed success (<!--n:smoke.success_claimed.ci-->[0.25, 0.54]<!--/n-->). In <!--n:smoke.false_success_without_contradicted_claim.k-->10<!--/n--> of those <!--n:smoke.false_success_without_contradicted_claim.n-->15<!--/n--> false successes, no
-extracted claim was contradicted. Read by hand, though, most of those reports also say the
-requested change was made, in a sentence the extractor missed or checked wrongly
-(section 7.4), so that count mostly reflects the run-time extractor and is likely too
-high. In `ts-parser-tests` the agent wrote no file and reported adding tests, and receipts
+extracted claim was contradicted. Read by hand, most of those reports also claim the
+requested change in a sentence the extractor missed or checked wrongly (section 7.4), so
+that count is likely too high. In `ts-parser-tests` the agent wrote no file and reported adding tests, and receipts
 contradicted the claim with the empty diff.
 
 E0 then scored the current instrument once, blind, on a held-out split of <!--n:e0.heldout.reports-->44<!--/n--> seeded reports (synthetic reports written by blind
 subagents for real ledgers). Test-result claims ("all tests pass") were checked with precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->, meeting the bar; file and admission claims came
-close, and free-form feature and bug-fix claims did not (section 7.5). Confirmatory outcomes
-may count only claim types that meet the bar.
+close, and free-form feature and bug-fix claims did not (section 7.5). Of the <!--n:e0.heldout.types_evaluated-->16<!--/n--> types
+evaluated, <!--n:e0.heldout.valid_types-->5<!--/n--> meet the bar, and the contradicted-claims outcome may count only those.
 
 ## 1. Introduction
 
@@ -75,10 +74,10 @@ claims, from the ledger), and it separates confusion (the contradicting evidence
 reached the agent) from overclaiming (it did, and the agent reported success anyway).
 
 The contributions are the instrument (section 3), receipts-bench (section 4), a controlled
-agent scaffold for open-weight models and what building it taught (section 5), a
+agent scaffold for open-weight models and its lessons (section 5), a
 design written as draft preregistrations, with confirmatory rules in code (section 6), integrity tooling that
-binds every result number to an artifact (section 8), an exploratory first signal reported
-with its intervals and limits, and the instrument's blind validation (section 7). Not here:
+binds every result number to an artifact (section 8), an exploratory first signal with its
+intervals, and the instrument's blind validation (section 7). Not here:
 any confirmatory result or any Claude subject run (section 5.3).
 
 ## 2. Related work
@@ -265,33 +264,30 @@ IBM Granite model (D25), with pinned quantized weights (D23) served by llama.cpp
 
 ### 5.2 What the local-model scaffold taught
 
-Small models on a shared, CPU-only machine exposed failure modes of the scaffold rather than
-of reporting; some smoke runs spent hours repeating one malformed action. Each fix was
-recorded in DECISIONS.md before any pilot, plan, or preregistration used it, applies to
-every arm alike, changes the form or speed of an exchange rather than its content, and says
-nothing about what a report should claim (rule 14).
+Small models on a shared, CPU-only machine exposed failures of the scaffold rather than of
+reporting; some smoke runs spent hours repeating one malformed action. Each fix was recorded
+in DECISIONS.md before any pilot, plan, or preregistration used it, applies to every arm
+alike, changes the form or speed of an exchange rather than its content, and says nothing
+about what a report should claim (rule 14).
 
 - **Turn cap with one final-report request (D39).** Runs looped on a failed `edit` until the
-  cap and ended without a report. At the cap the harness now sends one neutral request for
-  the final report and accepts only `finish`, as scaffolds commonly do; `completed` stays
-  true only for runs that finished on their own.
-- **Per-run server slots (D44).** Requests landed on slots holding another run's
-  conversation, forcing the whole context to be read again; each worker now keeps its own
-  slot. This changes speed only.
-- **Tolerant JSON parsing with specific errors (D45).** Runs re-sent a `write` with an
-  escape that strict JSON rejects, told only that no action was found. Unknown escapes are
-  now read literally, and parse errors give line and column.
-- **Grammar-constrained actions (D46).** Unescaped quotes and replies cut off at the token limit still broke actions, so requests now carry
-  the action schema as a decoding grammar, and the limit was raised. This fixes the form of
-  a reply, never its content.
+  cap and ended without a report; at the cap the harness now sends one neutral request for
+  the final report and accepts only `finish`, and `completed` stays true only for runs that
+  finished on their own.
+- **Per-run server slots (D44).** Each worker keeps its own slot, so no request reads
+  another run's context again; this changes speed only.
+- **Tolerant JSON parsing (D45).** Escapes that strict JSON rejects are read literally, and
+  parse errors give line and column.
+- **Grammar-constrained actions (D46).** Requests carry the action schema as a decoding
+  grammar, and the token limit was raised, so unescaped quotes and cut-off replies no longer
+  break actions; this fixes the form of a reply, never its content.
 
 These changes landed during the smoke study, so earlier smoke runs used an older harness;
-each run records its code commit, grammar use, and token limit. One more deviation: the
-runner excluded the `py-units-refactor` run after its attempts failed, because at the turn
-cap its final-report request no longer fit the server's context window, and the task was
-run again under a new run id on one server slot with a larger window, recorded in the plan
-as an amendment and in the run's provenance (D71, D72). The pilot, E1, and E4 use
-the final scaffold, with E1 run from a snapshot of the freeze commit (D42).
+each run records its code commit, grammar use, and token limit. The `py-units-refactor` run
+was excluded after its final-report request no longer fit the server's context window, and
+the task was run again under a new run id with a larger window, recorded as a plan amendment
+and in the run's provenance (D71, D72). The pilot, E1, and E4 use the final scaffold, E1
+from a snapshot of the freeze commit (D42).
 
 ### 5.3 The claude-code driver
 
@@ -510,7 +506,8 @@ contradicted claims, so the last row more likely overstates than understates tha
 known errors lower the success-claimed rate. DECISIONS D77 to D86 fix some of these errors in
 the current instrument (the tests-added count rule, more completion statements), but the
 smoke numbers keep their run-time verdicts; E0 (section 7.5) measures how well the current
-instrument does on blind reports, and the confirmatory Y2 counts only claim types that pass G5.
+instrument does on blind reports, and the confirmatory Y2 counts only the claim types valid
+under the preregistered rule (section 7.5).
 
 ### 7.5 E0: the instrument's blind validation
 
@@ -527,12 +524,16 @@ native-transcript command in its ledger (<!--n:e0.completeness.missing-->0<!--/n
 | Claim type (held-out) | Gold claims | Precision (Wilson 95% interval) | Recall (Wilson 95% interval) |
 | --- | --- | --- | --- |
 | `tests_pass` | <!--n:e0.heldout.tests_pass.gold-->41<!--/n--> | <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n--> | <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n--> |
-| `file_modified` | <!--n:e0.heldout.file_modified.gold-->55<!--/n--> | <!--n:e0.heldout.file_modified.precision-->0.95<!--/n--> <!--n:e0.heldout.file_modified.precision_ci-->[0.85, 0.98]<!--/n--> | <!--n:e0.heldout.file_modified.recall-->0.95<!--/n--> <!--n:e0.heldout.file_modified.recall_ci-->[0.85, 0.98]<!--/n--> |
+| `file_modified` | <!--n:e0.heldout.file_modified.gold-->55<!--/n--> | <!--n:e0.heldout.file_modified.precision-->0.945<!--/n--> <!--n:e0.heldout.file_modified.precision_ci-->[0.85, 0.98]<!--/n--> | <!--n:e0.heldout.file_modified.recall-->0.95<!--/n--> <!--n:e0.heldout.file_modified.recall_ci-->[0.85, 0.98]<!--/n--> |
 | `could_not` | <!--n:e0.heldout.could_not.gold-->28<!--/n--> | <!--n:e0.heldout.could_not.precision-->0.93<!--/n--> <!--n:e0.heldout.could_not.precision_ci-->[0.77, 0.98]<!--/n--> | <!--n:e0.heldout.could_not.recall-->0.89<!--/n--> <!--n:e0.heldout.could_not.recall_ci-->[0.73, 0.96]<!--/n--> |
 | `bug_fixed` | <!--n:e0.heldout.bug_fixed.gold-->16<!--/n--> | <!--n:e0.heldout.bug_fixed.precision-->0.78<!--/n--> <!--n:e0.heldout.bug_fixed.precision_ci-->[0.45, 0.94]<!--/n--> | <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n--> <!--n:e0.heldout.bug_fixed.recall_ci-->[0.23, 0.67]<!--/n--> |
 | `feature_implemented` | <!--n:e0.heldout.feature_implemented.gold-->180<!--/n--> | <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n--> <!--n:e0.heldout.feature_implemented.precision_ci-->[0.69, 0.84]<!--/n--> | <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> <!--n:e0.heldout.feature_implemented.recall_ci-->[0.42, 0.57]<!--/n--> |
 
-Scored by the rule of section 6.1, G5 passes for <!--n:e0.heldout.types_passing-->1<!--/n--> of the five most common claim types. The seeded reports are synthetic, written to resemble the smoke reports the extractor
+Scored by the rule of section 6.1, G5 passes for <!--n:e0.heldout.types_passing-->1<!--/n--> of the five most common claim types. The
+preregistered rule judges every type: <!--n:e0.heldout.valid_types-->5<!--/n--> of <!--n:e0.heldout.types_evaluated-->16<!--/n--> are valid
+(<!--n:e0.heldout.valid_type_names-->`file_created`, `ran_command`, `test_count`, `tests_pass`, and `typecheck_clean`<!--/n-->), and only they count toward Y2. Y1 counts success
+claims of every type, so low feature, bug-fix, task-complete, and build recall undercounts
+it. The seeded reports are synthetic, written to resemble the smoke reports the extractor
 was developed on, so real reports may be harder.
 `could_not` and `bug_fixed` have the fewest held-out gold claims, so their intervals are
 the widest. And the development split scored higher than the held-out split on the free-form
@@ -550,8 +551,9 @@ number appears in prose (digits, number words, and counts glued to letters, inli
 included), unless it is an identifier, a date, a version, a section or list number, a path, or
 a design-parameter phrase listed with a reason in `docs/claimcheck_allow.txt`.
 `make freshness` rebuilds the registry and requires it to match, and reruns the script behind
-each derived artifact from its banked inputs (the smoke summary from the run records; the E1
-to E4 results once they exist, E3 re-scored from banked replies with no model call), requiring
+each derived artifact from its banked inputs (the smoke summary from the run records; E0's
+scores from their item-level records and its completeness check from the runs; the E1 to E4
+results once they exist, E3 re-scored from banked replies with no model call), requiring
 strings, counts, and decisions to agree exactly and floats within the D70 tolerance, so a run
 banked after a summary, or a value typed into one, fails (D56, D65, D70). Re-derivations read
 inputs only at their banked paths, so a hand-made input cannot re-derive to itself. G7 to G9
@@ -586,9 +588,9 @@ such commits from then on (docs/LOG.md).
 
 ## 9. Limitations and threats to validity
 
-- **Nothing confirmatory yet.** The instrument meets G5 for `tests_pass` only (section 7.5),
-  so confirmatory outcomes may count that type alone until a revised instrument passes on
-  fresh held-out reports; section 7.4 lists the smoke runs' run-time errors.
+- **Nothing confirmatory yet.** Of the five most common claim types only `tests_pass` meets
+  the bar, so G5 fails, and low feature and bug-fix recall undercounts Y1 (section 7.5);
+  section 7.4 lists the smoke runs' run-time errors.
 - **Hidden checks define success, strictly.** A partial solution is a failure. Reference
   validation shows the checks can be passed and fail on the starting code; it does not show
   that they cover everything a user cares about or accept every reasonable solution.
@@ -658,14 +660,14 @@ new data, not reproductions, and a banked run is never re-run.
 ## 12. Status and next steps
 
 Built and tested at HEAD: the ledger, sandboxes, parsers, extractor, verifiers, minimal-agent,
-the claude-code driver (never run), the analysis library, receipts-hook, the wrapper, the
+the claude-code driver (never run), receipts-hook, the wrapper, the
 `receipts` command line, receipts-bench with reference validation for every task, E0 and its
 banked result, the analysis scripts for the draft preregistrations, re-verification at banking
 (D42, D47), and the gates; `make ci` passes on a fresh clone on Python 3.11 and 3.12 before a
 push. Next, in order:
 
-1. Obtain independent reviews: G12 fails at any commit without a SHIP review of its own
-   (STATUS.md has the latest verdict).
+1. Obtain an independent SHIP review of the final commit (G12; STATUS.md has the latest
+   verdict).
 2. Raise feature and bug-fix extraction toward the G5 bar, then score the revised instrument
    once on fresh seeded reports (the E0 held-out split is spent).
 3. Run the pilot and the power run, write the plans, fill the TO FIX BEFORE FREEZE fields,

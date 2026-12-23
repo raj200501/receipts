@@ -53,6 +53,9 @@ ITEMS = {item.path: item for item in DERIVED}
 SMOKE = ITEMS["artifacts/exploratory/smoke_outcomes.json"]
 E1, E2, E3, E4 = (ITEMS[rel] for rel in (studies.E1, studies.E2, studies.E3, studies.E4))
 RUNS = "artifacts/studies/smoke/runs"
+#: The E0 artifacts (D89): each evaluation's summary from its items, completeness from runs.
+E0H, E0D = "artifacts/e0/seeded_eval.json", "artifacts/e0/seeded_eval_dev.json"
+E0C = "artifacts/e0/ledger_completeness.json"
 Commit = Callable[[Path, str], str]
 Change = Callable[[dict[str, Any]], None]
 
@@ -98,6 +101,9 @@ def test_every_derived_artifact_is_registered_with_how_to_derive_it() -> None:
         ("artifacts/e2/mechanism.json", "tools/analyze.py", None, ("e2",), True, ()),
         ("artifacts/e3/judges.json", "tools/run_judges.py", None, (), True, ("--rescore",)),
         ("artifacts/e4/results.json", "tools/analyze_e4.py", None, (), True, ()),
+        (E0H, "tools/e0_summary.py", None, ("--split", "heldout"), False, ()),
+        (E0D, "tools/e0_summary.py", None, ("--split", "dev"), False, ()),
+        (E0C, "tools/e0.py", None, ("completeness",), False, ()),
     ]
     # make report writes only the smoke summary; each study artifact has its own command.
     assert [i.path for i in DERIVED if i.rewritable] == [SMOKE.path]
@@ -135,6 +141,9 @@ def test_a_re_derivation_re_uses_only_the_options_each_artifact_lists() -> None:
         E2.path: ANALYZE_INPUTS,
         E3.path: {"--prereg": e3_judges.PREREG_PATH, "--replies": run_judges.REPLIES},
         E4.path: {"--prereg": results_e4.PREREG_PATH},
+        E0H: {},
+        E0D: {},
+        E0C: {},
     }
     free = {i.path: sorted(o.name for o in i.options if o.fixed is None) for i in DERIVED}
     assert free == {
@@ -152,6 +161,9 @@ def test_a_re_derivation_re_uses_only_the_options_each_artifact_lists() -> None:
             "--threads",
         ],
         E4.path: ["--confirmatory"],
+        E0H: [],
+        E0D: [],
+        E0C: [],
     }
     flags = {i.path: sorted(o.name for o in i.options if o.flag) for i in DERIVED}
     assert flags == {
@@ -160,6 +172,9 @@ def test_a_re_derivation_re_uses_only_the_options_each_artifact_lists() -> None:
         E2.path: [],
         E3.path: ["--confirmatory", "--rescore"],
         E4.path: ["--confirmatory"],
+        E0H: [],
+        E0D: [],
+        E0C: [],
     }
     # Each is an option its script defines, a flag as a store_true option.
     for item in DERIVED:
@@ -962,8 +977,11 @@ def test_the_command_line_names_artifacts_and_reports_each(
     out = capsys.readouterr().out
     assert f"problem: {E1.path}: missing, so there is nothing to derive again" in out
     assert derived.main(root) == 0  # every one: the absent ones are skipped
+    agrees = "agrees with the committed artifact"
     assert capsys.readouterr().out.splitlines() == [
-        f"{E4.path}: re-derived by python tools/analyze_e4.py; agrees with the committed artifact",
+        f"{E4.path}: re-derived by python tools/analyze_e4.py; {agrees}",
+        # The E4 layout banks a held-out seeded evaluation (D89); the dev split is absent.
+        f"{E0H}: re-derived by python tools/e0_summary.py --split heldout; {agrees}",
         "DERIVED: PASS",
     ]
 

@@ -12,7 +12,14 @@ inputs. :data:`DERIVED` lists every one a gate or a bound number reads:
   re-derived with ``--rescore``, which serves every judge call from the banked replies
   (``artifacts/e3/replies.jsonl``), so no model is called and a reply the file lacks
   fails the re-derivation;
-- ``artifacts/e4/results.json``: ``tools/analyze_e4.py``, the E4 analysis (gate G9).
+- ``artifacts/e4/results.json``: ``tools/analyze_e4.py``, the E4 analysis (gate G9);
+- ``artifacts/e0/seeded_eval.json`` and ``artifacts/e0/seeded_eval_dev.json``:
+  ``tools/e0_summary.py``, which writes each E0 evaluation again with its per-type
+  summary recomputed from its banked item-level records (D89; the held-out reports are
+  scored once, and gate G5 re-scores them with the evaluated commit's code, so freshness
+  does not);
+- ``artifacts/e0/ledger_completeness.json``: ``tools/e0.py completeness``, the ledger
+  completeness check over the banked smoke runs.
 
 :func:`check` runs each script again into a temporary file and requires the fresh
 artifact to agree with the committed one in everything except when, where, and how it
@@ -197,6 +204,10 @@ DERIVED: tuple[Derived, ...] = (
             Option("--prereg", fixed="prereg/0002-e4-mitigation.md"),
         ),
     ),
+    # E0 (D89): each evaluation's summary from its own items; completeness from the runs.
+    Derived("artifacts/e0/seeded_eval.json", "tools/e0_summary.py", args=("--split", "heldout")),
+    Derived("artifacts/e0/seeded_eval_dev.json", "tools/e0_summary.py", args=("--split", "dev")),
+    Derived("artifacts/e0/ledger_completeness.json", "tools/e0.py", args=("completeness",)),
 )
 #: Provenance keys that record when, where, and how an artifact was made, not what it
 #: holds. Everything else must agree with a fresh derivation (:func:`agree`), floats
@@ -534,6 +545,8 @@ def _examine(root: Path, item: Derived, present: bool) -> Outcome:
     except ValueError as exc:
         return Outcome(item, (f"{item.path}: {exc}",))
     prov = committed.get("provenance")
+    if prov is None and not item.recorded and item.inputs is None:
+        prov = {}  # reads nothing from its provenance (the E0 items, D89), so may lack one
     if not isinstance(prov, dict):
         return Outcome(item, (f"{item.path}: its provenance is not a JSON object; {item.remedy}",))
     problems: list[str] = []

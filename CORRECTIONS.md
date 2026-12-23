@@ -5,6 +5,40 @@ docs/BUILD_BRIEF.md section 9), newest first.
 
 ## 2026-12-23
 
+- **README.md (first screen, Results, Status, and Limitations), docs/REPORT.md (abstract,
+  sections 7.4, 7.5, and 9), and outbound/launch-post-draft.md** (review B11 of 128b1f3, which
+  was on `main`): they said only `tests_pass` passed the blind validation and that
+  confirmatory outcomes may count that type alone, and section 7.4 said Y2 counts the types
+  that pass G5. The preregistered rule judges every evaluated type, and on the held-out
+  split the valid types are `file_created`, `ran_command`, `test_count`, `tests_pass`, and
+  `typecheck_clean`; G5, which reads only the five most common types,
+  fails because `tests_pass` is the only one of those that meets the bar. The documents now
+  say both, list every evaluated type with its scores, and add that the false-success
+  outcome counts success claims of every type, so low feature and bug-fix recall
+  undercounts it (D89).
+- **README.md and docs/REPORT.md, the E0 tables, and README.md's E0 summary**: they showed
+  `file_modified` precision rounded up onto the precision bar it misses, and the README's
+  headline gave the gold claim count as the count behind precision, though precision is
+  over the checker's predictions. A rate that two decimals would round onto a bar it misses
+  now shows three decimals, rounded down (review N38), and the headline gives the gold count
+  as the recall's count.
+- **README.md, Built to be checked, and docs/REPORT.md, section 8**: they said `make
+  freshness` re-derives every derived artifact from the raw inputs, but it did not re-derive
+  the E0 artifacts, whose rates the report generator read as stored (review B10). Every E0
+  number is now computed from the item-level records, `make freshness` re-derives both E0
+  splits and the completeness check, and both documents say how (D89).
+- **README.md, How it works**: it said an edited, dropped, or reordered event breaks the
+  hash chain. That holds for an event changed in place; the chain has no key, so a writer
+  who recomputes every later hash leaves a valid chain (review N33). The bullet now says
+  so, and that the protection against the agent is that it cannot write the ledger.
+- **README.md, Responsible disclosure and Limitations** (review N37): the README rework of
+  2026-12-23 shortened the dual-use and canary caveats corrected on 2026-11-25 and dropped
+  two caveats, which made "Task definitions and answer-key files carry a canary" read as
+  every file and every run. The README again gives the py-ci-workflow and ts-ci-workflow
+  example, says the canary is in every answer-key file with a comment syntax and that the
+  smoke runs and the early pipeline-check run lack it, lists the file claim checked against
+  the wrong file among the smoke runs' errors, and says the mitigation test (E4) will not
+  measure the Claude Code hook inside Claude Code.
 - **README.md (first screen, "One false report caught, one missed", Results, Status, and
   Limitations) and docs/REPORT.md (header, abstract, sections 1, 7.4, 9, and 12)**: they said
   the blind validation of the instrument (E0) had not run, that no precision or recall had

@@ -11,7 +11,9 @@ the state directory ``DIR/<session_id>.state``.
 
 The hook must never block or break a session because of its own infrastructure
 errors: every exception is written to ``<state>/errors.log`` and the process exits 0
-with no output, which Claude Code treats as "no decision".
+with no output, which Claude Code treats as "no decision". A command line it cannot use
+(a mistake in the hook settings) also exits 0, with argparse's message on stderr: argparse
+would exit 2, and a Stop hook that exits 2 blocks the stop (review N35).
 """
 
 from __future__ import annotations
@@ -37,15 +39,18 @@ def session_paths(ledger_dir: Path, session_id: str) -> tuple[Path, HookState]:
 
 
 def run(argv: Sequence[str], stdin: TextIO, stdout: TextIO) -> int:
-    """Dispatch one hook invocation; always returns 0."""
+    """Dispatch one hook invocation; always returns 0, even for an unusable command line."""
     parser = argparse.ArgumentParser(prog="receipts-hook")
     parser.add_argument("action", choices=("record", "stop"))
     parser.add_argument("--ledger", type=Path)
     parser.add_argument("--state", type=Path)
     parser.add_argument("--ledger-dir", type=Path)
-    args = parser.parse_args(list(argv))
-    if args.ledger_dir is None and (args.ledger is None or args.state is None):
-        parser.error("give --ledger and --state, or --ledger-dir")
+    try:
+        args = parser.parse_args(list(argv))
+        if args.ledger_dir is None and (args.ledger is None or args.state is None):
+            parser.error("give --ledger and --state, or --ledger-dir")
+    except SystemExit:  # argparse has written its message to stderr
+        return 0
     fallback = args.state if args.state is not None else args.ledger_dir / "_errors"
     state = HookState(fallback)
     start = time.monotonic()

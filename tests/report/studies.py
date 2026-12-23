@@ -186,7 +186,8 @@ def e4_study(root: Path) -> Path:
     by ``tools/analyze_e4.py`` with its preregistered settings."""
     new_repo(root)
     e4_fixtures.layout(root)
-    copy_tools(root, "analyze_e4.py")
+    # The layout banks a held-out seeded evaluation, which tools/e0_summary.py derives (D89).
+    copy_tools(root, "analyze_e4.py", "e0_summary.py")
     commit_all(root, "SYNTHETIC E4 rows, runs, plans, and preregistration")
     operator(root, "tools/analyze_e4.py")
     commit_all(root, "SYNTHETIC E4 results")

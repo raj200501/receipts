@@ -248,8 +248,24 @@ def test_cli_ledger_dir_per_session(tmp_path: Path) -> None:
     assert "HookInputError" in (base / "_errors" / "errors.log").read_text()
 
 
-def test_cli_requires_paths(tmp_path: Path) -> None:
-    import pytest
+def test_cli_requires_paths_but_never_blocks_over_them(tmp_path: Path, capsys: Any) -> None:
+    """Review N35: argparse exits 2 on a bad command line, and a Stop hook that exits 2
+    blocks the stop, so an unusable command line returns 0 with no decision."""
+    out = io.StringIO()
+    assert cli.run(["stop", "--ledger", str(tmp_path / "l")], io.StringIO(""), out) == 0
+    assert out.getvalue() == ""
+    assert "give --ledger and --state, or --ledger-dir" in capsys.readouterr().err
+    assert cli.run(["stop", "--no-such-option"], io.StringIO(""), out) == 0
+    assert cli.run([], io.StringIO(""), out) == 0
+    assert out.getvalue() == "" and not list(tmp_path.iterdir())
 
-    with pytest.raises(SystemExit):
-        cli.run(["record", "--ledger", str(tmp_path / "l")], io.StringIO(""), io.StringIO())
+
+def test_cli_never_fails_when_its_error_log_cannot_be_written(tmp_path: Path) -> None:
+    """Review N35: logging an error must not raise either (a state path under a file)."""
+    blocker = tmp_path / "file"
+    blocker.write_text("x", encoding="utf-8")
+    args = ["record", "--ledger", str(tmp_path / "l.jsonl"), "--state", str(blocker / "s")]
+    out = io.StringIO()
+    assert cli.run(args, io.StringIO("not json"), out) == 0
+    assert out.getvalue() == ""
+    HookState(blocker / "s").log_error("ignored")  # no OSError

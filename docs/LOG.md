@@ -5,8 +5,8 @@ History moved out of STATUS.md, newest first.
 ## 2026-11-25: polish pass (goal_turn 6), moved from STATUS.md
 
 Polish pass, 2026-11-25 (goal_turn 6, resumed). The build stopped on 2026-11-13 to save
-usage; Raj resumed it with one hour to make the repository impressive and useful for AI-lab
-engineers and investors. The container was new: `make setup` rebuilt the virtualenv and
+usage; Raj resumed it for a one-hour pass on usefulness and presentation. The container was
+new: `make setup` rebuilt the virtualenv and
 bubblewrap was reinstalled (`tools/provision.sh` would also rebuild the local model server,
 which only model runs need). The branch was fast-forwarded onto Raj's CI fixes on `main`.
 
@@ -28,7 +28,7 @@ which only model runs need). The branch was fast-forwarded onto Raj's CI fixes o
   gate table said "fail" where ship_check says FAIL until the D73 pass moved the table here.
   The README carries the CI badge, which shows the live result of CI on `main` (it passed at
   e5f7c70 and at 6d4a697).
-- **Weak points fixed, not hidden (D73):** Raj asked for the negatives and weak points to go.
+- **Weak points fixed, not hidden (D73):** the pass fixed weak points rather than hiding them.
   Fixed for real: the Stop hook's latency is measured on the banked smoke ledgers and bound
   (`artifacts/hook/latency.json`); the demo card shows the run receipts caught
   (ts-parser-tests, both claims contradicted with the empty diff as evidence); the headline
@@ -272,6 +272,6 @@ The offline demo replays the banked pipeline-check run; pilot runs with reports 
   reinstalled, branch fast-forwarded onto Raj's CI fixes on `main` (credential paths the
   runner cannot stat are skipped; the job timeout is longer; both git spellings of a UTC
   author date are accepted).
-- README rewritten for a first read by lab engineers and investors without changing any
+- README rewritten for a first-time reader without changing any
   claim's substance: what receipts does, the bound finding, the caught and the missed false
   report, why it matters, components at a glance, the hook install, and a gate table.

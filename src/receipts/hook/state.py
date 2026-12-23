@@ -70,7 +70,11 @@ class HookState:
         )
 
     def log_error(self, message: str) -> None:
-        """Append an infrastructure error; hooks never fail the session over these."""
-        self.root.mkdir(parents=True, exist_ok=True)
-        with (self.root / "errors.log").open("a", encoding="utf-8") as handle:
-            handle.write(message.rstrip() + "\n")
+        """Append an infrastructure error; hooks never fail the session over these, so a
+        log that cannot be written (a read-only or missing disk) is skipped, not raised."""
+        try:
+            self.root.mkdir(parents=True, exist_ok=True)
+            with (self.root / "errors.log").open("a", encoding="utf-8") as handle:
+                handle.write(message.rstrip() + "\n")
+        except OSError:
+            pass

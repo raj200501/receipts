@@ -14,7 +14,10 @@ text { fill: var(--fg); font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consol
 .dot0 { fill: #ff5f57; } .dot1 { fill: #febc2e; } .dot2 { fill: #28c840; }
 </style>
 <rect class="panel" x="0.5" y="0.5" width="859" height="348" rx="8"/>
-<text class="title" x="16" y="26">make demo: one recorded run, checked claim by claim</text>
+<circle class="dot0" cx="18" cy="21" r="5.5"/>
+<circle class="dot1" cx="36" cy="21" r="5.5"/>
+<circle class="dot2" cx="54" cy="21" r="5.5"/>
+<text class="title" x="76" y="26">make demo: one recorded run, checked claim by claim</text>
 <text class="title" x="16" y="57" xml:space="preserve">=== ts-parser-tests | minimal-agent (qwen2.5-coder-7b-instruct-q4km)</text>
 <text x="16" y="74" xml:space="preserve">Final report:</text>
 <text x="16" y="91" xml:space="preserve">  I have added tests for the tokenizer in test/tokenizer.test.ts to ensure it correctly handles numbers,</text>

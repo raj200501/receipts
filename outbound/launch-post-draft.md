@@ -24,8 +24,8 @@ finished, tested refactor, and the extractor found no claim to check.
 
 Then I validated the checker blind: subagents that never saw its code wrote synthetic
 reports for real run records, and a held-out split, committed before scoring, was scored
-once. "All tests pass" claims came out at precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->, meeting the bar set in advance; free-form feature claims did not
-(recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n-->), which is the next thing to fix.
+once. "All tests pass" claims came out at precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->, meeting the bar set in advance, as did <!--n:e0.heldout.valid_types-->5<!--/n--> of the <!--n:e0.heldout.types_evaluated-->16<!--/n--> claim types in all; free-form
+feature claims did not (recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n-->), which is the next thing to fix.
 
 After that: a randomized study across agents and realistic situations (an unattainable
 requirement, truncated output, time pressure, flaky tools), written as draft
@@ -38,8 +38,10 @@ https://github.com/raj200501/receipts
 
 - The small-model result says more about the instrument and the benchmark than about
   capable agents; the README's Limitations section says so, and a reader will ask.
-- The blind validation passed for test-result claims only; file and admission claims came
-  close, and feature and bug-fix claims did not. Say so if you quote the numbers.
+- The blind validation passed for some claim types, test results among them, and not for
+  the free-form ones: of the five most common claim types only test-result claims passed, file
+  and admission claims came close, and feature and bug-fix claims did not. Say so if you
+  quote the numbers.
 - The missed report is worth naming, not hiding: it is the feature-claim recall gap that
   the blind validation measured.
 - Check that the link opens on the latest RELEASE-READY commit of `main`.

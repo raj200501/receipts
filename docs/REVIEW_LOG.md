@@ -3,6 +3,57 @@
 Non-blocking issues raised by `make review`, with their status. Blocking
 issues are fixed before shipping and recorded here once resolved.
 
+## Review of 128b1f33a56386a77cbcef61ec455248202a6a3c (2026-12-23, reviewer subagent)
+
+Verdict: BLOCK on B10 and B11, both already on `main` when the review finished. Its fast
+ship check in a clean clone failed G5, G7, G8, G9, G11, and G12. It recomputed every E0
+count, rate, and interval from the items and found the published ones right.
+
+- **B10** (blocking, gate): `make freshness`, and so G10, did not re-derive the E0
+  artifacts, and the report generator read their stored rates, so a typed-in rate passed
+  claimcheck and freshness. Fixed (D89): every E0 number comes from the item-level records
+  (`receipts.report.e0_scores`), `tools/e0_summary.py` re-derives each split's stored
+  summary for `make freshness`, and `tools/e0.py completeness` re-derives the completeness
+  check; tests/report/test_e0_scores.py types the reviewer's value into a copy and sees
+  both checks fail.
+- **B11** (blocking, result): the README, the REPORT, and the launch draft said only
+  `tests_pass` passed and that confirmatory outcomes may count it alone, though the
+  preregistered rule judges every type and finds more valid. Fixed (D89, CORRECTIONS.md
+  2026-12-23): the documents bind the count and names of the valid types and say why G5
+  still fails.
+- **N29** (open): REPORT section 7.3 describes the bizdays demo output as it was before D81;
+  the hero card shows current-instrument verdicts while the smoke table counts the same run
+  by its run-time verdicts. To fix with the next REPORT revision, within its word cap.
+- **N30** (open): 26 of the 44 held-out reports were written for a run that also has a
+  development report; the documents do not say so. To add as a bound number and a
+  limitation, since rules tuned on a run's development report may fit its held-out report.
+- **N31** (open): the E0 protocol's target of 40 held-out gold claims per top-five type was
+  missed for `bug_fixed` and `could_not`, and is not reported as a deviation. To record in
+  DECISIONS.md and REPORT section 7.5.
+- **N32** (fixed): only the five most common of the evaluated types were published. The
+  README now lists every evaluated type with its scores and validity, bound to the artifact.
+- **N33** (fixed): the hash-chain bullet overstated what an unkeyed chain detects; it now
+  says a writer who recomputes the chain leaves it valid and that the protection against
+  the agent is that it cannot write the ledger.
+- **N34** (open): README, REPORT, and docs/CLAIM_TYPES.md still describe the test-claim
+  rules from before D80. To align with the next documentation pass.
+- **N35** (fixed): the hook parsed its arguments outside its error handling, so a bad
+  command line exited 2, which blocks a stop, and its error log could raise. Both now exit
+  0 (tests/hook/test_hook_handlers.py).
+- **N36** (open): the hook latency was measured at 6d4a697, before D77 to D86 changed the
+  code it times. To measure again with `tools/hook_latency.py` and bank the result.
+- **N37** (fixed): the README rework dropped corrected caveats (the dual-use example, the
+  canary's scope and exceptions, the wrong-file error, the E4 scope); all four are back
+  (CORRECTIONS.md 2026-12-23).
+- **N38** (fixed): the headline tied precision to the gold count, and `file_modified`
+  precision showed as 0.95 beside the bar it misses; a rate that two decimals would round
+  onto its bar now shows three decimals, rounded down, and the headline gives the gold
+  count as the recall's count.
+
+Still open from earlier reviews: N2 (STATUS.md, updated again with this fix), N13, N18,
+N20, N21, N22, N23, N24 (m), N25, N28. Resolved, as the review found: N3, N19, N24 (n),
+N26.
+
 ## Review of faf22c51878296371a052c36b8966cbcf2255750 (2026-11-25, reviewer subagent)
 
 Verdict: BLOCK on B9; every non-blocking issue it raises was already listed here. The main

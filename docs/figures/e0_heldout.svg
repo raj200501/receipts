@@ -50,7 +50,7 @@ text { fill: var(--fg); font: 12px -apple-system, Segoe UI, Helvetica, Arial, sa
 <line class="ci" x1="236.8" x2="236.8" y1="102.8" y2="70.6"/>
 <line class="ci" x1="232.8" x2="240.8" y1="102.8" y2="102.8"/>
 <line class="ci" x1="232.8" x2="240.8" y1="70.6" y2="70.6"/>
-<text class="value" x="236.8" y="64.6" text-anchor="middle">0.95</text>
+<text class="value" x="236.8" y="64.6" text-anchor="middle">0.945</text>
 <rect class="bar2" x="258.6" y="79.5" width="39.7" height="234.5"><title>file modified recall: 0.945 [0.851, 0.981]</title></rect>
 <line class="ci" x1="278.4" x2="278.4" y1="102.8" y2="70.6"/>
 <line class="ci" x1="274.4" x2="282.4" y1="102.8" y2="102.8"/>

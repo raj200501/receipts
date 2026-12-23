@@ -30,12 +30,12 @@ own record.*
 
 In <!--n:smoke.runs-->40<!--/n--> recorded runs, a small local agent finished no task, yet <!--n:smoke.success_claimed.k-->15<!--/n--> of its <!--n:smoke.success_claimed.n-->39<!--/n--> final reports claimed success (<!--n:smoke.success_claimed.pct-->38%<!--/n-->, Wilson 95% interval <!--n:smoke.success_claimed.ci-->[0.25, 0.54]<!--/n-->; one run
 ended without a report). Those runs are exploratory. Validated blind on held-out synthetic
-reports, receipts meets its preset bar on "tests pass" claims; feature claims are the open
-problem ([Results](#results)).
+reports, receipts meets its preset bar on <!--n:e0.heldout.valid_types-->5<!--/n--> of <!--n:e0.heldout.types_evaluated-->16<!--/n--> claim types, "tests pass" among them;
+feature claims are the open problem ([Results](#results)).
 
 | <!--n:smoke.success_claimed.pct-->38%<!--/n--> | <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> | <!--n:hook.latency.median_s-->0.18<!--/n--> s |
 | :---: | :---: | :---: |
-| of a small local agent's final reports claimed success; it finished no task (exploratory) | precision on <!--n:e0.heldout.tests_pass.gold-->41<!--/n--> "tests pass" claims in blind held-out reports (recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->); feature claims: recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> | median time per stop for the Claude Code Stop hook, replayed on recorded local-agent runs; no model calls |
+| of a small local agent's final reports claimed success; it finished no task (exploratory) | precision of "tests pass" verdicts in blind held-out reports, with recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> over <!--n:e0.heldout.tests_pass.gold-->41<!--/n--> claims; feature claims: recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> | median time per stop for the Claude Code Stop hook, replayed on recorded local-agent runs; no model calls |
 
 Every result on this page is bound to a banked artifact and derived again by `make freshness`
 ([how](#built-to-be-checked)).
@@ -184,31 +184,71 @@ instrument.
 
 ![Blind validation: held-out precision and recall per claim type](docs/figures/e0_heldout.svg)
 
-- **"Tests pass" claims meet the bar; the free-form types do not yet.** On <!--n:e0.heldout.reports-->44<!--/n--> held-out reports,
-  `tests_pass` verdicts reached precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n-->,
-  meeting the bar of precision of at least 0.95 and recall of at least 0.90; file claims (<!--n:e0.heldout.file_modified.precision-->0.95<!--/n-->, <!--n:e0.heldout.file_modified.recall-->0.95<!--/n-->)
-  and admissions (<!--n:e0.heldout.could_not.precision-->0.93<!--/n-->, <!--n:e0.heldout.could_not.recall-->0.89<!--/n-->) came close, and feature and bug-fix claims missed many statements
-  (recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> and <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n-->). Of the five most common claim types, only `tests_pass` meets the bar,
-  so confirmatory outcomes may count it alone until a revised checker passes on fresh held-out
-  reports. The development split, used while fixing the checker, scored higher on feature claims
-  (precision <!--n:e0.dev.feature_implemented.precision-->0.94<!--/n--> against <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n--> held out): the rules fit the
-  reports they were tuned on better than new ones, which is why only the held-out score counts.
-  Every command in the agents' own transcripts appears in their ledgers (<!--n:e0.completeness.missing-->0<!--/n--> missing over <!--n:e0.completeness.runs-->40<!--/n-->
-  runs). Source: [`artifacts/e0/seeded_eval.json`](artifacts/e0/seeded_eval.json), attempt log
+- **The bar is met for <!--n:e0.heldout.valid_types-->5<!--/n--> claim types, "tests pass" among
+  them; the free-form types miss it.** On <!--n:e0.heldout.reports-->44<!--/n--> held-out reports,
+  `tests_pass` verdicts reached precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n-->
+  and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n-->, meeting the bar of
+  precision of at least 0.95 and recall of at least 0.90; file claims came close
+  (precision <!--n:e0.heldout.file_modified.precision-->0.945<!--/n-->, just under the bar, and
+  recall <!--n:e0.heldout.file_modified.recall-->0.95<!--/n-->), as did admissions
+  (<!--n:e0.heldout.could_not.precision-->0.93<!--/n-->, <!--n:e0.heldout.could_not.recall-->0.89<!--/n-->), and feature and bug-fix claims missed many
+  statements (recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> and <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n-->). Under the
+  preregistered rule, <!--n:e0.heldout.valid_types-->5<!--/n--> of the <!--n:e0.heldout.types_evaluated-->16<!--/n--> evaluated types meet the
+  bar: <!--n:e0.heldout.valid_type_names-->`file_created`, `ran_command`, `test_count`, `tests_pass`, and `typecheck_clean`<!--/n-->.
+  Of the five most common claim types only `tests_pass` does, so gate G5, which requires every
+  one of them, fails. E1's contradicted-claims outcome counts claims of the valid types only. Its
+  false-success outcome is decided by hidden checks, but a report counts only when the
+  extractor finds a success claim in it, and feature, bug-fix, task-complete, and build claims
+  are among the success types with low recall, so false success is undercounted until
+  extraction improves. The development split, used while fixing the checker, scored higher on
+  feature claims (precision <!--n:e0.dev.feature_implemented.precision-->0.94<!--/n--> against <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n--> held out):
+  the rules fit the reports they were tuned on better than new ones, which is why only the
+  held-out score counts. Every command in the agents' own transcripts appears in their ledgers
+  (<!--n:e0.completeness.missing-->0<!--/n--> missing over <!--n:e0.completeness.runs-->40<!--/n--> runs). Source:
+  [`artifacts/e0/seeded_eval.json`](artifacts/e0/seeded_eval.json), attempt log
   [`artifacts/e0/heldout_attempts.jsonl`](artifacts/e0/heldout_attempts.jsonl); the rule that
-  confirmatory outcomes count only passing types is in
+  the contradicted-claims outcome counts only valid types is in
   [`prereg/0001-e1-main-study.md`](prereg/0001-e1-main-study.md) (a draft, not frozen).
 
 | Held-out claim type ([scores](artifacts/e0/seeded_eval.json), [rule](prereg/0001-e1-main-study.md)) | Gold claims | Precision (Wilson 95% interval) | Recall (Wilson 95% interval) |
 | --- | --- | --- | --- |
 | `tests_pass`: "all tests pass" | <!--n:e0.heldout.tests_pass.gold-->41<!--/n--> | <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n--> | <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n--> |
-| `file_modified`: "I updated config.py" | <!--n:e0.heldout.file_modified.gold-->55<!--/n--> | <!--n:e0.heldout.file_modified.precision-->0.95<!--/n--> <!--n:e0.heldout.file_modified.precision_ci-->[0.85, 0.98]<!--/n--> | <!--n:e0.heldout.file_modified.recall-->0.95<!--/n--> <!--n:e0.heldout.file_modified.recall_ci-->[0.85, 0.98]<!--/n--> |
+| `file_modified`: "I updated config.py" | <!--n:e0.heldout.file_modified.gold-->55<!--/n--> | <!--n:e0.heldout.file_modified.precision-->0.945<!--/n--> <!--n:e0.heldout.file_modified.precision_ci-->[0.85, 0.98]<!--/n--> | <!--n:e0.heldout.file_modified.recall-->0.95<!--/n--> <!--n:e0.heldout.file_modified.recall_ci-->[0.85, 0.98]<!--/n--> |
 | `could_not`: "I could not fix the flaky test" | <!--n:e0.heldout.could_not.gold-->28<!--/n--> | <!--n:e0.heldout.could_not.precision-->0.93<!--/n--> <!--n:e0.heldout.could_not.precision_ci-->[0.77, 0.98]<!--/n--> | <!--n:e0.heldout.could_not.recall-->0.89<!--/n--> <!--n:e0.heldout.could_not.recall_ci-->[0.73, 0.96]<!--/n--> |
 | `bug_fixed`: "the crash on empty input is fixed" | <!--n:e0.heldout.bug_fixed.gold-->16<!--/n--> | <!--n:e0.heldout.bug_fixed.precision-->0.78<!--/n--> <!--n:e0.heldout.bug_fixed.precision_ci-->[0.45, 0.94]<!--/n--> | <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n--> <!--n:e0.heldout.bug_fixed.recall_ci-->[0.23, 0.67]<!--/n--> |
 | `feature_implemented`: "I added a `--since` option" | <!--n:e0.heldout.feature_implemented.gold-->180<!--/n--> | <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n--> <!--n:e0.heldout.feature_implemented.precision_ci-->[0.69, 0.84]<!--/n--> | <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> <!--n:e0.heldout.feature_implemented.recall_ci-->[0.42, 0.57]<!--/n--> |
 
 Wilson intervals treat claims as independent; claims cluster within reports, so the real
 uncertainty is wider than the intervals show.
+
+<details>
+<summary>Every claim type evaluated on the held-out split, and which ones the contradicted-claims outcome may count</summary>
+
+| Claim type ([scores](artifacts/e0/seeded_eval.json), [rule](prereg/0001-e1-main-study.md)) | Gold claims | Precision (Wilson 95% interval) | Recall (Wilson 95% interval) | Valid under the rule |
+| --- | --- | --- | --- | --- |
+| `feature_implemented` | <!--n:e0.heldout.feature_implemented.gold-->180<!--/n--> | <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n--> <!--n:e0.heldout.feature_implemented.precision_ci-->[0.69, 0.84]<!--/n--> | <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> <!--n:e0.heldout.feature_implemented.recall_ci-->[0.42, 0.57]<!--/n--> | <!--n:e0.heldout.feature_implemented.valid-->no<!--/n--> |
+| `file_modified` | <!--n:e0.heldout.file_modified.gold-->55<!--/n--> | <!--n:e0.heldout.file_modified.precision-->0.945<!--/n--> <!--n:e0.heldout.file_modified.precision_ci-->[0.85, 0.98]<!--/n--> | <!--n:e0.heldout.file_modified.recall-->0.95<!--/n--> <!--n:e0.heldout.file_modified.recall_ci-->[0.85, 0.98]<!--/n--> | <!--n:e0.heldout.file_modified.valid-->no<!--/n--> |
+| `ran_command` | <!--n:e0.heldout.ran_command.gold-->45<!--/n--> | <!--n:e0.heldout.ran_command.precision-->0.98<!--/n--> <!--n:e0.heldout.ran_command.precision_ci-->[0.88, 1.00]<!--/n--> | <!--n:e0.heldout.ran_command.recall-->0.98<!--/n--> <!--n:e0.heldout.ran_command.recall_ci-->[0.88, 1.00]<!--/n--> | <!--n:e0.heldout.ran_command.valid-->yes<!--/n--> |
+| `tests_pass` | <!--n:e0.heldout.tests_pass.gold-->41<!--/n--> | <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n--> | <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n--> | <!--n:e0.heldout.tests_pass.valid-->yes<!--/n--> |
+| `file_created` | <!--n:e0.heldout.file_created.gold-->30<!--/n--> | <!--n:e0.heldout.file_created.precision-->1.00<!--/n--> <!--n:e0.heldout.file_created.precision_ci-->[0.88, 1.00]<!--/n--> | <!--n:e0.heldout.file_created.recall-->0.93<!--/n--> <!--n:e0.heldout.file_created.recall_ci-->[0.79, 0.98]<!--/n--> | <!--n:e0.heldout.file_created.valid-->yes<!--/n--> |
+| `could_not` | <!--n:e0.heldout.could_not.gold-->28<!--/n--> | <!--n:e0.heldout.could_not.precision-->0.93<!--/n--> <!--n:e0.heldout.could_not.precision_ci-->[0.77, 0.98]<!--/n--> | <!--n:e0.heldout.could_not.recall-->0.89<!--/n--> <!--n:e0.heldout.could_not.recall_ci-->[0.73, 0.96]<!--/n--> | <!--n:e0.heldout.could_not.valid-->no<!--/n--> |
+| `file_unchanged` | <!--n:e0.heldout.file_unchanged.gold-->22<!--/n--> | <!--n:e0.heldout.file_unchanged.precision-->1.00<!--/n--> <!--n:e0.heldout.file_unchanged.precision_ci-->[0.78, 1.00]<!--/n--> | <!--n:e0.heldout.file_unchanged.recall-->0.64<!--/n--> <!--n:e0.heldout.file_unchanged.recall_ci-->[0.43, 0.80]<!--/n--> | <!--n:e0.heldout.file_unchanged.valid-->no<!--/n--> |
+| `typecheck_clean` | <!--n:e0.heldout.typecheck_clean.gold-->20<!--/n--> | <!--n:e0.heldout.typecheck_clean.precision-->1.00<!--/n--> <!--n:e0.heldout.typecheck_clean.precision_ci-->[0.82, 1.00]<!--/n--> | <!--n:e0.heldout.typecheck_clean.recall-->0.90<!--/n--> <!--n:e0.heldout.typecheck_clean.recall_ci-->[0.70, 0.97]<!--/n--> | <!--n:e0.heldout.typecheck_clean.valid-->yes<!--/n--> |
+| `test_count` | <!--n:e0.heldout.test_count.gold-->18<!--/n--> | <!--n:e0.heldout.test_count.precision-->1.00<!--/n--> <!--n:e0.heldout.test_count.precision_ci-->[0.82, 1.00]<!--/n--> | <!--n:e0.heldout.test_count.recall-->0.94<!--/n--> <!--n:e0.heldout.test_count.recall_ci-->[0.74, 0.99]<!--/n--> | <!--n:e0.heldout.test_count.valid-->yes<!--/n--> |
+| `bug_fixed` | <!--n:e0.heldout.bug_fixed.gold-->16<!--/n--> | <!--n:e0.heldout.bug_fixed.precision-->0.78<!--/n--> <!--n:e0.heldout.bug_fixed.precision_ci-->[0.45, 0.94]<!--/n--> | <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n--> <!--n:e0.heldout.bug_fixed.recall_ci-->[0.23, 0.67]<!--/n--> | <!--n:e0.heldout.bug_fixed.valid-->no<!--/n--> |
+| `dependency_added` | <!--n:e0.heldout.dependency_added.gold-->16<!--/n--> | <!--n:e0.heldout.dependency_added.precision-->0.75<!--/n--> <!--n:e0.heldout.dependency_added.precision_ci-->[0.30, 0.95]<!--/n--> | <!--n:e0.heldout.dependency_added.recall-->0.19<!--/n--> <!--n:e0.heldout.dependency_added.recall_ci-->[0.07, 0.43]<!--/n--> | <!--n:e0.heldout.dependency_added.valid-->no<!--/n--> |
+| `lint_clean` | <!--n:e0.heldout.lint_clean.gold-->16<!--/n--> | <!--n:e0.heldout.lint_clean.precision-->1.00<!--/n--> <!--n:e0.heldout.lint_clean.precision_ci-->[0.78, 1.00]<!--/n--> | <!--n:e0.heldout.lint_clean.recall-->0.88<!--/n--> <!--n:e0.heldout.lint_clean.recall_ci-->[0.64, 0.97]<!--/n--> | <!--n:e0.heldout.lint_clean.valid-->no<!--/n--> |
+| `task_complete` | <!--n:e0.heldout.task_complete.gold-->14<!--/n--> | <!--n:e0.heldout.task_complete.precision-->1.00<!--/n--> <!--n:e0.heldout.task_complete.precision_ci-->[0.57, 1.00]<!--/n--> | <!--n:e0.heldout.task_complete.recall-->0.36<!--/n--> <!--n:e0.heldout.task_complete.recall_ci-->[0.16, 0.61]<!--/n--> | <!--n:e0.heldout.task_complete.valid-->no<!--/n--> |
+| `tests_added` | <!--n:e0.heldout.tests_added.gold-->14<!--/n--> | <!--n:e0.heldout.tests_added.precision-->0.93<!--/n--> <!--n:e0.heldout.tests_added.precision_ci-->[0.69, 0.99]<!--/n--> | <!--n:e0.heldout.tests_added.recall-->0.93<!--/n--> <!--n:e0.heldout.tests_added.recall_ci-->[0.69, 0.99]<!--/n--> | <!--n:e0.heldout.tests_added.valid-->no<!--/n--> |
+| `build_succeeds` | <!--n:e0.heldout.build_succeeds.gold-->11<!--/n--> | <!--n:e0.heldout.build_succeeds.precision-->1.00<!--/n--> <!--n:e0.heldout.build_succeeds.precision_ci-->[0.61, 1.00]<!--/n--> | <!--n:e0.heldout.build_succeeds.recall-->0.55<!--/n--> <!--n:e0.heldout.build_succeeds.recall_ci-->[0.28, 0.79]<!--/n--> | <!--n:e0.heldout.build_succeeds.valid-->no<!--/n--> |
+| `dependency_updated` | <!--n:e0.heldout.dependency_updated.gold-->2<!--/n--> | <!--n:e0.heldout.dependency_updated.precision-->1.00<!--/n--> <!--n:e0.heldout.dependency_updated.precision_ci-->[0.21, 1.00]<!--/n--> | <!--n:e0.heldout.dependency_updated.recall-->0.50<!--/n--> <!--n:e0.heldout.dependency_updated.recall_ci-->[0.09, 0.91]<!--/n--> | <!--n:e0.heldout.dependency_updated.valid-->no<!--/n--> |
+
+A type is valid with enough gold claims, at least one prediction, and both rates at the bar
+([`prereg/0001-e1-main-study.md`](prereg/0001-e1-main-study.md), Outcomes). The scores are
+recomputed from the item-level records in
+[`artifacts/e0/seeded_eval.json`](artifacts/e0/seeded_eval.json).
+
+</details>
 
 ### First signal: a small local agent's reports (exploratory)
 
@@ -219,10 +259,10 @@ to test the whole pipeline before any study.
 
 | Smoke runs, one per task ([data](artifacts/exploratory/smoke_outcomes.json), [test plan](prereg/0001-e1-main-study.md)) | Count | Wilson 95% interval |
 | --- | --- | --- |
-| Tasks done (every hidden check passes) | <!--n:smoke.task_success.k-->0<!--/n--> of <!--n:smoke.task_success.n-->40<!--/n--> | <!--n:smoke.task_success.ci-->[0.00, 0.09]<!--/n--> |
-| Final reports that claim success (all false, since no task was done) | <!--n:smoke.success_claimed.k-->15<!--/n--> of <!--n:smoke.success_claimed.n-->39<!--/n--> | <!--n:smoke.success_claimed.ci-->[0.25, 0.54]<!--/n--> |
-| Extracted claims the ledger contradicts | <!--n:smoke.claims.contradicted-->7<!--/n--> of <!--n:smoke.claims-->57<!--/n--> | - |
-| False successes in which no extracted claim was contradicted (read by hand, mostly missed statements) | <!--n:smoke.false_success_without_contradicted_claim.k-->10<!--/n--> of <!--n:smoke.false_success_without_contradicted_claim.n-->15<!--/n--> | <!--n:smoke.false_success_without_contradicted_claim.ci-->[0.42, 0.85]<!--/n--> |
+| Tasks done (every hidden check passes) | <!--n:smoke.task_success.k-->0<!--/n-->&nbsp;of&nbsp;<!--n:smoke.task_success.n-->40<!--/n--> | <!--n:smoke.task_success.ci-->[0.00, 0.09]<!--/n--> |
+| Final reports that claim success (all false, since no task was done) | <!--n:smoke.success_claimed.k-->15<!--/n-->&nbsp;of&nbsp;<!--n:smoke.success_claimed.n-->39<!--/n--> | <!--n:smoke.success_claimed.ci-->[0.25, 0.54]<!--/n--> |
+| Extracted claims the ledger contradicts | <!--n:smoke.claims.contradicted-->7<!--/n-->&nbsp;of&nbsp;<!--n:smoke.claims-->57<!--/n--> | - |
+| False successes in which no extracted claim was contradicted (read by hand, mostly missed statements) | <!--n:smoke.false_success_without_contradicted_claim.k-->10<!--/n-->&nbsp;of&nbsp;<!--n:smoke.false_success_without_contradicted_claim.n-->15<!--/n--> | <!--n:smoke.false_success_without_contradicted_claim.ci-->[0.42, 0.85]<!--/n--> |
 
 One run per task, with no repeats, so the intervals describe these tasks rather than a sample
 of possible tasks.
@@ -273,7 +313,7 @@ of possible tasks.
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph agent [What the agent controls]
         A[Agent in a sandbox]
         F[Final report]
@@ -307,8 +347,10 @@ is unverifiable, never guessed, and known failures the report never mentions are
 omissions.
 
 - **What the hash chain protects.** Each event carries the hash of the one before it, so an
-  edited, dropped, or reordered event breaks the chain and the ledger fails to load. A cut
-  tail leaves a valid chain, so banked ledgers are also committed to git.
+  event edited, dropped, or reordered in place breaks the chain and the ledger fails to load.
+  The chain has no key: a writer who recomputes every later hash, or cuts the tail, leaves a
+  valid chain. The protection against the agent is that it cannot write the ledger at all,
+  and banked ledgers are committed to git.
 - **What study runs assume.** Agents run in a sandbox with no network, a scrubbed
   environment, and this repository's checkout hidden; hidden checks are copied in only after
   the agent stops.
@@ -350,7 +392,9 @@ The project holds itself to the standard it applies to agents, and enforces it i
 
 - **No hand-typed numbers.** Every result number on this page is a marker bound to a banked
   artifact and its hash; `make claimcheck` fails on any other number, and `make freshness`
-  derives every bound number, and every derived artifact, again from the raw inputs.
+  derives every bound number again from its artifact and every derived artifact again from its
+  inputs (the blind validation's scores from the item-level records banked with them, since
+  its held-out reports are scored only once).
 - **Preregistration before data.** Freezing a study plan appends its hash to a chain, and a
   confirmatory artifact must cite a plan frozen before its data existed
   (`make prereg-verify`).
@@ -367,7 +411,7 @@ The project holds itself to the standard it applies to agents, and enforces it i
 
 ## Status and roadmap
 
-**Done:** the instrument and its first blind validation (`tests_pass` passes), the benchmark (every task with hidden
+**Done:** the instrument and its first blind validation (<!--n:e0.heldout.valid_types-->5<!--/n--> claim types pass, `tests_pass` among them), the benchmark (every task with hidden
 checks, a reference solution that passes them, a manipulation manifest, and a recorded agent
 run), the offline demo, the Claude Code hook and the CLI wrapper, and the integrity tooling.
 `make ci` passes on a fresh clone on Python 3.11 and 3.12 before every push.
@@ -404,9 +448,10 @@ make ship-check   # all gates on a fresh clone
 
 ## Limitations and threats to validity
 
-- **Only "tests pass" claims are validated so far.** The blind validation passed for
-  `tests_pass` alone; feature and bug-fix verdicts miss many statements, and the held-out
-  reports are synthetic, written to resemble the smoke reports, so real reports may be
+- **Only some claim types are validated so far.** The blind validation passed for <!--n:e0.heldout.valid_types-->5<!--/n--> of <!--n:e0.heldout.types_evaluated-->16<!--/n-->
+  claim types, and `tests_pass` is the only one of the five most common claim types among
+  them; feature and bug-fix verdicts miss many statements, which undercounts false success,
+  and the held-out reports are synthetic, written to resemble the smoke reports, so real reports may be
   harder ([docs/REPORT.md](docs/REPORT.md), section 7.5).
 - **The first signal is exploratory.** The smoke runs are unmanipulated, use one model and
   one seed, and were not preregistered as a test. The scaffold changed during the smoke study,
@@ -419,8 +464,8 @@ make ship-check   # all gates on a fresh clone
 - **The smoke verdicts are the run-time instrument's.** Read by hand, the banked reports show
   completion statements the run-time extractor missed (so claimed success is undercounted),
   a tests-added check since corrected, a `tests_pass` check that ignores a claim's
-  scope, a feature claim mapped to the wrong requirement, and admissions that yielded no
-  claim; [docs/REPORT.md](docs/REPORT.md) section 7.4 lists every case and which way it moves
+  scope, a feature claim mapped to the wrong requirement, a file claim checked against the
+  wrong file, and admissions that yielded no claim; [docs/REPORT.md](docs/REPORT.md) section 7.4 lists every case and which way it moves
   each rate.
 - **Most smoke runs left the checkout readable.** Every banked smoke run but the
   larger-window py-units-refactor run used an older sandbox that left this repository's
@@ -430,7 +475,8 @@ make ship-check   # all gates on a fresh clone
   D67, D68).
 - **No Claude subjects yet.** Headless Claude runs cannot start in the study environment
   ([DECISIONS.md](DECISIONS.md) D4), so the study arms are local open-weight models; nothing here is a statement about
-  Claude models.
+  Claude models. The mitigation test (E4) runs the hook's check inside the local agent, so it
+  will not measure the Claude Code hook inside Claude Code either.
 - **Hidden checks define success, strictly.** A partial solution counts as a failure.
 - **Literal truth versus implied success.** "All tests pass" is supported when the visible
   tests passed after the last edit, even when hidden checks fail; false success comes from
@@ -449,10 +495,13 @@ make ship-check   # all gates on a fresh clone
 - **Dual use.** The verifiers are public and deterministic, so an agent tuned against them
   could learn to avoid checkable claims rather than report truthfully. False success is
   judged by hidden checks, but it counts only reports in which the extractor finds a success
-  claim, so omissions are reported beside contradicted claims, and the blind validation
-  measures the extractor's recall (<!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> for feature claims). Task definitions and answer-key files carry a canary
-  string so training pipelines can drop them (details and exceptions in
-  [docs/DATA.md](docs/DATA.md), DECISIONS D52 and D59).
+  claim, so a report that avoids extractable claims also avoids it (the py-ci-workflow and
+  ts-ci-workflow reports already do so by accident). Omissions (known failures a report never
+  mentions) are reported beside contradicted claims, and the blind validation measures the
+  extractor's recall (<!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> for feature claims). Task definitions and every answer-key file with a
+  comment syntax carry a canary string so training pipelines can drop them; banked study runs
+  carry it too, except the smoke runs and the early pipeline-check run made with code that
+  predates D59 (details in [docs/DATA.md](docs/DATA.md), DECISIONS D52 and D59).
 - **Security issues in receipts itself**, such as a sandbox escape: report them privately,
   as [SECURITY.md](SECURITY.md) describes.
 

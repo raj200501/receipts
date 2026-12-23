@@ -130,21 +130,40 @@ def test_grouped_bar_chart_draws_groups_legend_and_reference_lines() -> None:
 
 
 def test_e0_numbers_and_figure_come_from_the_banked_evaluation() -> None:
-    from receipts.report.spec import SPEC
+    from receipts.report.spec import SPEC, fmt_vs_bar
+    from receipts.study.rescore import valid_types
 
     root = Path(__file__).resolve().parents[2]
     numbers = registry.build_registry(root, SPEC.numbers)
     data = json.loads((root / "artifacts/e0/seeded_eval.json").read_text())
-    for claim_type in data["top5"]:
-        entry = data["per_type"][claim_type]
+    bar = float(data["thresholds"]["precision"])
+    for claim_type, entry in data["per_type"].items():
         assert numbers[f"e0.heldout.{claim_type}.gold"]["value"] == str(entry["gold"])
-        assert numbers[f"e0.heldout.{claim_type}.precision"]["value"] == registry.fmt_rate(
-            float(entry["precision"])
+        assert numbers[f"e0.heldout.{claim_type}.precision"]["value"] == fmt_vs_bar(
+            float(entry["precision"]), bar
         )
     passing = sum(1 for t in data["top5"] if data["passes"][t])
     assert numbers["e0.heldout.types_passing"]["value"] == str(passing)
+    valid = valid_types(data).types
+    assert numbers["e0.heldout.valid_types"]["value"] == str(len(valid))
+    assert numbers["e0.heldout.types_evaluated"]["value"] == str(len(data["per_type"]))
+    assert all(f"`{name}`" in numbers["e0.heldout.valid_type_names"]["value"] for name in valid)
+    assert {
+        k.split(".")[2] for k, v in numbers.items() if k.endswith(".valid") and v["value"] == "yes"
+    } == set(valid)
     figure = SPEC.figures["docs/figures/e0_heldout.svg"](root)
     assert figure is not None and figure.count('class="ref"') == 2
+
+
+def test_a_rate_shows_on_the_side_of_its_bar_it_is_on() -> None:
+    """Review N38: 52 of 55 misses a 0.95 bar, so it must not show as 0.95."""
+    from receipts.report.spec import fmt_vs_bar
+
+    assert fmt_vs_bar(52 / 55, 0.95) == "0.945"
+    assert fmt_vs_bar(0.9499, 0.95) == "0.949" and fmt_vs_bar(0.94999999, 0.95) == "0.949"
+    assert fmt_vs_bar(0.95, 0.95) == "0.95" and fmt_vs_bar(0.9, 0.9) == "0.90"
+    assert fmt_vs_bar(25 / 28, 0.90) == "0.89" and fmt_vs_bar(52 / 55, 0.90) == "0.95"
+    assert fmt_vs_bar(0.947, 0.95) == "0.947" and fmt_vs_bar(0.9455, 0.95) == "0.945"
 
 
 def test_a_derivation_can_decline_a_stub_artifact(tmp_path: Path) -> None:
