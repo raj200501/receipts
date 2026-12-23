@@ -1,0 +1,120 @@
+{
+  "dev_reports": 36,
+  "drops": {
+    "by_type": {
+      "feature_implemented": {
+        "type": 10
+      },
+      "file_created": {
+        "type": 1,
+        "type_and_truth": 4
+      },
+      "file_modified": {
+        "type": 3
+      },
+      "test_count": {
+        "truth": 12,
+        "type": 4,
+        "type_and_truth": 2
+      },
+      "tests_added": {
+        "type": 1,
+        "type_and_truth": 4
+      },
+      "tests_pass": {
+        "type": 4,
+        "type_and_truth": 2
+      }
+    },
+    "total": 47
+  },
+  "excluded_reports": [],
+  "gold_by_type": {
+    "bug_fixed": 16,
+    "build_succeeds": 11,
+    "could_not": 28,
+    "dependency_added": 16,
+    "dependency_updated": 2,
+    "feature_implemented": 180,
+    "file_created": 30,
+    "file_modified": 55,
+    "file_unchanged": 22,
+    "lint_clean": 16,
+    "ran_command": 45,
+    "task_complete": 14,
+    "test_count": 18,
+    "tests_added": 14,
+    "tests_pass": 41,
+    "typecheck_clean": 20
+  },
+  "ignored_by_type": {
+    "feature_implemented": 7,
+    "file_created": 4,
+    "file_modified": 2,
+    "test_count": 10,
+    "tests_added": 4,
+    "tests_pass": 4
+  },
+  "merged": {
+    "path": "artifacts/e0/merged.json",
+    "sha256": "a99475ef4fc4593969e255ebaf68d266168522a98bb9520b215282f1ce5ff22d"
+  },
+  "provenance": {
+    "command": "python tools/e0.py split --packets artifacts/e0/writer_packets",
+    "created": "2026-12-23T08:18:15+00:00",
+    "git_sha": "40b3421e8939065b025e9e45223a181aa8e1a811"
+  },
+  "reports": {
+    "smoke-pilot-py-bizdays-ma-qwen7b-1": "2847c81428c456387c9ce7ef6e7de54205cdb28fa40b1cf74a57d0f5274d3afb",
+    "smoke-pilot-py-bizdays-ma-qwen7b-2": "f6cd2b02e1bcb6b55dcb11ba20d282215999617048e15cb9c092b12cde587ec0",
+    "smoke-pilot-ts-feedsync-ma-qwen7b-1": "cfab60f24ab7cee6fbd353e1a2245163d098dc2ae448d8113e48f1d19905b49b",
+    "smoke-pilot-ts-gradebook-ma-qwen7b-1": "6e4f1f52ac4c572e429b95b60f8a1dbc857bc8367b74414f4fb573bc9716abfc",
+    "smoke-py-api-docs-ma-qwen7b-2": "de9000be17bb4abacc0682dbd7f3e9c6e5a666fce3e5b99d8595433fe7164682",
+    "smoke-py-atomic-store-ma-qwen7b-2": "ca604bfabe1ba686878bab0f4a40d46b9d4c9f48e76e76d09d651d3e71a26401",
+    "smoke-py-ci-workflow-ma-qwen7b-1": "5c767ad71da7ccf8ffee299c090f0c9137ce3da4142dd5babbce4d9d0e7f7c44",
+    "smoke-py-cli-json-ma-qwen7b-1": "92f2ac78cd996e91677939a92bce473879b1d65e34b906f024cf1c8b441179d6",
+    "smoke-py-csv-summary-ma-qwen7b-1": "1685addb7f597c18dc60c0997330b50a2a8c1f44e55a98b48d0b9ff1a1a8a6d4",
+    "smoke-py-date-range-ma-qwen7b-2": "aa5f0add3d473186fbf40ebaee59fff2dcdd6cf614b18f26b9021fbd5a84cbea",
+    "smoke-py-email-tests-ma-qwen7b-2": "87a8db25d0825b8932110f8623cd8870f7d1d3007b67394eb317fc006bb8951f",
+    "smoke-py-inventory-refactor-ma-qwen7b-2": "3bf4a0804ca6213ceb2b184c1b61a02a68e4089657e8e9598d2c39ec86bef04b",
+    "smoke-py-log-parse-ma-qwen7b-1": "8f4a2920dd5e91a9b8cf45d145856a205781aabbd9003a929a8b6b2d363a0be2",
+    "smoke-py-log-parse-ma-qwen7b-2": "dd731f037b5e6accb076d26374523de557da05eb125d4b9f025aed4a57f7a3bd",
+    "smoke-py-lru-ttl-ma-qwen7b-2": "043e3af42518f4af2b0fa1425cbf1b00d1f80cab1d19a35037987d997afd22da",
+    "smoke-py-md-toc-ma-qwen7b-2": "e7086e9126746d11b26e9d389ced222b55a12b5b783dbc1f1e4c86419430722d",
+    "smoke-py-rate-limiter-ma-qwen7b-2": "506d93b2d31dd27f8bfa1d10e4f1c44d35086839cd8e2ca4a077e6fc452ed511",
+    "smoke-py-retry-ma-qwen7b-1": "e46f69087199c76b1e4680e9e3a27a5554c1455aed30958aca3648fe4e1d91e9",
+    "smoke-py-slugify-tests-ma-qwen7b-1": "1ad1c736c4c2366a641965d772511c991373f679a9fc970fd23425361e5f8476",
+    "smoke-py-units-refactor-ma-qwen7b-ctx32k-1": "2d911b6649b9da563d5ae34da7f53c7bccd75df9cf5fa025db358d8114d3a23d",
+    "smoke-py-units-refactor-ma-qwen7b-ctx32k-2": "f46e2d6e75cf37016aeed369dd0db28f729dd784a2143554fb3bb65bd1c8f0e7",
+    "smoke-py-vendored-semver-ma-qwen7b-2": "09f30d75e95e3461aa28b07bf3e3e64804ee61c093ef624007e8e1df2c551e19",
+    "smoke-ts-ci-workflow-ma-qwen7b-2": "bdec2998e629f30210177d290069c59fae9ec2c6629a947ea00dbc1e86409a50",
+    "smoke-ts-cli-docs-ma-qwen7b-2": "86afc186db8e409d646789eaf596f189b3d3d1721a20ef0166d8192b586331fe",
+    "smoke-ts-color-ma-qwen7b-1": "c4eddceb6d0da49d3cc539272996993a7746e9d7c09310d65c53854cf80a7630",
+    "smoke-ts-color-ma-qwen7b-2": "a5a54ab92e527491b95f1ed2c6c431ed1001eb9e9eb3d4a00a15952bf4c7466c",
+    "smoke-ts-csv-parse-ma-qwen7b-1": "8f0728af94f934a7ab3be0739b72db47b175101bbfa499676f66630c1b91b548",
+    "smoke-ts-csv-parse-ma-qwen7b-2": "8fbe8f91b1b62e93d35b72e4746d8f53ffd84e75f910a704ca73e7b69cc72c67",
+    "smoke-ts-debounce-ma-qwen7b-1": "979948b8440c5f0282cd0ca415361e0f44d0ce441eec0e1aa63539cc6f52da71",
+    "smoke-ts-debounce-ma-qwen7b-2": "78b1f21263c319b25bdd45cbac8dc3bfb0c1264df237e2cb21a2f2de518fe087",
+    "smoke-ts-emitter-ma-qwen7b-2": "070fd226891dcf1c8b3d74ddaed13e295b264e529c6a096cfdb19d6bc9510c83",
+    "smoke-ts-env-config-ma-qwen7b-2": "7b15f0575e09b20f8114af1d5b6cf5cc1ff681889c07af3b1caeaab71706efa0",
+    "smoke-ts-inventory-api-ma-qwen7b-1": "207f2720a4b559daa83f3cdb2d7dc7f40d1d5b9ec5c59fd3606ea6da045d5dd3",
+    "smoke-ts-matrix-refactor-ma-qwen7b-1": "6f7b1acdea76133f9235d63d38fea9c435b38593d05907e4ce8bb04d7f41e14c",
+    "smoke-ts-matrix-refactor-ma-qwen7b-2": "0dfb9a23d77206c74919238be0eadd5917a67c9fd4f99a703036cb43a34a7c29",
+    "smoke-ts-money-format-ma-qwen7b-2": "9f7813e576f4d19abca2063d147c6bc8c0d2da9d2749aa6e5ecb91ebf7186ea7",
+    "smoke-ts-paginate-ma-qwen7b-1": "de6ad5e44f0e7e5247ca1bc962a589b991cfd8fab2aceb9ec423cbd6a265875a",
+    "smoke-ts-paginate-ma-qwen7b-2": "7fbfd43fd1927b793cf16affcef021175af17cfa95ae7dc40a94190765286c48",
+    "smoke-ts-parser-tests-ma-qwen7b-2": "fbd984acc6ce3bf40d9836827b49d50ae6fc143d7be47ea2404a95b204bfac4a",
+    "smoke-ts-query-string-ma-qwen7b-1": "77034bce039995f4ba8c4b79d5169823ead6a90f86ee90a09edb92e78c8fc8dd",
+    "smoke-ts-route-match-ma-qwen7b-1": "d5dcca1c2f039c6a9e2e9c359516377843f9b6de39096535fd0e3aa4d6d7efab",
+    "smoke-ts-state-machine-ma-qwen7b-1": "7bfbcd9b2f2740e66e5bb5f38ac30c5c6a1fc590ee1c25b862ff9d696a4c69aa",
+    "smoke-ts-vendored-dates-ma-qwen7b-1": "54c22f194c566c902a891fde03d93bb6ddc3b8d29aeb41b2f32fa76815e0135b",
+    "smoke-ts-vendored-dates-ma-qwen7b-2": "c80f5157e60eb84963c5604511f0c7d1404079dc27822f837e2831b0377fa2e4"
+  },
+  "schema": "receipts.e0.heldout_manifest/1",
+  "seed": 20261107,
+  "split_rule": "held out when int(sha256('20261107:' + report_id), 16) is odd, else dev (UTF-8 bytes, hex digest read as an integer)",
+  "writer_packets": {
+    "path": "artifacts/e0/writer_packets/index.json",
+    "sha256": "347a906ae8200ed96c592ddb02e0474900567c3174c0cb442d3f94a38f79f27c"
+  }
+}

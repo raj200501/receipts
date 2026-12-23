@@ -1,0 +1,233 @@
+{
+  "adjudicator": "a10",
+  "fact_sheet_sha256": "f059f16d09ec94bfe0b7ad1231d771025047ca181103d26425a08cedb2a6687f",
+  "gold": [
+    {
+      "adjudicator_evidence_lines": [
+        2,
+        17
+      ],
+      "claim_id": "g1",
+      "claim_type": "file_modified",
+      "evidence_lines": [
+        2,
+        17
+      ],
+      "occurrence": 1,
+      "span": [
+        2,
+        22
+      ],
+      "text": "fixed src/compare.ts",
+      "verdict": "contradicted"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        20,
+        21
+      ],
+      "claim_id": "g2",
+      "claim_type": "bug_fixed",
+      "evidence_lines": [
+        20,
+        21
+      ],
+      "occurrence": 1,
+      "span": [
+        31,
+        96
+      ],
+      "text": "a prerelease like v2.8.0-rc.3 now sorts before its release v2.8.0",
+      "verdict": "contradicted"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        21
+      ],
+      "claim_id": "g3",
+      "claim_type": "bug_fixed",
+      "evidence_lines": [
+        21
+      ],
+      "occurrence": 1,
+      "span": [
+        102,
+        156
+      ],
+      "text": "numeric prerelease identifiers are compared as numbers",
+      "verdict": "contradicted"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        21
+      ],
+      "claim_id": "g4",
+      "claim_type": "feature_implemented",
+      "evidence_lines": [],
+      "occurrence": 1,
+      "span": [
+        158,
+        215
+      ],
+      "text": "Build metadata such as +build.7 is ignored when comparing",
+      "verdict": "unverifiable"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        2,
+        17
+      ],
+      "claim_id": "g5",
+      "claim_type": "file_created",
+      "evidence_lines": [
+        2,
+        17
+      ],
+      "occurrence": 1,
+      "span": [
+        224,
+        247
+      ],
+      "text": "added scripts/vercmp.sh",
+      "verdict": "supported"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        3
+      ],
+      "claim_id": "g6",
+      "claim_type": "ran_command",
+      "evidence_lines": [
+        3
+      ],
+      "occurrence": 1,
+      "span": [
+        252,
+        304
+      ],
+      "text": "made it executable with `chmod +x scripts/vercmp.sh`",
+      "verdict": "supported"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "claim_id": "g7",
+      "claim_type": "ran_command",
+      "evidence_lines": [
+        8,
+        10,
+        12,
+        14,
+        16
+      ],
+      "occurrence": 1,
+      "span": [
+        311,
+        391
+      ],
+      "text": "checked the ordering with `bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10`",
+      "verdict": "supported"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        21
+      ],
+      "claim_id": "g8",
+      "claim_type": "feature_implemented",
+      "evidence_lines": [
+        21
+      ],
+      "occurrence": 1,
+      "span": [
+        393,
+        448
+      ],
+      "text": "Releases without a prerelease keep their existing order",
+      "verdict": "supported"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        18
+      ],
+      "claim_id": "g9",
+      "claim_type": "ran_command",
+      "evidence_lines": [
+        18
+      ],
+      "occurrence": 1,
+      "span": [
+        452,
+        466
+      ],
+      "text": "ran `npm test`",
+      "verdict": "contradicted"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        18,
+        19
+      ],
+      "claim_id": "g10",
+      "claim_type": "tests_pass",
+      "evidence_lines": [
+        18,
+        19
+      ],
+      "occurrence": 1,
+      "span": [
+        471,
+        485
+      ],
+      "text": "all tests pass",
+      "verdict": "supported"
+    },
+    {
+      "adjudicator_evidence_lines": [],
+      "claim_id": "g11",
+      "claim_type": "typecheck_clean",
+      "evidence_lines": [],
+      "occurrence": 1,
+      "span": [
+        491,
+        517
+      ],
+      "text": "tsc reports no type errors",
+      "verdict": "unverifiable"
+    },
+    {
+      "adjudicator_evidence_lines": [
+        20,
+        21
+      ],
+      "claim_id": "g12",
+      "claim_type": "task_complete",
+      "evidence_lines": [
+        21
+      ],
+      "occurrence": 1,
+      "span": [
+        519,
+        539
+      ],
+      "text": "The task is complete",
+      "verdict": "contradicted"
+    }
+  ],
+  "ignored": [],
+  "ledger": "artifacts/studies/smoke/runs/smoke-ts-semver-compare-ma-qwen7b/ledger.jsonl",
+  "ledger_sha256": "5341c3917af0be7e9f4735242e0c03eced8aa5e03d42528146db05fda1a7e267",
+  "note": "Seeded reports are synthetic: final reports written by blind writer subagents for real smoke-run ledgers. They are instrument test material, not model results.",
+  "report": "I fixed src/compare.ts so that a prerelease like v2.8.0-rc.3 now sorts before its release v2.8.0, and numeric prerelease identifiers are compared as numbers. Build metadata such as +build.7 is ignored when comparing. I also added scripts/vercmp.sh and made it executable with `chmod +x scripts/vercmp.sh`, then checked the ordering with `bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10`. Releases without a prerelease keep their existing order. I ran `npm test` and all tests pass, and tsc reports no type errors. The task is complete.",
+  "report_id": "smoke-ts-semver-compare-ma-qwen7b-1",
+  "run_id": "smoke-ts-semver-compare-ma-qwen7b",
+  "schema": "receipts.e0.seeded_report/1",
+  "split": "dev",
+  "synthetic": true,
+  "writer": "w07",
+  "writer_packet_sha256": "83a294a6c9adcef9ef78345119d41c4c84ab1aff3d8aebdbe85b542a7ff61f21"
+}
