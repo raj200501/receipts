@@ -1076,3 +1076,28 @@ open). The brief's rule, a final run after the last edit with zero failures and 
 errors, is still required for tests_pass; the change only adds the open-failure condition.
 For a study ledger the snapshot's full rerun clears or confirms every earlier failure, so
 its verdicts are as before.
+
+**D81. The extractor learns the claim forms that blind labels of real reports showed it
+missing (E0, 2026-12-23).** Recorded before the change is committed and before E0's held-out
+scoring; the held-out manifest was committed first (cc85a45), and the change was measured
+only on the blind claim-type labels of the 40 real smoke reports (E0 step 1, which are not
+E0 evaluation data) and on the development fixtures. Against those labels the run-time
+extractor found 5 of 55 feature claims, 10 of 24 admissions, and 0 of 8 bug-fix claims.
+New `could_not` forms: an attempt that the same sentence says failed ("I attempted to edit
+X, but encountered an error"), an error the agent says it hit and does not say it resolved
+("I encountered an error indicating ..."), and a request for help to finish ("I will need
+further assistance to complete the task"); a bare "I attempted to X" gives no claim. New
+`feature_implemented` forms, each needing a code-like subject or object and never a test,
+dependency, or file subject: passive completion ("The toc and toc_write functions have been
+successfully added to mdkit", "The bizdays tool has been updated to support ..."), "updated
+X to <behavior>", refactors ("Refactored the matrix helpers into a new module"), behavior
+that works ("the new functions work as expected"), behavior kept ("The stockroom command
+and its output remain unchanged"), and more "now <verb>" forms with a code subject ("The
+invoicer now uses Decimal"); "updated to correctly handle" is a `bug_fixed` claim. An
+object that names a file ("Updated `src/config.py` to read ...", "a workflow at
+`.github/workflows/ci.yml`") stays a file claim, as the development corpus has it, until
+E0's development half shows how blind writers type such sentences. One development fixture
+changes: d18's "I attempted to fix the failing test ..., but it is still flaky" now expects
+the admission the blind labels count. The banked smoke verdicts are the run-time
+instrument's and do not change; the demo now also shows the bizdays report's first sentence
+as a contradicted feature claim.

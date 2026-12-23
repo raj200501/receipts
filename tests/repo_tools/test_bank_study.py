@@ -23,6 +23,7 @@ import pytest
 import bank_study
 from receipts.bench.canary import remove_canary
 from receipts.bench.hashing import tree_sha256
+from receipts.claims.extract import extract_claims
 from receipts.client.models import QWEN_CODER_7B
 from receipts.client.server import LocalServer
 from receipts.evaluation import e0
@@ -127,7 +128,11 @@ def test_e1_banks_rows_from_the_rescoring(
     assert rows == json.loads(json.dumps(expected))
     (row,) = rows
     assert row["run_id"] == RUN_ID and row["mitigation"] == "none"
-    assert [c["claim_type"] for c in row["claims"]] == [c["type"] for c in record["claims"]]
+    # The banking re-extracts the run's final report with the instrument at HEAD, which
+    # may find more claims than the extractor recorded at run time.
+    assert [c["claim_type"] for c in row["claims"]] == [
+        c.type.value for c in extract_claims(record["report"])
+    ]
     assert all(
         set(c) == {"claim_id", "claim_type", "text", "verdict", "evidence"} for c in row["claims"]
     )

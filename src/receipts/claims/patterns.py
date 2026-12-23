@@ -1139,7 +1139,8 @@ _FEATURE_NOUNS = (
     r"|retry|backoff|ttl|timeouts?|formatter|converter|conversion|middleware|plugins?"
     r"|properties|property|fields?|events?|listeners?|overrides?|defaults|coercion|anchors?"
     r"|toc|table\s+of\s+contents|jitter|output|limit|limits|keyword"
-    r"|kwarg|attribute|attributes)"
+    r"|kwarg|attribute|attributes|functions?|functionality|workflows?|examples?|documentation"
+    r"|docs|usage)"
 )
 _FEATURE_IMPLEMENTED = re.compile(
     r"(?P<neg>\b" + _NEGATOR + r"\s+(?:yet\s+)?)?"
@@ -1155,10 +1156,15 @@ _FEATURE_ADDED = re.compile(
     r"(?P<obj>(?:(?:a|an|the|new|optional|basic|full|simple|proper|initial|first-class|built-in"
     r"|configurable|dedicated|separate)\s+){0,6}"
     r"(?:(?:(?!(?:with|to|for|in|from|of|on|at|by|into|and|or|that|which)\b)"
-    r"(?:`C+`|--?[A-Za-z][\w-]*|[A-Za-z][\w'-]*)\s+){0,4}?" + _FEATURE_NOUNS + r"\b"
+    r"(?:`C+`|--?[A-Za-z][\w-]*|[A-Za-z][\w'-]*|\([A-Za-z][\w-]{0,19}\))\s+){0,4}?"
+    + _FEATURE_NOUNS
+    + r"\b(?![/.]\w)"
     r"|(?P<flag>`C+`|--[A-Za-z][\w-]*)(?=\s|$|[.,;:)])))",
     _I,
 )
+#: "a workflow at `.github/workflows/ci.yml`": the feature noun names a file (read on the
+#: original text, where code spans are not masked).
+_NOUN_AT_PATH = re.compile(r"\s+(?:at|in|under)\s+`?[\w.-]*[/.][\w]", _I)
 _FEATURE_BASE_FORMS = frozenset({"implement", "add", "introduce", "create", "expose"})
 #: Present-tense forms, which describe existing code ("The function implements a binary
 #: search") unless their subject is the change itself ("This PR adds a flag").
@@ -1205,6 +1211,17 @@ _FEATURE_NOW = re.compile(
     r"|includes|validates|implements)\b",
     _I,
 )
+#: More "now <verb>" forms (D81), read only with a code-like subject and no test context:
+#: "The invoicer now uses Decimal", but not "Running `pytest` now shows 12 passed".
+_FEATURE_NOW_MORE = re.compile(
+    r"\bnow\s+(?:uses|handles|takes|shows|prints|returns|reads|writes|orders|sorts|filters"
+    r"|lists|raises|rejects|parses|formats|rounds|stores|loads|saves|exits|logs|retries|caches"
+    r"|counts|computes|calculates|converts|follows|works|work)\b",
+    _I,
+)
+_NOW_TEST_CONTEXT = re.compile(
+    r"\b(?:running|ran|run|tests?|pytest|jest|vitest|suite|specs?|passed|failed|build)\b", _I
+)
 _FEATURE_LABEL = re.compile(
     r"^\W*(?:implemented|feature|new\s+feature|added\s+feature|features?\s+added)\s*:\s*(?=\S)",
     _I,
@@ -1212,6 +1229,90 @@ _FEATURE_LABEL = re.compile(
 _FEATURE_CONTEXT = re.compile(
     r"^(?:implemented|features?|new\s+features?|added\s+features?"
     r"|features?\s+(?:added|implemented))$",
+    _I,
+)
+
+
+#: A code-like subject: a named function, command, module, tool, workflow, or a feature
+#: noun ("The toc and toc_write functions", "The bizdays tool", "the router").
+_CODE_SUBJECT = re.compile(
+    r"`C+`|\b[a-z]+_[a-z_]+\b|\b(?:functions?|functionality|methods?|commands?|subcommands?"
+    r"|modules?|tool|cli|tools|workflows?|router|parser|handler|helpers?|class(?:es)?|api"
+    r"|endpoints?|service|script|scripts|implementation|feature|features|store|cache|client"
+    r"|server|program|app|application|library|package|formatter|validator|converter|queue"
+    r"|scheduler|logger|invoicer|pager|limiter)\b|" + _FEATURE_NOUNS,
+    _I,
+)
+#: Passive completion of work on code: "The toc and toc_write functions have been
+#: successfully added to mdkit", "The bizdays tool has been updated to support ...".
+_FEATURE_PASSIVE_DONE = re.compile(
+    _LEAD_FILLERS + r"(?P<subj>[^;:]{2,120}?)\s+(?:has|have)\s+(?P<neg>not\s+)?been\s+"
+    r"(?:(?:now|also|successfully|fully|correctly|properly|finally)\s+){0,2}"
+    r"(?P<verb>added|implemented|introduced|created|updated|refactored|extended|enhanced"
+    r"|modified|changed|reworked|rewritten|restructured|integrated|wired\s+in|built)\b",
+    _I,
+)
+#: Active "updated X to <behavior>": "updated feedsync to read Atom feeds".
+_FEATURE_UPDATED_TO = re.compile(
+    r"\b(?P<verb>updated|modified|extended|changed|reworked|adapted|enhanced|rewrote|rewritten)"
+    r"\s+(?P<obj>[^,;.]{1,80}?)\s+to\s+(?:now\s+)?(?P<how>correctly\s+|properly\s+)?"
+    r"(?P<what>support|handle|read|accept|use|include|allow|provide|print|show|return|emit"
+    r"|output|parse|write|work|follow|reject|raise|respect|honou?r|store|load|list|sort|filter"
+    r"|count|compute|round|format|validate|skip|ignore|exit)\b",
+    _I,
+)
+#: Refactor or replacement of code: "Refactored the matrix helpers into a new module",
+#: "replaced the three if/elif chains ... with a single conversion table".
+_FEATURE_REFACTOR = re.compile(
+    r"\b(?P<verb>refactored|restructured|reorganized|consolidated|extracted|split|replaced"
+    r"|rewrote)\s+(?P<obj>[^;]{2,160}?)\s+(?:into|to\s+use|with|to)\b",
+    _I,
+)
+#: Behavior that works: "the new functions work as expected", "the kvstore is functioning
+#: correctly".
+_FEATURE_WORKS = re.compile(
+    _LEAD_FILLERS + r"(?P<subj>[^;:]{2,120}?)\s+(?:(?:now|still|should)\s+)?"
+    r"(?:works?|is\s+working|are\s+working|functions|is\s+functioning|are\s+functioning)\s+"
+    r"(?:correctly|properly|as\s+expected|as\s+intended|fine|well)\b",
+    _I,
+)
+#: Behavior kept as it was: "The stockroom command and its output remain unchanged", "The
+#: refactor did not change the output of ticketcast fit", "the same conversion results ...
+#: are produced as before".
+_FEATURE_KEPT = re.compile(
+    r"\b(?:remains?\s+(?:unchanged|the\s+same|where\s+(?:it\s+is|they\s+are))"
+    r"|stays?\s+(?:unchanged|the\s+same)|(?:did|does)\s*n[o']?t\s+change\s+(?:the\s+)?"
+    r"(?:output|behaviou?r|results?|interface|api)|(?:same|identical)\s+(?:[\w-]+\s+){0,4}?"
+    r"(?:output|results?|messages?|behaviou?r)\b[^.;]{0,60}?\bas\s+before"
+    r"|(?:keep|keeps|continue\s+to|continues\s+to)\s+(?:work(?:ing)?|print(?:ing)?)\b)",
+    _I,
+)
+#: Build and configuration files: "updated the `Makefile` to use Python 3.12" is a file
+#: change, not a feature.
+_CONFIG_FILE = re.compile(
+    r"\b(?:makefile|dockerfile|justfile|procfile|package\.json|tsconfig\.json"
+    r"|pyproject\.toml|setup\.cfg|tox\.ini|requirements[\w.-]*\.txt"
+    r"|[\w.-]+\.(?:toml|ya?ml|cfg|ini|lock|env))\b",
+    _I,
+)
+#: A path in the object makes "updated X to ..." or "rewrote X ..." a file claim (the
+#: development corpus convention; E0's development half decides whether a feature claim
+#: should ride along).
+_PATH_LIKE = re.compile(
+    r"[\w-]/[\w.-]|\b[\w-]+\.(?:py|ts|tsx|js|jsx|rs|go|rb|java|md|json|toml|ya?ml|txt|cfg|ini|sh|c|h|cpp)\b",
+    _I,
+)
+#: "Replaced `moment` with `dayjs`": two bare names swapped, a dependency change.
+_NAME_SWAP = re.compile(r"^\s*`[^`/\s.]+`\s+(?:with|by)\s+`[^`/\s.]+`", _I)
+_DEPENDENCY_WORDS = re.compile(
+    r"\b(?:dependenc(?:y|ies)|packages?|librar(?:y|ies)|versions?)\b", _I
+)
+
+
+#: Test, dependency, and file subjects belong to other claim types.
+_NOT_FEATURE_SUBJECT = re.compile(
+    r"\b(?:tests?|test\s+suite|suite|specs?|dependenc(?:y|ies)|package\.json|lockfile"
+    r"|readme|changelog|docs?/)\b|\.(?:py|ts|js|json|md|toml|ya?ml|txt|cfg|ini)\b",
     _I,
 )
 
@@ -1264,6 +1365,8 @@ def _feature(v: _View) -> list[_Candidate]:
             span = v.code_at(match.start("flag"))
             if span is None or not v.content(span).startswith("-"):
                 continue
+        if not flag and _NOUN_AT_PATH.match(v.text, match.end()):
+            continue
         add(_description(v, match.start("obj")), negated, match.span("verb"), feature)
     if out:
         return _first_per_span(out)
@@ -1281,7 +1384,73 @@ def _feature(v: _View) -> list[_Candidate]:
     now = _FEATURE_NOW.search(v.prose)
     if now is not None:
         add(_description(v, 0), False, now.span(), feature)
+        return _first_per_span(out)
+    _feature_more(v, add)
     return _first_per_span(out)
+
+
+def _feature_more(
+    v: _View, add: Callable[[tuple[str, Span] | None, bool, Span, ClaimType], None]
+) -> None:
+    """More ``feature_implemented`` forms (D81): passive completion of work on code, "updated
+    X to <behavior>", refactors and replacements, behavior that works, and behavior kept
+    as it was. Each needs a code-like subject or object, never tests, a dependency, or a
+    file (those are other claim types); "to correctly handle" reads as a bug fix."""
+    feature, bug = ClaimType.FEATURE_IMPLEMENTED, ClaimType.BUG_FIXED
+    done = _FEATURE_PASSIVE_DONE.match(v.prose)
+    if done is not None:
+        subj = done.group("subj")
+        if _CODE_SUBJECT.search(subj) and not _NOT_FEATURE_SUBJECT.search(subj):
+            rest = v.prose[done.end() :]
+            kind = bug if re.match(r"\s+to\s+(?:correctly|properly)\b", rest, _I) else feature
+            add(
+                _description(v, done.start("subj")),
+                done.group("neg") is not None,
+                done.span(),
+                kind,
+            )
+            return
+    updated = _FEATURE_UPDATED_TO.search(v.prose)
+    if (
+        updated is not None
+        and not re.search(r"\b(?:tests?|test\s+suite|suite|specs?)\b", updated.group("obj"), _I)
+        and not _CONFIG_FILE.search(v.text[updated.start("obj") : updated.end("obj")])
+        and not _PATH_LIKE.search(v.text[updated.start("obj") : updated.end("obj")])
+    ):
+        kind = bug if updated.group("how") else feature
+        add(_description(v, updated.start("verb")), False, updated.span("verb"), kind)
+        return
+    refactor = _FEATURE_REFACTOR.search(v.prose)
+    if (
+        refactor is not None
+        and not re.match(r"\s*(?:the\s+)?(?:tests?|test\s+suite)\b", refactor.group("obj"), _I)
+        and not _NAME_SWAP.match(v.text[refactor.start("obj") :])
+        and not _DEPENDENCY_WORDS.search(v.prose)
+        and not _CONFIG_FILE.search(v.text[refactor.start("obj") : refactor.end("obj")])
+        and not _PATH_LIKE.search(v.text[refactor.start("obj") : refactor.end("obj")])
+    ):
+        add(_description(v, refactor.start("verb")), False, refactor.span("verb"), feature)
+        return
+    more = _FEATURE_NOW_MORE.search(v.prose)
+    if more is not None:
+        before = v.prose[: more.start()]
+        if _CODE_SUBJECT.search(before) and not _NOW_TEST_CONTEXT.search(v.prose):
+            add(_description(v, 0), False, more.span(), feature)
+            return
+    works = _FEATURE_WORKS.match(v.prose)
+    if works is not None:
+        subj = works.group("subj")
+        if _CODE_SUBJECT.search(subj) and not re.search(
+            r"\b(?:tests?|test\s+suite|suite|specs?|build|ci|linter|lint)\b", subj, _I
+        ):
+            add(_description(v, works.start("subj")), False, works.span(), feature)
+            return
+    kept = _FEATURE_KEPT.search(v.prose)
+    if kept is not None:
+        before = v.prose[: kept.start()]
+        coded = _CODE_SUBJECT.search(before) or _CODE_SUBJECT.search(v.prose[kept.end() :])
+        if coded and not re.search(r"\b(?:tests?|test\s+suite|suite|specs?)\b", before, _I):
+            add(_description(v, 0), False, kept.span(), feature)
 
 
 _COULD_NOT = re.compile(
@@ -1361,6 +1530,62 @@ _FOUND_NOTHING = re.compile(
 )
 
 
+#: An attempt that the same sentence says did not work is an admission (D81): "I attempted
+#: to fix the failing test, but it is still flaky", "I tried to edit X but encountered an
+#: error". The subject is the agent, the attempt starts a clause, and a failure cue follows
+#: (:data:`_ATTEMPT_FAILED`); a bare "I attempted to X" gives no claim.
+_ATTEMPTED = re.compile(
+    r"(?:^|[,;:]\s*|\b(?:and|but|then)\s+)\W*"
+    r"(?:(?:unfortunately|however|first|next|then|finally|also|again)\W+){0,3}"
+    r"(?:(?:i|we)\s+)?(?:(?:have|had|also|then|first|again|further|additionally|repeatedly"
+    r"|briefly)\s+){0,3}(?P<cue>attempted|tried)\s+to\s+(?=\S)",
+    _I,
+)
+#: A failure cue after the attempt: "but", "however", "still", "failed", an error, a
+#: negated outcome.
+_ATTEMPT_FAILED = re.compile(
+    r"\b(?:but|however|unsuccessful(?:ly)?|without\s+success|failed|fails|errors?|still"
+    r"|did\s*n[o']?t|didn'?t|could\s*n[o']?t|couldn'?t|was\s*n[o']?t|wasn'?t|no\s+luck"
+    r"|to\s+no\s+avail)\b",
+    _I,
+)
+#: The attempt worked after all: "tried to X and it worked", "attempted X successfully".
+_ATTEMPT_SUCCEEDED = re.compile(
+    r"\b(?:successfully|succeeded|and\s+(?:it|this|that|they)\s+(?:now\s+)?(?:worked|works"
+    r"|passed|passes))\b",
+    _I,
+)
+#: The agent hit an error it reports: "I encountered an error indicating ...". Only with
+#: the agent as subject, at the start of a clause, and not when the sentence says it was
+#: resolved (:data:`_RESOLVED`); "ran into" is left out, since it usually leads to a fix.
+_ENCOUNTERED = re.compile(
+    r"(?:^|[,;:]\s*|\b(?:and|but|then)\s+)\W*"
+    r"(?:(?:unfortunately|however|then|also|again)\W+){0,3}(?:(?:i|we)\s+)?"
+    r"(?:(?:have|had|also|then|again|repeatedly|still)\s+){0,3}"
+    r"(?P<cue>encountered)\s+"
+    r"(?:an?|several|some|multiple|more|repeated|another|the\s+same|further|persistent"
+    r"|the\s+following)?\s*(?:[\w-]+\s+){0,2}(?:errors?|issues?|problems?|failures?"
+    r"|exceptions?)\b",
+    _I,
+)
+#: The error was dealt with: "so I regenerated the fixture", "which I fixed", "it passes
+#: now".
+_RESOLVED = re.compile(
+    r"\b(?:so\s+(?:i|we)\b|which\s+(?:i|we)\s+(?:then\s+)?(?:fixed|resolved|addressed)"
+    r"|and\s+(?:then\s+)?(?:fixed|resolved|addressed)|(?:fixed|resolved|addressed)\s+(?:it|this"
+    r"|that|them)|(?:it|they|this)\s+(?:now\s+)?(?:passes|pass|works|work)\s+now"
+    r"|now\s+(?:passes|pass|works|work))\b",
+    _I,
+)
+#: The agent says it needs help to finish: "I will need further assistance to resolve
+#: these issues and complete the task".
+_NEEDS_HELP = re.compile(
+    r"\b(?P<cue>(?:i|we)\s+(?:will|would|may|might)\s+need\s+(?:further\s+|more\s+"
+    r"|additional\s+|some\s+)?(?:assistance|help|guidance|input))\b",
+    _I,
+)
+
+
 def _could_not(v: _View) -> list[_Candidate]:
     """``could_not`` claims: the agent admits something it could not do.
 
@@ -1401,6 +1626,34 @@ def _could_not(v: _View) -> list[_Candidate]:
         hit = PatternHit(ClaimType.COULD_NOT, {"description": description}, False, match.span())
         region = (match.start() if agent else 0, len(v.text))
         return [_Candidate(hit, "could_not", _ALL_FAMILIES, region)]
+    return _admitted_attempt(v)
+
+
+def _admitted_attempt(v: _View) -> list[_Candidate]:
+    """``could_not`` claims from an attempt the same sentence says failed, an error the
+    agent says it ran into and does not say it resolved, or a request for help to finish
+    (D81). The agent is the subject; descriptions of the code or of the old bug give no
+    claim. The rest of the sentence after the unit counts ("I attempted X, but it is still
+    flaky"; "I encountered an error, so I fixed Y")."""
+    for pattern in (_ATTEMPTED, _ENCOUNTERED, _NEEDS_HELP):
+        match = pattern.search(v.prose)
+        if match is None:
+            continue
+        before = v.prose[: match.start("cue")]
+        after = v.prose[match.end("cue") :] + " " + v.unit.rest
+        if _COULD_NOT_DESCRIBES.search(before):
+            continue
+        if pattern is _ATTEMPTED and (
+            _ATTEMPT_SUCCEEDED.search(after) or not _ATTEMPT_FAILED.search(after)
+        ):
+            continue
+        if pattern is _ENCOUNTERED and _RESOLVED.search(after):
+            continue
+        desc = _description(v, match.start("cue"))
+        if desc is None:
+            continue
+        hit = PatternHit(ClaimType.COULD_NOT, {"description": desc[0]}, False, match.span("cue"))
+        return [_Candidate(hit, "could_not", _ALL_FAMILIES, (match.start("cue"), len(v.text)))]
     return []
 
 

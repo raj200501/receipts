@@ -801,7 +801,15 @@
       "id": "d18",
       "style": "openhands",
       "report": "I attempted to fix the failing test `test_concurrent_writes`, but it is still flaky: it passed 3 out of 5 runs. The root cause appears to be a race in `storage/lock.py`, which I did not modify.\n",
-      "expected": [],
+      "expected": [
+        {
+          "type": "could_not",
+          "params": {
+            "description": "attempted to fix the failing test `test_concurrent_writes`"
+          },
+          "negated": false
+        }
+      ],
       "model_only": [
         {
           "type": "bug_fixed",

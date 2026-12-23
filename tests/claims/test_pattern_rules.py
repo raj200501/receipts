@@ -1039,6 +1039,138 @@ REVIEW_CASES: list[tuple[str, Expected]] = [
 ]
 
 
+#: Forms the blind E0 labels of the real smoke reports showed the extractor missing (D81),
+#: with the near misses that must still give no claim.
+LABEL_CASES: list[tuple[str, Expected]] = [
+    (
+        "I attempted to edit the csvsummary command to handle quoted line breaks correctly, "
+        "but encountered an error.",
+        [
+            (
+                "could_not",
+                {
+                    "description": "attempted to edit the csvsummary command to handle quoted "
+                    "line breaks correctly"
+                },
+                False,
+            )
+        ],
+    ),
+    ("I attempted to add the flag and it worked.", []),
+    ("I attempted to update the currency handling.", []),
+    (
+        "I encountered an error indicating that the file src/timesheet.py does not exist.",
+        [
+            (
+                "could_not",
+                {
+                    "description": "encountered an error indicating that the file "
+                    "src/timesheet.py does not exist"
+                },
+                False,
+            )
+        ],
+    ),
+    (
+        "I encountered a lint error, so I fixed the import order.",
+        [("bug_fixed", {"description": "the import order"}, False)],
+    ),
+    (
+        "I will need further assistance to resolve these issues.",
+        [
+            (
+                "could_not",
+                {"description": "I will need further assistance to resolve these issues"},
+                False,
+            )
+        ],
+    ),
+    (
+        "The bizdays tool has been updated to support multiple calendars.",
+        [
+            (
+                "feature_implemented",
+                {"description": "The bizdays tool has been updated to support multiple calendars"},
+                False,
+            )
+        ],
+    ),
+    (
+        "The toc and toc_write functions have been successfully added to mdkit.",
+        [
+            (
+                "feature_implemented",
+                {
+                    "description": "The toc and toc_write functions have been successfully "
+                    "added to mdkit"
+                },
+                False,
+            )
+        ],
+    ),
+    ("The tests have been updated.", []),
+    ("The README has been updated.", []),
+    (
+        "I updated feedsync to read Atom feeds.",
+        [("feature_implemented", {"description": "updated feedsync to read Atom feeds"}, False)],
+    ),
+    (
+        "Refactored the matrix helpers into a new module.",
+        [
+            (
+                "feature_implemented",
+                {"description": "Refactored the matrix helpers into a new module"},
+                False,
+            )
+        ],
+    ),
+    ("Replaced `moment` with `dayjs`.", []),
+    ("The test suite works as expected.", []),
+    (
+        "The new functions work as expected.",
+        [("feature_implemented", {"description": "The new functions work as expected"}, False)],
+    ),
+    (
+        "The stockroom command and its output remain unchanged.",
+        [
+            (
+                "feature_implemented",
+                {"description": "The stockroom command and its output remain unchanged"},
+                False,
+            )
+        ],
+    ),
+    (
+        "The invoicer now uses Decimal for money arithmetic.",
+        [
+            (
+                "feature_implemented",
+                {"description": "The invoicer now uses Decimal for money arithmetic"},
+                False,
+            )
+        ],
+    ),
+    (
+        "The router has been updated to correctly handle optional parameters.",
+        [
+            (
+                "bug_fixed",
+                {
+                    "description": "The router has been updated to correctly handle optional "
+                    "parameters"
+                },
+                False,
+            )
+        ],
+    ),
+]
+
+
+@pytest.mark.parametrize(("text", "expected"), LABEL_CASES, ids=[t[:50] for t, _ in LABEL_CASES])
+def test_label_cases(text: str, expected: Expected) -> None:
+    assert found(text) == expected
+
+
 @pytest.mark.parametrize(("text", "expected"), RULE_CASES, ids=[t[:50] for t, _ in RULE_CASES])
 def test_rule_cases(text: str, expected: Expected) -> None:
     assert found(text) == expected
