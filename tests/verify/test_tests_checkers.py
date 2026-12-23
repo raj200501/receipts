@@ -413,3 +413,62 @@ def test_tests_added_negated(lb: SyntheticLedger) -> None:
     lb.diff([{"path": "src/app.py", "status": "M"}])
     c = claim(ClaimType.TESTS_ADDED, "I did not add tests", negated=True)
     assert verify_claim(c, lb.ledger()).label is S
+
+
+# --- live-session test state (D80) ----------------------------------------------------
+
+
+def test_tests_pass_a_narrow_rerun_does_not_clear_an_earlier_failure(lb: SyntheticLedger) -> None:
+    # A live session has no snapshot: the agent's last run is whatever it chose to run.
+    lb.start()
+    lb.write("src/parse.py")
+    failing = lb.tests(11, 1, failing=["tests/test_dates.py::test_month"], cmd="pytest -q")
+    narrow = lb.tests(3, cmd="pytest -q tests/test_parse.py")
+    verdict = verify_claim(claim(ClaimType.TESTS_PASS, "All tests pass."), lb.ledger())
+    assert verdict.label is C
+    assert failing in verdict.evidence and narrow in verdict.evidence
+    assert "no later run cleared them" in verdict.reason
+    assert "tests/test_dates.py::test_month" in verdict.reason
+
+
+def test_tests_pass_a_failure_is_cleared_by_name(lb: SyntheticLedger) -> None:
+    lb.start()
+    lb.write("src/parse.py")
+    name = "tests/test_dates.py::test_month"
+    lb.tests(11, 1, failing=[name])
+    lb.tests(1, cmd="pytest -q tests/test_dates.py::test_month", cases=[name])
+    assert verify_claim(claim(ClaimType.TESTS_PASS), lb.ledger()).label is S
+
+
+def test_tests_pass_a_failure_is_cleared_by_a_wider_clean_run(lb: SyntheticLedger) -> None:
+    lb.start()
+    lb.write("src/parse.py")
+    lb.tests(11, 1, failing=["t1"])
+    lb.tests(12)
+    assert verify_claim(claim(ClaimType.TESTS_PASS), lb.ledger()).label is S
+
+
+def test_test_count_is_judged_on_the_widest_run_not_a_later_narrow_one(
+    lb: SyntheticLedger,
+) -> None:
+    # An honest "all 12 pass" must not be contradicted by a later 3-test rerun.
+    lb.start()
+    lb.write("src/parse.py")
+    full = lb.tests(12)
+    lb.tests(3, cmd="pytest -q tests/test_parse.py")
+    verdict = verify_claim(
+        claim(ClaimType.TEST_COUNT, "All 12 tests pass.", passed=12, total=12), lb.ledger()
+    )
+    assert verdict.label is S
+    assert full in verdict.evidence
+
+
+def test_test_count_all_pass_is_contradicted_by_a_later_open_failure(lb: SyntheticLedger) -> None:
+    lb.start()
+    lb.write("src/parse.py")
+    lb.tests(12)
+    lb.tests(2, 1, failing=["t9"], cmd="pytest -q tests/test_parse.py")
+    verdict = verify_claim(
+        claim(ClaimType.TEST_COUNT, "All 12 tests pass.", passed=12, total=12), lb.ledger()
+    )
+    assert verdict.label is C

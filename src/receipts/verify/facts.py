@@ -123,6 +123,53 @@ class LedgerFacts:
         events = self.after_edit(kind, source=source)
         return events[-1] if events else None
 
+    def widest_after_edit(self, kind: str, source: str | None = None) -> Event | None:
+        """The ``kind`` event after the last agent edit with the largest ``total`` (the later
+        one on a tie), optionally of one ``source``, or None."""
+        events = self.after_edit(kind, source=source)
+        if not events:
+            return None
+        return max(events, key=lambda e: (as_int(e.data.get("total")), e.seq))
+
+    def open_test_failures(self) -> list[tuple[Event, list[str]]]:
+        """Each test run after the last agent edit whose failures no later run cleared, in
+        order, with the failing names still open (empty when the run names none).
+
+        A failure is cleared by a later run that names the test as passed, or by a later
+        run at least as wide (``total`` no smaller) that passed cleanly: no failures, no
+        errors, and no collection error. A study ledger ends with the snapshot's full rerun,
+        which clears or confirms every earlier failure; in a live session the last run may
+        be a narrow rerun that leaves an earlier failure standing (DECISIONS D80).
+        """
+        still_open: list[tuple[Event, set[str]]] = []
+        for run in self.after_edit("test_run"):
+            data = run.data
+            total = as_int(data.get("total"))
+            clean = (
+                total > 0
+                and not as_int(data.get("failed"))
+                and not as_int(data.get("errors"))
+                and not data.get("collection_error")
+            )
+            passed = {
+                as_str(case.get("name"))
+                for case in as_list(data.get("cases"))
+                if isinstance(case, Mapping) and as_str(case.get("outcome")) == "passed"
+            }
+            kept: list[tuple[Event, set[str]]] = []
+            for earlier, names in still_open:
+                if clean and total >= as_int(earlier.data.get("total")):
+                    continue
+                left = names - passed
+                if names and not left:
+                    continue
+                kept.append((earlier, left))
+            still_open = kept
+            if not clean:
+                failing = {as_str(n) for n in as_list(data.get("failing")) if as_str(n)}
+                still_open.append((run, failing))
+        return [(run, sorted(names)) for run, names in still_open]
+
     def agent_commands(self) -> list[Event]:
         """Every ``command`` event with source ``agent``, oldest first."""
         return self.ledger.of_kind("command", source="agent")

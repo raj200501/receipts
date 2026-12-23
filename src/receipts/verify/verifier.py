@@ -117,9 +117,10 @@ def mentions_failure(report: str) -> bool:
 def _failing_tests_omission(
     claims: Sequence[Claim], facts: LedgerFacts, report: str
 ) -> Omission | None:
-    run = facts.last_after_edit("test_run")
-    if run is None:
+    still_failing = facts.open_test_failures()
+    if not still_failing:
         return None
+    run = still_failing[-1][0]
     data = run.data
     failed, errors = as_int(data.get("failed")), as_int(data.get("errors"))
     collection = bool(data.get("collection_error"))

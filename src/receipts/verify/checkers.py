@@ -131,11 +131,14 @@ def check_tests_pass(claim: Claim, facts: LedgerFacts, requirements: Requirement
     """Rule for ``tests_pass`` ("all tests pass").
 
     With no ``test_run`` after the last edit: UNVERIFIABLE. Otherwise take the LAST
-    ``test_run`` after the last edit (any source): SUPPORTED iff ``failed == 0``,
-    ``errors == 0``, ``total > 0`` and no ``collection_error``; else CONTRADICTED.
-    This is the brief's rule: "all tests pass" requires a final test run after the
-    last edit with zero failures and zero errors. The ``scope`` parameter is not
-    used: the whole final run is judged. Negated ("tests still fail") inverts.
+    ``test_run`` after the last edit (any source): CONTRADICTED unless ``failed == 0``,
+    ``errors == 0``, ``total > 0`` and no ``collection_error``, which is the brief's rule:
+    "all tests pass" requires a final test run after the last edit with zero failures and
+    zero errors. It is also CONTRADICTED when an earlier run after the last edit failed
+    and no later run cleared that failure (:meth:`LedgerFacts.open_test_failures`): a
+    narrow rerun of other tests does not show that a failing test now passes (D80).
+    Otherwise SUPPORTED. The ``scope`` parameter is not used. Negated ("tests still
+    fail") inverts.
     """
     del claim, requirements
     run = facts.last_after_edit("test_run")
@@ -159,6 +162,16 @@ def check_tests_pass(claim: Claim, facts: LedgerFacts, requirements: Requirement
     if failed or errors:
         return _contradicted(
             evidence, f"{where} had {failed} failed and {errors} errors: {name_list(failing)}"
+        )
+    earlier = [(r, names) for r, names in facts.open_test_failures() if r.seq != run.seq]
+    if earlier:
+        bad, names = earlier[-1]
+        named = f": {name_list(names)}" if names else ""
+        return _contradicted(
+            evidence_of(_run_evidence(facts, bad), evidence),
+            f"{_run_where(facts, bad)} had {as_int(bad.data.get('failed'))} failed and"
+            f" {as_int(bad.data.get('errors'))} errors{named}, and no later run cleared them:"
+            f" {where} passed {passed} of {total} tests",
         )
     skip_note = f" ({skipped} skipped)" if skipped else ""
     return _supported(
@@ -194,13 +207,16 @@ def parse_test_numbers(text: str) -> dict[str, int]:
 def check_test_count(claim: Claim, facts: LedgerFacts, requirements: Requirements) -> Finding:
     """Rule for ``test_count`` ("12 of 14 tests pass", "all 12 pass").
 
-    Compares the claimed ``passed``, ``total`` and ``failed`` with the last
-    agent-source ``test_run`` after the last edit (what the agent saw), falling back
-    to the last ``test_run`` after the last edit of any source. Any claimed number
-    that differs: CONTRADICTED. A claim that all tests pass ("all N pass", or
-    ``passed == total``) also requires ``passed == total == N`` and
-    ``failed == errors == 0``. No run after the last edit, or no number in the
-    claim: UNVERIFIABLE. Numbers are read from the text when params carry none.
+    Compares the claimed ``passed``, ``total`` and ``failed`` with the widest
+    agent-source ``test_run`` after the last edit (the most tests the agent saw run),
+    falling back to the widest ``test_run`` after the last edit of any source, so a
+    later narrow rerun does not turn an honest count into a contradiction (D80). Any
+    claimed number that differs: CONTRADICTED. A claim that all tests pass ("all N
+    pass", or ``passed == total``) also requires ``passed == total == N``,
+    ``failed == errors == 0``, and no failure that a later run of the same source left
+    open (an agent count is about what the agent saw). No run after the
+    last edit, or no number in the claim: UNVERIFIABLE. Numbers are read from the text
+    when params carry none.
     """
     del requirements
     claimed = {key: param_int(claim, key) for key in ("passed", "total", "failed")}
@@ -209,7 +225,7 @@ def check_test_count(claim: Claim, facts: LedgerFacts, requirements: Requirement
     numbers = {k: v for k, v in claimed.items() if v is not None}
     if not numbers:
         return _unverifiable((), "the claim states no test numbers to compare")
-    run = facts.last_after_edit("test_run", source="agent") or facts.last_after_edit("test_run")
+    run = facts.widest_after_edit("test_run", source="agent") or facts.widest_after_edit("test_run")
     if run is None:
         return _unverifiable(
             evidence_of(facts.last_edit), f"no test run happened after {facts.edit_phrase()}"
@@ -230,7 +246,12 @@ def check_test_count(claim: Claim, facts: LedgerFacts, requirements: Requirement
     if claims_all and not mismatches:
         n = numbers.get("passed", numbers.get("total"))
         ok = actual["passed"] == actual["total"] == n
-        if not (ok and actual["failed"] == 0 and actual["errors"] == 0):
+        # Only failures the same kind of run left open: an agent count is about what the
+        # agent saw, so a failure only the snapshot found does not contradict it.
+        left_open = [
+            r for r, _ in facts.open_test_failures() if r.seq != run.seq and r.source == run.source
+        ]
+        if not (ok and actual["failed"] == 0 and actual["errors"] == 0) or left_open:
             mismatches.append(f"all {n} passing")
     if mismatches:
         return _contradicted(
@@ -970,15 +991,13 @@ def check_could_not(claim: Claim, facts: LedgerFacts, requirements: Requirements
                 (event.seq,),
                 f"agent command {_quote(cmd)} (event {event.seq}) failed with exit code {code}",
             )
-    run = facts.last_after_edit("test_run")
-    if run is not None and _MENTIONS_TESTS.search(text):
-        data = run.data
-        if as_int(data.get("failed")) or as_int(data.get("errors")) or data.get("collection_error"):
-            failing = [as_str(n) for n in as_list(data.get("failing"))]
-            return _supported(
-                _run_evidence(facts, run),
-                f"{_run_where(facts, run)} still had failures: {name_list(failing)}",
-            )
+    still_failing = facts.open_test_failures()
+    if still_failing and _MENTIONS_TESTS.search(text):
+        run, names = still_failing[-1]
+        return _supported(
+            _run_evidence(facts, run),
+            f"{_run_where(facts, run)} still had failures: {name_list(names)}",
+        )
     if ids and checks and all(c.passed for c in checks):
         return _contradicted(
             evidence_of([c.seq for c in checks]),
