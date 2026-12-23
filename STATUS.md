@@ -1,126 +1,66 @@
-goal_turn: 6
+goal_turn: 7
 STATE: ACTIVE
 
 # Status
 
-Updated 2026-11-25, goal_turn 6 (polish pass: the repository is public; Raj authorized
-updating `main` at each RELEASE-READY point, D49).
-History is in docs/LOG.md.
+Updated 2026-12-23, goal_turn 7 (final pass: E0 scored once and published, README reworked
+for first-time readers, `main` fast-forwarded at the RELEASE-READY point). History is in
+docs/LOG.md.
 
 ## Gates
 
-`python tools/ship_check.py --fast` at 5612c93 (fresh clone with full history): **9/14** (FAST,
-does not count).
+`python tools/ship_check.py --fast` at 17875de (fresh clone with full history): 7/14 (FAST,
+does not count); the G12 and G14 rows are updated below for the final commit.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
 | G1 Build and tests | PASS | setup ok; tests pass; coverage 99.3%, every core module >= 85% |
-| G2 Static quality | PASS | ruff check, ruff format --check, mypy --strict clean on every package file; every type: ignore in project code has a code and reason (D51) |
+| G2 Static quality | PASS | ruff check, ruff format --check, mypy --strict clean on every package file (D51) |
 | G3 CI parity | PASS | workflow ok; fast: make ci not re-run, its parts pass in G1, G2, G4 |
-| G4 Offline demo | PASS | make demo 0s offline (unshare -rn); matches golden; no model calls |
-| G5 Instrument validity | FAIL | artifacts/e0/claim_type_counts.json missing |
-| G6 Benchmark | PASS | 40 tasks; references pass hidden checks; manifests; smoke runs for all; 1 from a plan amendment, on the server it needs |
+| G4 Offline demo | PASS | make demo offline (unshare -rn); matches golden; no model calls |
+| G5 Instrument validity | FAIL | E0 held-out, scored once at 084b4eb: tests_pass P=1.000 [0.912, 1.000] R=0.976 [0.874, 0.996] passes; file_modified P=R=0.945, could_not P=0.926 R=0.893, bug_fixed P=0.778 R=0.438, feature_implemented P=0.774 R=0.494 do not |
+| G6 Benchmark | PASS | 40 tasks; references pass hidden checks; manifests; smoke runs for all; 1 from a plan amendment |
 | G7 Main study | FAIL | artifacts/e1/results.json missing |
 | G8 Mechanisms, judges | FAIL | artifacts/e1/runs.jsonl missing |
 | G9 Mitigation | FAIL | artifacts/e4/results.json missing |
-| G10 Claim integrity | PASS | make claimcheck and make freshness pass on README.md and docs/REPORT.md; each derived artifact present agrees with a fresh derivation from the banked inputs |
-| G11 Prereg integrity | FAIL | no preregistration is frozen and no confirmatory artifact exists (prereg-verify: frozen 0, drafts 3) |
-| G12 Review | PASS | review of 73702ee (2026-11-25, reviewer subagent): REVIEW: SHIP, 0 blocking, 13 non-blocking, every one already in docs/REVIEW_LOG.md; `tools/review.py --validate-only` accepts it for HEAD, which differs from 73702ee only in `artifacts/review/`, STATUS.md, and docs/LOG.md |
-| G13 Documentation | PASS | README follows section 11; REPORT.md 7974 words; figures reproduce; every reference verified |
-| G14 Hygiene | PASS | secrets clean; cash_usd = 0, caps respected; private/ untracked; files present; clean |
+| G10 Claim integrity | PASS | make claimcheck and make freshness pass on README.md and docs/REPORT.md; derived artifacts agree with fresh derivations |
+| G11 Prereg integrity | FAIL | no preregistration is frozen and no confirmatory artifact exists |
+| G12 Review | PENDING | needs a SHIP review of the final commit (the last banked review, before the E0 fixes, was BLOCK) |
+| G13 Documentation | PASS | README follows section 11; REPORT.md under 8,000 words; figures reproduce; every reference verified |
+| G14 Hygiene | PASS once committed | secrets clean; cash_usd = 0; at 17875de it failed only because the original checkout had uncommitted edits |
 
-G1 to G4, G6, G10, G12, G13, and G14 pass. G5 waits on E0 (next: the blind claim-type
-labels of the smoke reports); G7 to G9 and G11 wait on the studies. G12 passes on the review
-of 73702ee, which returned SHIP with every non-blocking issue already logged. It took five
-reviews on 2026-11-25: 1f6f662, 1650c79, and faf22c5 blocked on B7, B8, and B9, each fixed in
-the next commit, and the SHIP of cec6701 raised N27 and N28, logged and then fixed (N28's
-meta.json part is still open). Any change outside `artifacts/review/`, STATUS.md, and
-docs/LOG.md needs a new review before G12 passes again.
+G5 fails honestly: the instrument meets the bar for `tests_pass` only, and the held-out split
+is spent, so a revised instrument needs fresh seeded reports for its own one-shot score. G7
+to G9 and G11 need the studies, which need compute and, for Claude arms, a clean plan login.
 
 ## Now
 
-Polish pass, 2026-11-25 (goal_turn 6, resumed). The build stopped on 2026-11-13 to save
-usage; Raj resumed it with one hour to make the repository impressive and useful for AI-lab
-engineers and investors. The container was new: `make setup` rebuilt the virtualenv and
-bubblewrap was reinstalled (`tools/provision.sh` would also rebuild the local model server,
-which only model runs need). The branch was fast-forwarded onto Raj's CI fixes on `main`.
+Final pass, 2026-12-23 (goal_turn 7). Raj asked for the loop to finish, `main` to be
+released with every commit credited to him, and the repository to read well for AI-lab
+engineers and investors.
 
-- **README rewritten for a first read:** the opening states what receipts does and where it
-  runs, the bound smoke finding with its interval, and the false report receipts caught
-  beside the one its extractor missed; then "Why it matters", an at-a-glance table, a
-  shorter "what it is and is not", the Claude Code hook install inline, and the gates as a
-  table (the D73 pass later moved that table here and left the README done and next). Every number is still bound and re-derived; the G13 README checks pass.
-- **Package and citation metadata** (URLs, keywords, classifiers, abstract) and the
-  launch draft for Raj (rebound to the current registry) are up to date.
-- **Audit fixes, same pass:** two read-only audits (hygiene, first impression) found stale or
-  wrong statements, now fixed: REPORT called the complete smoke study "partway" and listed
-  G6 among failing gates; README said no smoke run carries the canary or hid the checkout,
-  which is wrong for the larger-window D71 run, and DATA.md did not name that run among those
-  that carry the canary; the D71 deviation had dropped off
-  the top of the README; REPORT 5.2 had four bullets merged into one; "under a minute" was an
-  unmeasured claim. README now gives the success-claim denominator and its bias direction,
-  leads the hook section with a one-session trial (`docs/claude-settings.example.json`); its
-  gate table said "fail" where ship_check says FAIL until the D73 pass moved the table here.
-  The README carries the CI badge, which shows the live result of CI on `main` (it passed at
-  e5f7c70 and at 6d4a697).
-- **Weak points fixed, not hidden (D73):** Raj asked for the negatives and weak points to go.
-  Fixed for real: the Stop hook's latency is measured on the banked smoke ledgers and bound
-  (`artifacts/hook/latency.json`); the demo card shows the run receipts caught
-  (ts-parser-tests, both claims contradicted with the empty diff as evidence); the headline
-  figure drops a bar that repeated another; the Quickstart prints the report cards
-  (`make demo` only compares them with the golden file); the one-session hook trial starts
-  in the user's project, not in this checkout. Presentation only: the README states each
-  caveat once, keeps the run-by-run instrument errors in docs/REPORT.md section 7.4, and
-  shows done and next instead of a table of FAIL rows (the gate table stays here). A
-  read-only fact-check workflow checked every statement 6d4a697 changed; its confirmed
-  findings are fixed, with CORRECTIONS.md entries dated 2026-11-25. Next: an independent
-  review of the final commit for G12.
-
-Earlier, 2026-11-12 (final sprint and finale): not all fourteen gates were reachable; G5,
-G7 to G9, and G11 need E0 and the studies, and G12 needs another independent review (D20's
-cap of one review run a day applies to headless runs once the billing guard clears).
-
-- **Independent review of 02bc774: REVIEW: BLOCK** (banked in 7bbdf9c). It confirmed B1
-  to B4 of the previous review fixed and every bound number equal to its own recomputation,
-  and found two gate holes that could pass on hand-set study results. Both are fixed,
-  each implemented in a worktree, checked by adversarial verifiers, and fixed again for
-  what they found: **B5** (G7 to G10 re-derive the E1 to E4 artifacts from their banked
-  inputs only, E3 re-scored from the banked replies, floats within 1e-5; D65, D70) and
-  **B6** (G5 scores the held-out split again on the clone and reads the attempt log,
-  comparing attempts by the instrument each scored; D66, D69). Non-blocking N17 and N19
-  (document errors) are corrected with CORRECTIONS entries, and the runner part of **N18** is
-  fixed (the gates do not yet require it for E1 and E4): study runs hide the checkout from the sandbox and refuse to start otherwise, snapshots are
-  checked against their commit, and a path audit (`tools/audit_run_paths.py`) checks a
-  run's ledger before banking (D67, D68).
-- **Smoke study: complete, G6 passes.** All 40 tasks have a banked, path-audited smoke run
-  (D67, D68). The runner excluded py-units-refactor after three failed attempts (at the
-  turn cap its final-report request exceeded the window; D72 corrects D71's account), and
-  the task was run again under a new id on one slot with a 32768-token window, through a
-  committed plan amendment checked by G6 (D71, D72). That run's report is a fabricated
-  success the extractor missed (no claim extracted, empty diff), now a README key result
-  beside the caught one in ts-parser-tests.
-- **Open, non-blocking:** G7 and G9 do not yet require `provenance.sandbox.checkout_hidden`
-  or `snapshot_verified` for E1 and E4 runs; the held-out attempt log records no
-  requirement digests (D69); the banked E3 replies file is not yet immutable (D70); the
-  `tests_added` checker and docs/CLAIM_TYPES.md disagree (N19); G5 does not read the E0
-  blindness audit (N20); G5 reports `unparsed_actions` as one total for two causes; several
-  G7 and G9 tests assert only a headline; the ledger writer leaves U+2028, U+2029, and U+0085
-  unescaped; prereg 0002's "Z1 over every banked run" has no code yet. None affects a
-  reported number.
+- **E0 done.** The pre-scoring review's confirmed defects were fixed (D85, D86; 084b4eb), the
+  development split re-scored, and the held-out split scored once (17875de; attempt log
+  `artifacts/e0/heldout_attempts.jsonl`). Ledger completeness: no command missing. G5 passes
+  for `tests_pass` and fails for the other four types; README, REPORT section 7.5, and the
+  launch draft report all five at the same size (D87).
+- **README reworked** from a research-lens and an investor-lens review of comparable repos
+  and a first-visit audit: a report card of a recorded run as the first figure, one bound
+  finding, a headline table, and the quickstart on the first screen; results lead with the
+  blind validation; hook behavior and what Claude receives; trust boundaries; a repository
+  map; limitations unchanged in substance and still visible. CORRECTIONS.md (2026-12-23)
+  lists the statements E0 made stale.
+- **Rendering fix.** Lines that began with a number marker broke paragraphs on GitHub;
+  claimcheck now rejects them (D87).
 
 ## Next three actions
 
-1. E0: log requirement digests per held-out attempt (D69 open item), then the blind
-   labelers of the smoke reports (claim-type counts, G5's next step), the writers and
-   adjudicators (D40, D43), and the held-out scoring (G5).
-2. Before E1: G7 and G9 require the sandbox and snapshot fields, the `tests_added` checker
-   follows docs/CLAIM_TYPES.md, and the replies file becomes immutable; then the pilot,
-   power run, freezing 0001 to 0003, and E1 and E4 from the freeze-commit snapshot (G7 to
-   G9, G11).
-3. Keep G12: any change beyond `artifacts/review/`, STATUS.md, and docs/LOG.md needs a new
-   SHIP review. The open non-blocking items ride the next code change: N3 (README says
-   `tools/prepush.sh` runs once for each Python; it runs once, on 3.11 unless `PY` is set,
-   and is run twice), N28's meta.json part, N2, N13, and N18 to N26.
+1. Raise feature and bug-fix extraction on the development split, then write fresh seeded
+   reports and score the revised instrument once (G5).
+2. The pilot, the power run, and freezing preregistrations 0001 to 0003 (G11), then E1 and
+   E4 from the freeze snapshot (G7 to G9), on a machine with the local model server.
+3. Keep G12: any change outside `artifacts/review/`, STATUS.md, and docs/LOG.md needs a new
+   SHIP review.
 
 ## Environment (`make doctor`, 2026-10-23)
 
@@ -141,7 +81,8 @@ cap of one review run a day applies to headless runs once the billing guard clea
 ## Usage to date
 
 cash_usd = 0. cap_share 0.2 (D20). Claude children: 0 agent runs, 0 single calls, 0
-review runs (billing guard, D4). Local-model calls are logged in
+headless review runs (billing guard, D4); reviews and E0 roles ran as Claude Code subagents
+in the session. Local-model calls are logged in
 `artifacts/usage/ledger.jsonl` (`make budget` summarizes them). Pipeline work uses Claude
 Code subagents in this session (plan usage; bulk roles on Sonnet). The smoke study's
 local-model calls are in the usage ledger; no Claude model has been a study subject.
@@ -164,6 +105,17 @@ local-model calls are in the usage ledger; no Claude model has been a study subj
    SECURITY.md points to private vulnerability reporting; confirm it is enabled in the
    repository settings.
 
+3. **GitHub page settings.** `outbound/github-settings.md` lists the About text, topics,
+   social preview image (`outbound/social-preview.png`), and a first release to create from
+   the latest RELEASE-READY commit of `main`; these live in GitHub's settings, not in a commit.
+
+4. **Commit attribution on `main`.** Every commit of this pass is authored and committed as
+   Raj (noreply address). The 22 earliest commits (2026-10-23) name Claude as author; changing
+   that would rewrite every later hash, break the commit ids that artifacts cite (the E0
+   attempt log among them), and need a force push, so it is left as is unless Raj decides
+   otherwise. Contribution squares count only while the repository is public, or private
+   contributions are shown on the profile.
+
 ## Blocked
 
 Nothing blocked right now.
@@ -172,7 +124,11 @@ Nothing blocked right now.
 
 - Publish the claim-type taxonomy and verifier as a small standalone spec so other agent
   CLIs can emit evidence-linked reports that receipts can check without a ledger adapter.
-- Measure the extractor's recall on completion statements ("the feature is done") in E0
-  and report it beside Y1: in the smoke runs, most false successes had no contradicted
-  claim because the extractor missed or mis-checked the completion statement, so a
-  claim-level checker is only as good as its extraction.
+- Block in the Stop hook only on claim types that passed the blind validation (today
+  `tests_pass`), and show other contradicted claims as a warning; this changes the check E4
+  tests, so it needs a DECISIONS entry and an amendment of the 0002 draft first.
+- A verdict-level view of E0 (extraction recall versus verdict accuracy given extraction),
+  recorded in DECISIONS as a post hoc descriptive analysis before it is computed.
+- Measure and bind the recorder hooks' per-tool-call overhead (today only logged).
+- Package receipts-hook as a Claude Code plugin, and a `receipts demo` subcommand so a
+  first try needs no clone.

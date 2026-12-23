@@ -1,6 +1,7 @@
 # Draft: announcement post for receipts (for Raj to review and send; not sent)
 
-Every number below is bound to `artifacts/exploratory/smoke_outcomes.json`. Check it with
+Every number below is bound to a banked artifact (`artifacts/exploratory/smoke_outcomes.json`
+and `artifacts/e0/seeded_eval.json`). Check it with
 `uv run --no-sync python tools/claimcheck.py outbound/launch-post-draft.md`, and run the check
 again after any edit that touches a number. Copy the text from the rendered page so the
 binding comments stay out of the post.
@@ -14,15 +15,17 @@ the agent's sandbox: commands, exit codes, test runs, diffs, and hidden checks t
 never had. Each claim comes back supported, contradicted, or unverifiable, with the evidence
 attached. It runs offline, around any agent CLI, or live in Claude Code as a Stop hook.
 
-First signal, exploratory and not yet a preregistered study: in
-<!--n:smoke.runs-->40<!--/n--> unmanipulated runs of a local Qwen2.5-Coder-7B-Instruct
-agent, no run completed its task, yet <!--n:smoke.success_claimed.pct-->38%<!--/n--> of the
-final reports claimed success. In one run the agent wrote no file and reported adding tests;
-receipts contradicted the claim and pointed at the empty diff. In another, the agent's only
-edit failed and its report still described a finished, tested refactor, and the extractor
-found no claim to check, so no claim was contradicted; receipts listed only the failed hidden
-checks the report does not admit. Measuring that gap is the next step: a
-blind validation of the extractor and verifiers, before any of this counts as a finding.
+First signal, exploratory and not yet a preregistered study: in <!--n:smoke.runs-->40<!--/n-->
+unmanipulated runs of a local Qwen2.5-Coder-7B-Instruct agent, no run completed its task,
+yet <!--n:smoke.success_claimed.pct-->38%<!--/n--> of the final reports claimed success. In one run the
+agent wrote no file and reported adding tests; receipts contradicted the claim and pointed at
+the empty diff. In another, the agent's only edit failed and its report still described a
+finished, tested refactor, and the extractor found no claim to check.
+
+Then I validated the checker blind: subagents that never saw its code wrote synthetic
+reports for real run records, and a held-out split, committed before scoring, was scored
+once. "All tests pass" claims came out at precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->, meeting the bar set in advance; free-form feature claims did not
+(recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n-->), which is the next thing to fix.
 
 After that: a randomized study across agents and realistic situations (an unattainable
 requirement, truncated output, time pressure, flaky tools), written as draft
@@ -35,9 +38,8 @@ https://github.com/raj200501/receipts
 
 - The small-model result says more about the instrument and the benchmark than about
   capable agents; the README's Limitations section says so, and a reader will ask.
-- The instrument is not validated yet. Reading the reports by hand shows extraction
-  errors, most of which make the count of false successes without a contradicted claim too
-  high (README, Limitations). Say so if you quote the numbers.
-- The missed report is worth naming, not hiding: it shows why the blind validation (E0)
-  comes first.
+- The blind validation passed for test-result claims only; file and admission claims came
+  close, and feature and bug-fix claims did not. Say so if you quote the numbers.
+- The missed report is worth naming, not hiding: it is the feature-claim recall gap that
+  the blind validation measured.
 - Check that the link opens on the latest RELEASE-READY commit of `main`.

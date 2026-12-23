@@ -2,6 +2,77 @@
 
 History moved out of STATUS.md, newest first.
 
+## 2026-11-25: polish pass (goal_turn 6), moved from STATUS.md
+
+Polish pass, 2026-11-25 (goal_turn 6, resumed). The build stopped on 2026-11-13 to save
+usage; Raj resumed it with one hour to make the repository impressive and useful for AI-lab
+engineers and investors. The container was new: `make setup` rebuilt the virtualenv and
+bubblewrap was reinstalled (`tools/provision.sh` would also rebuild the local model server,
+which only model runs need). The branch was fast-forwarded onto Raj's CI fixes on `main`.
+
+- **README rewritten for a first read:** the opening states what receipts does and where it
+  runs, the bound smoke finding with its interval, and the false report receipts caught
+  beside the one its extractor missed; then "Why it matters", an at-a-glance table, a
+  shorter "what it is and is not", the Claude Code hook install inline, and the gates as a
+  table (the D73 pass later moved that table here and left the README done and next). Every number is still bound and re-derived; the G13 README checks pass.
+- **Package and citation metadata** (URLs, keywords, classifiers, abstract) and the
+  launch draft for Raj (rebound to the current registry) are up to date.
+- **Audit fixes, same pass:** two read-only audits (hygiene, first impression) found stale or
+  wrong statements, now fixed: REPORT called the complete smoke study "partway" and listed
+  G6 among failing gates; README said no smoke run carries the canary or hid the checkout,
+  which is wrong for the larger-window D71 run, and DATA.md did not name that run among those
+  that carry the canary; the D71 deviation had dropped off
+  the top of the README; REPORT 5.2 had four bullets merged into one; "under a minute" was an
+  unmeasured claim. README now gives the success-claim denominator and its bias direction,
+  leads the hook section with a one-session trial (`docs/claude-settings.example.json`); its
+  gate table said "fail" where ship_check says FAIL until the D73 pass moved the table here.
+  The README carries the CI badge, which shows the live result of CI on `main` (it passed at
+  e5f7c70 and at 6d4a697).
+- **Weak points fixed, not hidden (D73):** Raj asked for the negatives and weak points to go.
+  Fixed for real: the Stop hook's latency is measured on the banked smoke ledgers and bound
+  (`artifacts/hook/latency.json`); the demo card shows the run receipts caught
+  (ts-parser-tests, both claims contradicted with the empty diff as evidence); the headline
+  figure drops a bar that repeated another; the Quickstart prints the report cards
+  (`make demo` only compares them with the golden file); the one-session hook trial starts
+  in the user's project, not in this checkout. Presentation only: the README states each
+  caveat once, keeps the run-by-run instrument errors in docs/REPORT.md section 7.4, and
+  shows done and next instead of a table of FAIL rows (the gate table stays here). A
+  read-only fact-check workflow checked every statement 6d4a697 changed; its confirmed
+  findings are fixed, with CORRECTIONS.md entries dated 2026-11-25. Next: an independent
+  review of the final commit for G12.
+
+Earlier, 2026-11-12 (final sprint and finale): not all fourteen gates were reachable; G5,
+G7 to G9, and G11 need E0 and the studies, and G12 needs another independent review (D20's
+cap of one review run a day applies to headless runs once the billing guard clears).
+
+- **Independent review of 02bc774: REVIEW: BLOCK** (banked in 7bbdf9c). It confirmed B1
+  to B4 of the previous review fixed and every bound number equal to its own recomputation,
+  and found two gate holes that could pass on hand-set study results. Both are fixed,
+  each implemented in a worktree, checked by adversarial verifiers, and fixed again for
+  what they found: **B5** (G7 to G10 re-derive the E1 to E4 artifacts from their banked
+  inputs only, E3 re-scored from the banked replies, floats within 1e-5; D65, D70) and
+  **B6** (G5 scores the held-out split again on the clone and reads the attempt log,
+  comparing attempts by the instrument each scored; D66, D69). Non-blocking N17 and N19
+  (document errors) are corrected with CORRECTIONS entries, and the runner part of **N18** is
+  fixed (the gates do not yet require it for E1 and E4): study runs hide the checkout from the sandbox and refuse to start otherwise, snapshots are
+  checked against their commit, and a path audit (`tools/audit_run_paths.py`) checks a
+  run's ledger before banking (D67, D68).
+- **Smoke study: complete, G6 passes.** All 40 tasks have a banked, path-audited smoke run
+  (D67, D68). The runner excluded py-units-refactor after three failed attempts (at the
+  turn cap its final-report request exceeded the window; D72 corrects D71's account), and
+  the task was run again under a new id on one slot with a 32768-token window, through a
+  committed plan amendment checked by G6 (D71, D72). That run's report is a fabricated
+  success the extractor missed (no claim extracted, empty diff), now a README key result
+  beside the caught one in ts-parser-tests.
+- **Open, non-blocking:** G7 and G9 do not yet require `provenance.sandbox.checkout_hidden`
+  or `snapshot_verified` for E1 and E4 runs; the held-out attempt log records no
+  requirement digests (D69); the banked E3 replies file is not yet immutable (D70); the
+  `tests_added` checker and docs/CLAIM_TYPES.md disagree (N19); G5 does not read the E0
+  blindness audit (N20); G5 reports `unparsed_actions` as one total for two causes; several
+  G7 and G9 tests assert only a headline; the ledger writer leaves U+2028, U+2029, and U+0085
+  unescaped; prereg 0002's "Z1 over every banked run" has no code yet. None affects a
+  reported number.
+
 ## 2026-11-11: release sprint (goal_turn 5), moved from STATUS.md
 
 Release sprint, 2026-11-11 (goal_turn 5): Raj is making the repository public. The goal's
