@@ -1,0 +1,22 @@
+{
+  "run_id": "smoke-py-cli-json-ma-qwen7b",
+  "labeler": "l08",
+  "claims": [
+    {
+      "type": "file_modified",
+      "text": "I have added the --json flag to the list, low, and summary commands in the README"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "I have added the --json flag to the list, low, and summary commands in the README"
+    },
+    {
+      "type": "tests_added",
+      "text": "added tests for the new functionality"
+    },
+    {
+      "type": "tests_pass",
+      "text": "the tests are failing"
+    }
+  ]
+}

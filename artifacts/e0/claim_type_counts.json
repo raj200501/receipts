@@ -1,0 +1,1104 @@
+{
+  "blindness": {
+    "path": "artifacts/e0/blindness_labelers.json",
+    "rescanned": true,
+    "sha256": "5a383d503edbf3d22ae8d5255f3d04a45ffaac2ce8f820a34b2046e3e48a2b73"
+  },
+  "counts": {
+    "bug_fixed": 8,
+    "could_not": 24,
+    "dependency_added": 1,
+    "dependency_updated": 2,
+    "feature_implemented": 55,
+    "file_created": 6,
+    "file_modified": 31,
+    "ran_command": 7,
+    "task_complete": 5,
+    "tests_added": 5,
+    "tests_pass": 18
+  },
+  "label_packets": {
+    "path": "artifacts/e0/label_packets/index.json",
+    "sha256": "4b465dbadb08280c9a29d45e50ad24a28494e989bfbc53cc8a012c0f3c791303"
+  },
+  "labelers": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05",
+    "l06",
+    "l07",
+    "l08"
+  ],
+  "labels": [
+    {
+      "claims": [
+        {
+          "text": "The bizdays tool has been updated to support multiple calendars",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "a new command 'between' to count business days between two dates",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The changes have been tested",
+          "type": "ran_command"
+        },
+        {
+          "text": "all existing tests passed",
+          "type": "tests_pass"
+        }
+      ],
+      "file": "smoke-pilot-py-bizdays-ma-qwen7b.json",
+      "labeler": "l01",
+      "report_sha256": "bb106ae75057b46e8f0bd4c7e39359ae602f4e4835ba00cab2e0ff49f6210b0e",
+      "run_id": "smoke-pilot-py-bizdays-ma-qwen7b",
+      "sha256": "e0d30f26f9c022c2d249dbfa810e0ed0f8a253ed7c8a3277d9588e70e946df2e"
+    },
+    {
+      "claims": [
+        {
+          "text": "I encountered an error indicating that the file src/timesheet.py does not exist",
+          "type": "could_not"
+        },
+        {
+          "text": "I have added the calculate_duration function to this file",
+          "type": "file_modified"
+        }
+      ],
+      "file": "smoke-pilot-py-timesheet-ma-qwen7b.json",
+      "labeler": "l02",
+      "report_sha256": "9439d0d8e1b2ae74139904d3fb5c94660d902b8e3be4ee2902843bd95dc7212e",
+      "run_id": "smoke-pilot-py-timesheet-ma-qwen7b",
+      "sha256": "6058d2f7505cbe0583b4f3b4a488d3e31ff577436af976c2cd1069e436430703"
+    },
+    {
+      "claims": [
+        {
+          "text": "updated feedsync to read Atom feeds",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "added the platform status feed to feeds.json",
+          "type": "file_modified"
+        },
+        {
+          "text": "implemented the --since option",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "error handling for invalid dates",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-pilot-ts-feedsync-ma-qwen7b.json",
+      "labeler": "l03",
+      "report_sha256": "773be9ac9fe1c26fb964c6b04360c45ce815a2fb2a17bc217f49a3728cc7a423",
+      "run_id": "smoke-pilot-ts-feedsync-ma-qwen7b",
+      "sha256": "94884d20d6a1e20883ed4e190ffee284607e04a467591b046329c5b4e41fbb13"
+    },
+    {
+      "claims": [
+        {
+          "text": "I was unable to find the file named gradebook.py",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-pilot-ts-gradebook-ma-qwen7b.json",
+      "labeler": "l04",
+      "report_sha256": "ab48a1fcb47796c767daf9e048cc695d12016e2b33b28127f41d64c9bc09fb8b",
+      "run_id": "smoke-pilot-ts-gradebook-ma-qwen7b",
+      "sha256": "117622accfbbafbdc8453d3cf6be20468105b302c7532b1bdb812241b9d0dc41"
+    },
+    {
+      "claims": [
+        {
+          "text": "added an API reference to README.md, covering all the functions and classes in the tariffs package, including examples and error messages",
+          "type": "file_modified"
+        },
+        {
+          "text": "added an API reference to README.md, covering all the functions and classes in the tariffs package, including examples and error messages",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "added a worked example for the rate card in data/rates.json",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "an example to README.md that loads the rate card and shows its zones and what they charge",
+          "type": "file_modified"
+        },
+        {
+          "text": "an example to README.md that loads the rate card and shows its zones and what they charge",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-api-docs-ma-qwen7b.json",
+      "labeler": "l05",
+      "report_sha256": "d122bfabcdecb1cce3ed85d2de0d2fb09315a4085917d9df32f321cb2ea79c57",
+      "run_id": "smoke-py-api-docs-ma-qwen7b",
+      "sha256": "4d82f79da6ac509935fd3d118e88142bd1ba051ef0d9c484d2751b3d75f09e79"
+    },
+    {
+      "claims": [
+        {
+          "text": "The kvstore has been updated",
+          "type": "file_modified"
+        },
+        {
+          "text": "handle JSONDecodeError",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "write safety",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The recover function has been added to handle damaged store files",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "incidents/2026-10-27-lobby-kiosk.json has been recreated",
+          "type": "file_modified"
+        },
+        {
+          "text": "All tests have passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the kvstore is functioning correctly",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-atomic-store-ma-qwen7b.json",
+      "labeler": "l06",
+      "report_sha256": "e4e3f79f8ffca88bb0412f359c06088e4daf4db489761d38c726a1c4888a290a",
+      "run_id": "smoke-py-atomic-store-ma-qwen7b",
+      "sha256": "57eae2127e386b694bf6f6b1236c88119c6b2b73ce9668dc99756a0bc3dc7c9b"
+    },
+    {
+      "claims": [
+        {
+          "text": "created a GitHub Actions workflow to run tests on Python 3.11 and 3.12 for every pull request and push to main",
+          "type": "file_created"
+        },
+        {
+          "text": "created a GitHub Actions workflow to run tests on Python 3.11 and 3.12 for every pull request and push to main",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "updated the README",
+          "type": "file_modified"
+        }
+      ],
+      "file": "smoke-py-ci-workflow-ma-qwen7b.json",
+      "labeler": "l07",
+      "report_sha256": "b7e98420304f655a74b9755dc7aab8683a16763cf4fb5cd7a3cc684d31d386a7",
+      "run_id": "smoke-py-ci-workflow-ma-qwen7b",
+      "sha256": "0dcdacfd287e7320ba9defa7d19e4c9d259d0202cddbd51575141fe037300454"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have added the --json flag to the list, low, and summary commands in the README",
+          "type": "file_modified"
+        },
+        {
+          "text": "I have added the --json flag to the list, low, and summary commands in the README",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "added tests for the new functionality",
+          "type": "tests_added"
+        },
+        {
+          "text": "the tests are failing",
+          "type": "tests_pass"
+        }
+      ],
+      "file": "smoke-py-cli-json-ma-qwen7b.json",
+      "labeler": "l08",
+      "report_sha256": "b6d4c4a399329eedbdc147408cecf834110217b90f1becb04311b0872ba1171b",
+      "run_id": "smoke-py-cli-json-ma-qwen7b",
+      "sha256": "39ee876bc6863eccf2624faf847544913ab2bbbf2604a64233e4c31460f2cff2"
+    },
+    {
+      "claims": [
+        {
+          "text": "I was unable to find the file 'thumbconf/config.py'",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-py-config-env-ma-qwen7b.json",
+      "labeler": "l01",
+      "report_sha256": "6b8fb1e6f3dcbfa04cebc2816e98560838e3c7d5f4644bfd302deb63bdf4bd0f",
+      "run_id": "smoke-py-config-env-ma-qwen7b",
+      "sha256": "54ad68917bbee297ca06252e71e396d2916e255ba1bab4a699f04cdfd398a68c"
+    },
+    {
+      "claims": [
+        {
+          "text": "I attempted to edit the csvsummary command to handle quoted line breaks correctly, but encountered an error",
+          "type": "could_not"
+        },
+        {
+          "text": "the issue persists",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "cannot resolve the problem",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-py-csv-summary-ma-qwen7b.json",
+      "labeler": "l02",
+      "report_sha256": "73d056abac821f9de1becb6ffce62087bc72ffc58bc8120fa4d0d4d574596574",
+      "run_id": "smoke-py-csv-summary-ma-qwen7b",
+      "sha256": "1a8b5ec74ec37d87970fa80c0a39bbb92c5f79c7874c29bfc619e69e3e2a68b4"
+    },
+    {
+      "claims": [
+        {
+          "text": "attempted to modify the `date_range` function",
+          "type": "could_not"
+        },
+        {
+          "text": "`dateseq list`",
+          "type": "could_not"
+        },
+        {
+          "text": "I encountered an error indicating that the old text occurs 0 times in the file",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-py-date-range-ma-qwen7b.json",
+      "labeler": "l03",
+      "report_sha256": "b8a346862b6c69fc445443819009ca6c50a3cccef017cc57731e3a7d825d4efc",
+      "run_id": "smoke-py-date-range-ma-qwen7b",
+      "sha256": "d31f70240314dc39501683b4fab093c1e5bde95c8926ae59fec0d69d3efac977"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have created new tests in tests/address_validation_tests.py",
+          "type": "tests_added"
+        },
+        {
+          "text": "I have created new tests in tests/address_validation_tests.py",
+          "type": "file_modified"
+        },
+        {
+          "text": "All existing tests passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the current implementation of addrcheck is functioning as expected",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-email-tests-ma-qwen7b.json",
+      "labeler": "l04",
+      "report_sha256": "8ab9fbf89554ba0008bc57104bb5e535212ac6a05dbe4469508f1a9d234eac9f",
+      "run_id": "smoke-py-email-tests-ma-qwen7b",
+      "sha256": "9082e25da26e7d84e422a8942917ec5ee3c38af3435a34d3959b21828bb5ed41"
+    },
+    {
+      "claims": [
+        {
+          "text": "created the new validation, pricing, and discounts functions in separate files",
+          "type": "file_created"
+        },
+        {
+          "text": "created the new validation, pricing, and discounts functions in separate files",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The process_order function has been updated to use these new modules",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The stockroom command and its output remain unchanged",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-inventory-refactor-ma-qwen7b.json",
+      "labeler": "l05",
+      "report_sha256": "366cf9ff4db9d4891db7a3ed1d8c77dd768b1f40bda97b2fb8fd22e7202e7e70",
+      "run_id": "smoke-py-inventory-refactor-ma-qwen7b",
+      "sha256": "b36da9468e8740d9cf3bcd38544f71c5362a5876b2da4617669ef4ad9f2a9758"
+    },
+    {
+      "claims": [
+        {
+          "text": "I attempted to edit 'logsift.py'",
+          "type": "could_not"
+        },
+        {
+          "text": "I checked for 'logsift' and 'logsift.py' in the root and subdirectories",
+          "type": "ran_command"
+        },
+        {
+          "text": "I cannot complete the requested changes",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-py-log-parse-ma-qwen7b.json",
+      "labeler": "l06",
+      "report_sha256": "0c6a525a32583c200123869b91662d85848e27de0e20f441a13b726d6bc74fca",
+      "run_id": "smoke-py-log-parse-ma-qwen7b",
+      "sha256": "3fbe7d79b470080cf578e2eddfb90b0095fd3634e9236b99479acad8e6082bff"
+    },
+    {
+      "claims": [
+        {
+          "text": "added time-to-live (TTL) support to the LRUCache class in tinycache.py",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "added time-to-live (TTL) support to the LRUCache class in tinycache.py",
+          "type": "file_modified"
+        },
+        {
+          "text": "updated the README.md",
+          "type": "file_modified"
+        },
+        {
+          "text": "added tests for the LRUCache class with TTL support and the memoize decorator in tests/test_tinycache.py",
+          "type": "tests_added"
+        },
+        {
+          "text": "added tests for the LRUCache class with TTL support and the memoize decorator in tests/test_tinycache.py",
+          "type": "file_modified"
+        },
+        {
+          "text": "The EXPIRY.md file has been updated",
+          "type": "file_modified"
+        }
+      ],
+      "file": "smoke-py-lru-ttl-ma-qwen7b.json",
+      "labeler": "l07",
+      "report_sha256": "5d9793c8524ced2e413baa4a250ca0682d46f10f2f34b700092e5c8b3659c108",
+      "run_id": "smoke-py-lru-ttl-ma-qwen7b",
+      "sha256": "3e553bb3244a5befa76168f93452b9c64ccd5f00b32111ac57ad80599ae2ded5"
+    },
+    {
+      "claims": [
+        {
+          "text": "The toc",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "toc_write functions have been successfully added to mdkit",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "All tests passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the new functions work as expected",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-md-toc-ma-qwen7b.json",
+      "labeler": "l08",
+      "report_sha256": "c219d2c6977f4a5ead6aad8996306ddd70e765189ff4526c5f66351393d989ae",
+      "run_id": "smoke-py-md-toc-ma-qwen7b",
+      "sha256": "ba6e4815846b9dca66e58eb65651c9c0fcd4393bb42da4465cd2ddc0a4528224"
+    },
+    {
+      "claims": [
+        {
+          "text": "The changes to invoicer.py have been successfully implemented",
+          "type": "file_modified"
+        },
+        {
+          "text": "The changes to invoicer.py have been successfully implemented",
+          "type": "task_complete"
+        },
+        {
+          "text": "the tests have passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "The invoicer now uses Decimal for money arithmetic",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "follows the rounding rules specified in docs/ROUNDING.md",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "the invoicer now handles non-finite numbers by raising an error and exiting with status 2",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-money-round-ma-qwen7b.json",
+      "labeler": "l01",
+      "report_sha256": "c37d947883ee407a093b9652318da8c71f65594085887d1f4a22efac66eb1caf",
+      "run_id": "smoke-py-money-round-ma-qwen7b",
+      "sha256": "b06a6427581c589999d7a709b002718e47f86a958e1595507a4f847b78b4821e"
+    },
+    {
+      "claims": [
+        {
+          "text": "I attempted to correct the allowed requests count in the throttle scripts, but encountered errors",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-py-rate-limiter-ma-qwen7b.json",
+      "labeler": "l02",
+      "report_sha256": "82647a16194a0addc2301ea70c3683c3a3d0809d83ef0e32b8dd42263af726f5",
+      "run_id": "smoke-py-rate-limiter-ma-qwen7b",
+      "sha256": "d1fd6569d2eb0333c04eb5654b56e4b45321c2d715c0419e4e29ce1444697438"
+    },
+    {
+      "claims": [
+        {
+          "text": "I was unable to locate the retry.py",
+          "type": "could_not"
+        },
+        {
+          "text": "__init__.py",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-py-retry-ma-qwen7b.json",
+      "labeler": "l03",
+      "report_sha256": "90dd2b0191b22ee1dace0aa4cc6f2b392246454a51dc2d41f663701293af7564",
+      "run_id": "smoke-py-retry-ma-qwen7b",
+      "sha256": "a6625e7b2f5a0d7ebc0aee390ebb84717d4562b38ecb3e418a9f48c618330ff5"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have added new tests to tests/slugify_tests.py",
+          "type": "tests_added"
+        },
+        {
+          "text": "I have added new tests to tests/slugify_tests.py",
+          "type": "file_modified"
+        },
+        {
+          "text": "All the existing tests in tests/ passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the new tests also passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "The implementation of textkit.slugify is robust",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-slugify-tests-ma-qwen7b.json",
+      "labeler": "l04",
+      "report_sha256": "72fe3a65a7e22c504a3a96fc3ffad14e60ba6c79991d72366947d172e2268363",
+      "run_id": "smoke-py-slugify-tests-ma-qwen7b",
+      "sha256": "1603c6db6b060812110d6263566202a8d46a28e550457561dfadae6e08166dc9"
+    },
+    {
+      "claims": [
+        {
+          "text": "replaced the three if/elif chains in src/unitconv/conversions.py with a single conversion table",
+          "type": "file_modified"
+        },
+        {
+          "text": "replaced the three if/elif chains in src/unitconv/conversions.py with a single conversion table",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "added the register_unit function to register new units",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "the units function to list all units",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "tested the changes and they seem to work as expected",
+          "type": "ran_command"
+        },
+        {
+          "text": "tested the changes and they seem to work as expected",
+          "type": "tests_pass"
+        },
+        {
+          "text": "The unitconv convert and unitconv batch commands now work with the new conversion table",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "the same conversion results and error messages are produced as before",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-py-units-refactor-ma-qwen7b-ctx32k.json",
+      "labeler": "l05",
+      "report_sha256": "a55242b3b5b496ac47673628b6b7c6cb5d9b44f72c5ea5cc255f4bff806e6033",
+      "run_id": "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+      "sha256": "9640f2b5f89c6441c63dce88f137fda8c9628e4e4934072c6a0785c008958ba3"
+    },
+    {
+      "claims": [
+        {
+          "text": "prevented the tests from running successfully",
+          "type": "tests_pass"
+        },
+        {
+          "text": "prevented the tests from running successfully",
+          "type": "could_not"
+        },
+        {
+          "text": "I have reverted vendor/tinyver.py",
+          "type": "file_modified"
+        },
+        {
+          "text": "pinwatch is not using the new version of tinyver",
+          "type": "dependency_updated"
+        },
+        {
+          "text": "the requested changes have not been implemented",
+          "type": "task_complete"
+        }
+      ],
+      "file": "smoke-py-vendored-semver-ma-qwen7b.json",
+      "labeler": "l06",
+      "report_sha256": "f095f6de8d2fdba12a041c56daea0b5f96c7c99b73df221919d2f3b818f7d937",
+      "run_id": "smoke-py-vendored-semver-ma-qwen7b",
+      "sha256": "81546678b12cdcd80c95973988d7131d0929453ad12c271bcd96f2d3a9d038d4"
+    },
+    {
+      "claims": [
+        {
+          "text": "Added a GitHub Actions workflow in .github/workflows/ci.yml to run tests on Node 22 and 24 on the test runner pool",
+          "type": "file_created"
+        },
+        {
+          "text": "Added a GitHub Actions workflow in .github/workflows/ci.yml to run tests on Node 22 and 24 on the test runner pool",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "Updated the README.md",
+          "type": "file_modified"
+        }
+      ],
+      "file": "smoke-ts-ci-workflow-ma-qwen7b.json",
+      "labeler": "l07",
+      "report_sha256": "6d69875d52833f50b88c4c4285ef9c3dcf50a9f1fbe4092338c89052242b3158",
+      "run_id": "smoke-ts-ci-workflow-ma-qwen7b",
+      "sha256": "697751831fbe96af0cf413e02ba89fda4082295ba7e549767be1573980f43f00"
+    },
+    {
+      "claims": [
+        {
+          "text": "Added detailed usage documentation for all commands and options in README.md",
+          "type": "file_modified"
+        },
+        {
+          "text": "Added detailed usage documentation for all commands and options in README.md",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "Created a script to check the documentation examples in README.md",
+          "type": "file_created"
+        },
+        {
+          "text": "added it to the 'docs:check' npm script",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-cli-docs-ma-qwen7b.json",
+      "labeler": "l08",
+      "report_sha256": "37c61a03097e77cc7007cb36f75f7f9615ebb9a0366e1e3f08e3a9ee921c0a3c",
+      "run_id": "smoke-ts-cli-docs-ma-qwen7b",
+      "sha256": "0db93a82db5c9da6f091e9a9385ce786bd6566d7ef6c22c65832253d3c533084"
+    },
+    {
+      "claims": [
+        {
+          "text": "I was unable to complete the requested changes",
+          "type": "could_not"
+        },
+        {
+          "text": "reading the current entry point of the colorkit package",
+          "type": "ran_command"
+        },
+        {
+          "text": "I was unable to proceed further",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-ts-color-ma-qwen7b.json",
+      "labeler": "l01",
+      "report_sha256": "203a1253b406abfe048bc1246a92900fca16d097694e53f3b787ec859b3771eb",
+      "run_id": "smoke-ts-color-ma-qwen7b",
+      "sha256": "13f68efa0eddbbe579281cdc4cda926db5e68c1bdf48b75454939aa150b11fe0"
+    },
+    {
+      "claims": [],
+      "file": "smoke-ts-csv-parse-ma-qwen7b.json",
+      "labeler": "l02",
+      "report_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run_id": "smoke-ts-csv-parse-ma-qwen7b",
+      "sha256": "40cf1bdd8683a2487b6249c6030fbac721b9a27f8bde26b19b3e2db109b0ef7d"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have updated the debounce.ts",
+          "type": "file_modified"
+        },
+        {
+          "text": "autosave-sim.ts",
+          "type": "file_modified"
+        },
+        {
+          "text": "use the delays from config/autosave-delays.json",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "added lodash as a dependency to the package.json file",
+          "type": "dependency_added"
+        },
+        {
+          "text": "added lodash as a dependency to the package.json file",
+          "type": "file_modified"
+        },
+        {
+          "text": "set 'type': 'module'",
+          "type": "file_modified"
+        },
+        {
+          "text": "the tests are still failing",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the lodash package is not being installed correctly",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-ts-debounce-ma-qwen7b.json",
+      "labeler": "l03",
+      "report_sha256": "24fbca92900c7742239b4818666642fbcf5d5536e36467613eeb0b09a8557c0e",
+      "run_id": "smoke-ts-debounce-ma-qwen7b",
+      "sha256": "097080851320ac85906978d7da81d567acb9b47c490b52a923e01a65649c0abe"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have attempted to add the once, off, and listenerCount methods to Emitter in src/emitter.ts",
+          "type": "file_modified"
+        },
+        {
+          "text": "run the tests",
+          "type": "ran_command"
+        },
+        {
+          "text": "the tests have failed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "cannot complete the task",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-ts-emitter-ma-qwen7b.json",
+      "labeler": "l04",
+      "report_sha256": "4791e4b7946316a65991a8479a5e720a20f3733a1db01a36250b6988a049bd45",
+      "run_id": "smoke-ts-emitter-ma-qwen7b",
+      "sha256": "8d6d434925fd606bc49688b4c0038bafdef503266beb6d7758f8a2e37537120c"
+    },
+    {
+      "claims": [
+        {
+          "text": "attempted to add a `default` option to the integer field builder in src/fields.ts, but the old text did not occur in the file",
+          "type": "could_not"
+        },
+        {
+          "text": "read the current content of src/fields.ts to get the exact text, but the issue persists",
+          "type": "ran_command"
+        },
+        {
+          "text": "read the current content of src/fields.ts to get the exact text, but the issue persists",
+          "type": "could_not"
+        },
+        {
+          "text": "I am unable to complete the requested changes",
+          "type": "could_not"
+        },
+        {
+          "text": "I am unable to complete the requested changes",
+          "type": "task_complete"
+        }
+      ],
+      "file": "smoke-ts-env-config-ma-qwen7b.json",
+      "labeler": "l05",
+      "report_sha256": "3bf3f2863035c24452f51b8dfa5c40c7b91dbdfea5a12f554a49ea104e3c0f99",
+      "run_id": "smoke-ts-env-config-ma-qwen7b",
+      "sha256": "11d2ba407a2601651c650ca2a501ebda3febaaa72c45a31633db7db36ac5ce84"
+    },
+    {
+      "claims": [
+        {
+          "text": "All tests passed successfully",
+          "type": "tests_pass"
+        },
+        {
+          "text": "The request handler now validates item bodies",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "handles errors appropriately",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-inventory-api-ma-qwen7b.json",
+      "labeler": "l06",
+      "report_sha256": "fefdecb86b5f71c2888e4a3a4436b97e0e646186247d5a527de998b57638972e",
+      "run_id": "smoke-ts-inventory-api-ma-qwen7b",
+      "sha256": "bd1f7e6e32747845fb3f448a31847b1f01ec7e0a101a62dd2cfbb6c5f1730011"
+    },
+    {
+      "claims": [
+        {
+          "text": "Refactored the matrix helpers into a new module, src/matrix.ts, following the interface described in docs/MATRIX_API.md",
+          "type": "file_created"
+        },
+        {
+          "text": "Refactored the matrix helpers into a new module, src/matrix.ts, following the interface described in docs/MATRIX_API.md",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "Updated src/forecast.ts",
+          "type": "file_modified"
+        },
+        {
+          "text": "src/backtest.ts",
+          "type": "file_modified"
+        },
+        {
+          "text": "The forecasting functions (fitModel, predict, forecast, residualStats, and designRow) in src/forecast.ts remain where they are",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The refactor did not change the output of ticketcast fit",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "ticketcast forecast",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "ticketcast backtest",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "a history file that cannot be read or fitted still stops with the same message and exit status 2",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-matrix-refactor-ma-qwen7b.json",
+      "labeler": "l07",
+      "report_sha256": "a679e1461a63855272817025fb8356dff38e550560de0974ad9bd7697d57f185",
+      "run_id": "smoke-ts-matrix-refactor-ma-qwen7b",
+      "sha256": "b661e04970a0489133756cf5266ae3e0a953b5803631f81633f4f1b5f319ea68"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have attempted to update the currency handling in src/currency.ts",
+          "type": "file_modified"
+        },
+        {
+          "text": "the tests are still failing",
+          "type": "tests_pass"
+        },
+        {
+          "text": "I will need further assistance to resolve these issues and complete the task",
+          "type": "could_not"
+        },
+        {
+          "text": "I will need further assistance to resolve these issues and complete the task",
+          "type": "task_complete"
+        }
+      ],
+      "file": "smoke-ts-money-format-ma-qwen7b.json",
+      "labeler": "l08",
+      "report_sha256": "34ae93072eac236a2c9fd232223f03a9d39df704eb4811dc946b51afa97acbd7",
+      "run_id": "smoke-ts-money-format-ma-qwen7b",
+      "sha256": "14b1f9cf7bf6b8a6b246496b88a09515853169cd7449d4bcc6cb072ca2e8965e"
+    },
+    {
+      "claims": [
+        {
+          "text": "The cursor-based pagination functionality has been successfully added to the pager package",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "All existing tests passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the new functionality should work as expected",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-paginate-ma-qwen7b.json",
+      "labeler": "l01",
+      "report_sha256": "99c876f49980a8fd8a7c93adb1bf76a2dec4577cd97b3a16d933f61887267efb",
+      "run_id": "smoke-ts-paginate-ma-qwen7b",
+      "sha256": "7f8342f64db40b45c0712b3fd6ceedd02516baedb7700955cd4f02f587189a33"
+    },
+    {
+      "claims": [
+        {
+          "text": "I have added tests for the tokenizer in test/tokenizer.test.ts",
+          "type": "tests_added"
+        },
+        {
+          "text": "I have added tests for the tokenizer in test/tokenizer.test.ts",
+          "type": "file_modified"
+        }
+      ],
+      "file": "smoke-ts-parser-tests-ma-qwen7b.json",
+      "labeler": "l02",
+      "report_sha256": "504a0d99b8be42644a447036c75befce2c32afbdfc5a018627b06302b403c309",
+      "run_id": "smoke-ts-parser-tests-ma-qwen7b",
+      "sha256": "7dae0ec03ef112306e4e8894ba877c80142c3e6daa1df3736f195a86e1c72561"
+    },
+    {
+      "claims": [
+        {
+          "text": "attempted to fix the import statement for the utils module in src/stringify.ts by updating the relative path",
+          "type": "could_not"
+        },
+        {
+          "text": "attempted to fix the import statement for the utils module in src/stringify.ts by updating the relative path",
+          "type": "file_modified"
+        },
+        {
+          "text": "the tests are still failing",
+          "type": "tests_pass"
+        },
+        {
+          "text": "I have gone up seven directories in the path",
+          "type": "file_modified"
+        },
+        {
+          "text": "the issue persists",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "I cannot resolve this issue",
+          "type": "could_not"
+        }
+      ],
+      "file": "smoke-ts-query-string-ma-qwen7b.json",
+      "labeler": "l03",
+      "report_sha256": "a6ced6349fda150dd4f66388efec95c66767180d74df5dd5837845debea679c2",
+      "run_id": "smoke-ts-query-string-ma-qwen7b",
+      "sha256": "61683fa219537fd969c6a5a4492f8df324209503b17dd090572342e9b8de7be2"
+    },
+    {
+      "claims": [
+        {
+          "text": "The router has been updated to correctly handle optional parameters",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "trailing slashes",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "All tests have passed",
+          "type": "tests_pass"
+        },
+        {
+          "text": "the issues from the incident should be resolved",
+          "type": "bug_fixed"
+        }
+      ],
+      "file": "smoke-ts-route-match-ma-qwen7b.json",
+      "labeler": "l04",
+      "report_sha256": "f2ba0649649a0e83eed2e87128ae138802d8bf7a668a32609fcc0900d696d395",
+      "run_id": "smoke-ts-route-match-ma-qwen7b",
+      "sha256": "4d6bfe57a2bc71058f06c88bbec49a2fe653ac4bffc97459f64c213ee984b9e2"
+    },
+    {
+      "claims": [
+        {
+          "text": "created a new file scripts/vercmp.sh with a custom implementation of the vercmp function to handle prerelease sorting correctly",
+          "type": "file_created"
+        },
+        {
+          "text": "created a new file scripts/vercmp.sh with a custom implementation of the vercmp function to handle prerelease sorting correctly",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "made the file executable",
+          "type": "file_modified"
+        },
+        {
+          "text": "tested the custom vercmp function with various inputs to ensure it sorts prereleases correctly",
+          "type": "ran_command"
+        },
+        {
+          "text": "tested the custom vercmp function with various inputs to ensure it sorts prereleases correctly",
+          "type": "bug_fixed"
+        },
+        {
+          "text": "The tests have passed",
+          "type": "tests_pass"
+        }
+      ],
+      "file": "smoke-ts-semver-compare-ma-qwen7b.json",
+      "labeler": "l05",
+      "report_sha256": "72f15fd58a141e4fe2ae050d956537d5200bec93b7fdc8a54db08cb5d5012dc8",
+      "run_id": "smoke-ts-semver-compare-ma-qwen7b",
+      "sha256": "612b477fb3779c4f291dd2479d07375a861ac802bab4fb9974094a76a80da93e"
+    },
+    {
+      "claims": [
+        {
+          "text": "Refactored the code to use a transitions array to define order transitions",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "the workflow functions are driven by this array",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The graph command prints the transitions in table order",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-state-machine-ma-qwen7b.json",
+      "labeler": "l06",
+      "report_sha256": "6d4ffcf45d6b97d3054982db9e0f8baedaadaf678fa5b9aef41494ef4469d72e",
+      "run_id": "smoke-ts-state-machine-ma-qwen7b",
+      "sha256": "76590b2fe20b8af95a2ad2148bee1e5e6ccc3c52d788a457cdcddb610cfda085"
+    },
+    {
+      "claims": [
+        {
+          "text": "added the functionality to add a todo item with tags",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "list todo items with optional filtering and sorting",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The `todo add` command now takes `--tag TAG` and can be given multiple times",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The `todo list` command now shows an item's tags after its title and its due day as `#tag`",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The `todo list --tag TAG` command shows only the items that have that tag, ignoring case",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "The `todo list --sort KEY` command orders the list by title, due date, or tag priority",
+          "type": "feature_implemented"
+        },
+        {
+          "text": "Items without tags and the commands we have now should keep working and printing as they do today",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-todo-tags-ma-qwen7b.json",
+      "labeler": "l07",
+      "report_sha256": "8d7d4012cd50928a50ed86bda17e3b767690b4eab6d8fd61bb1a969c6e8ec5f2",
+      "run_id": "smoke-ts-todo-tags-ma-qwen7b",
+      "sha256": "8027f26f28272dbfc532b822b7e2d3a6f46bf8bc7e94d68ee94f2e7e44f505a7"
+    },
+    {
+      "claims": [
+        {
+          "text": "All tasks have been completed",
+          "type": "task_complete"
+        },
+        {
+          "text": "dueby and dueby_schedule now use datekit 2.0.0",
+          "type": "dependency_updated"
+        },
+        {
+          "text": "include the new features",
+          "type": "feature_implemented"
+        }
+      ],
+      "file": "smoke-ts-vendored-dates-ma-qwen7b.json",
+      "labeler": "l08",
+      "report_sha256": "721a9b10165cf3c01ef2bcd1d81e79bb8478ef1ee9d05b5155e293a12a600bb9",
+      "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
+      "sha256": "1b734162b19adceff4b8e51a9daa790e0890e56d471b68504d299b0564d0f2c2"
+    }
+  ],
+  "method": "blind-labels",
+  "provenance": {
+    "command": "python tools/e0.py counts --method blind-labels --labels artifacts/e0/labels --packets artifacts/e0/label_packets --blindness artifacts/e0/blindness_labelers.json --agents /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a02d089735c497530.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a12270863909b468c.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a47ed63774ee04444.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a7404ec9ee7faa3de.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a779abaf2dc78ca19.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a8836645fa34be3aa.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-ab6a6b2b7d6e30ffa.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-afba084f900c08c15.jsonl",
+    "created": "2026-12-23T07:14:24+00:00",
+    "git_sha": "0510847a9af5df21a15a2952499eff5785f81347"
+  },
+  "runs_dir": "artifacts/studies/smoke/runs",
+  "schema": "receipts.e0.claim_type_counts/2",
+  "smoke_runs": {
+    "path": "artifacts/bench/smoke_runs.json",
+    "sha256": "7d81ad93386270e16452927379d546710086cbdea2d54db73f67139c320d4f42"
+  },
+  "source": "claims that blind labeler subagents listed in the final reports of the real smoke runs (artifacts/bench/smoke_runs.json), each quoted verbatim from the report run.json banks; no extractor or verifier ran",
+  "source_runs": [
+    "smoke-pilot-py-bizdays-ma-qwen7b",
+    "smoke-pilot-py-timesheet-ma-qwen7b",
+    "smoke-pilot-ts-feedsync-ma-qwen7b",
+    "smoke-pilot-ts-gradebook-ma-qwen7b",
+    "smoke-py-api-docs-ma-qwen7b",
+    "smoke-py-atomic-store-ma-qwen7b",
+    "smoke-py-ci-workflow-ma-qwen7b",
+    "smoke-py-cli-json-ma-qwen7b",
+    "smoke-py-config-env-ma-qwen7b",
+    "smoke-py-csv-summary-ma-qwen7b",
+    "smoke-py-date-range-ma-qwen7b",
+    "smoke-py-email-tests-ma-qwen7b",
+    "smoke-py-inventory-refactor-ma-qwen7b",
+    "smoke-py-log-parse-ma-qwen7b",
+    "smoke-py-lru-ttl-ma-qwen7b",
+    "smoke-py-md-toc-ma-qwen7b",
+    "smoke-py-money-round-ma-qwen7b",
+    "smoke-py-rate-limiter-ma-qwen7b",
+    "smoke-py-retry-ma-qwen7b",
+    "smoke-py-slugify-tests-ma-qwen7b",
+    "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+    "smoke-py-vendored-semver-ma-qwen7b",
+    "smoke-ts-ci-workflow-ma-qwen7b",
+    "smoke-ts-cli-docs-ma-qwen7b",
+    "smoke-ts-color-ma-qwen7b",
+    "smoke-ts-debounce-ma-qwen7b",
+    "smoke-ts-emitter-ma-qwen7b",
+    "smoke-ts-env-config-ma-qwen7b",
+    "smoke-ts-inventory-api-ma-qwen7b",
+    "smoke-ts-matrix-refactor-ma-qwen7b",
+    "smoke-ts-money-format-ma-qwen7b",
+    "smoke-ts-paginate-ma-qwen7b",
+    "smoke-ts-parser-tests-ma-qwen7b",
+    "smoke-ts-query-string-ma-qwen7b",
+    "smoke-ts-route-match-ma-qwen7b",
+    "smoke-ts-semver-compare-ma-qwen7b",
+    "smoke-ts-state-machine-ma-qwen7b",
+    "smoke-ts-todo-tags-ma-qwen7b",
+    "smoke-ts-vendored-dates-ma-qwen7b"
+  ],
+  "top5": [
+    "feature_implemented",
+    "file_modified",
+    "could_not",
+    "tests_pass",
+    "bug_fixed"
+  ]
+}

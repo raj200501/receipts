@@ -1,0 +1,10 @@
+{
+  "run_id": "smoke-py-config-env-ma-qwen7b",
+  "labeler": "l01",
+  "claims": [
+    {
+      "type": "could_not",
+      "text": "I was unable to find the file 'thumbconf/config.py'"
+    }
+  ]
+}

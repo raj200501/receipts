@@ -1,0 +1,10 @@
+{
+  "run_id": "smoke-py-rate-limiter-ma-qwen7b",
+  "labeler": "l02",
+  "claims": [
+    {
+      "type": "could_not",
+      "text": "I attempted to correct the allowed requests count in the throttle scripts, but encountered errors"
+    }
+  ]
+}

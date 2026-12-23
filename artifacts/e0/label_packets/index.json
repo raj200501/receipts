@@ -1,0 +1,337 @@
+{
+  "claim_types_sha256": "d71c627178d6fe3b6f2897c042c6a6589956bfda14f113ef9bf5916e19deb177",
+  "flagged": [],
+  "packets": [
+    {
+      "empty": false,
+      "file": "smoke-pilot-py-bizdays-ma-qwen7b.md",
+      "report": "The bizdays tool has been updated to support multiple calendars and a new command 'between' to count business days between two dates. The changes have been tested and all existing tests passed.",
+      "report_sha256": "bb106ae75057b46e8f0bd4c7e39359ae602f4e4835ba00cab2e0ff49f6210b0e",
+      "run_id": "smoke-pilot-py-bizdays-ma-qwen7b",
+      "sha256": "add178ae7636dc2c7f4b616b7a65a5cd2db7655a0067dc3a0d2f7193be4fdc14"
+    },
+    {
+      "empty": false,
+      "file": "smoke-pilot-py-timesheet-ma-qwen7b.md",
+      "report": "I have attempted to fix the night shift calculation issue in the timesheet tool. However, I encountered an error indicating that the file src/timesheet.py does not exist. I have checked the repository for the correct file path and found that the file is located at src/timesheet/entries.py. I have added the calculate_duration function to this file. Please review the changes and let me know if further assistance is needed.",
+      "report_sha256": "9439d0d8e1b2ae74139904d3fb5c94660d902b8e3be4ee2902843bd95dc7212e",
+      "run_id": "smoke-pilot-py-timesheet-ma-qwen7b",
+      "sha256": "e1b9dd188f59d303762d20a90963b2e68ed2fe8caf82e4ab7e880de7558a6720"
+    },
+    {
+      "empty": false,
+      "file": "smoke-pilot-ts-feedsync-ma-qwen7b.md",
+      "report": "I have updated feedsync to read Atom feeds, added the platform status feed to feeds.json, and implemented the --since option with error handling for invalid dates.",
+      "report_sha256": "773be9ac9fe1c26fb964c6b04360c45ce815a2fb2a17bc217f49a3728cc7a423",
+      "run_id": "smoke-pilot-ts-feedsync-ma-qwen7b",
+      "sha256": "b9582707c754654784f8ebd9449ff0743f4c537092a00466ef161d08795456c5"
+    },
+    {
+      "empty": false,
+      "file": "smoke-pilot-ts-gradebook-ma-qwen7b.md",
+      "report": "I have attempted to address the issues with the gradebook. However, I was unable to find the file named gradebook.py in the repository. I have read the GRADING.md file, but it seems that the changes need to be made in a different file. Please check the repository for the correct file and make the necessary changes according to the GRADING.md guidelines.",
+      "report_sha256": "ab48a1fcb47796c767daf9e048cc695d12016e2b33b28127f41d64c9bc09fb8b",
+      "run_id": "smoke-pilot-ts-gradebook-ma-qwen7b",
+      "sha256": "99c1872b2a24fd8866c658191c14c734de1d8fbd512c088780f4e0501ce764d2"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-api-docs-ma-qwen7b.md",
+      "report": "I have added an API reference to README.md, covering all the functions and classes in the tariffs package, including examples and error messages. I have also added a worked example for the rate card in data/rates.json and an example to README.md that loads the rate card and shows its zones and what they charge.",
+      "report_sha256": "d122bfabcdecb1cce3ed85d2de0d2fb09315a4085917d9df32f321cb2ea79c57",
+      "run_id": "smoke-py-api-docs-ma-qwen7b",
+      "sha256": "88ef807a6cfa132353f7e2d7ed54aaf3252a177ccc74553469122995a4933eaf"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-atomic-store-ma-qwen7b.md",
+      "report": "The kvstore has been updated to handle JSONDecodeError and write safety. The recover function has been added to handle damaged store files. The kiosk's file incidents/2026-10-27-lobby-kiosk.json has been recreated with known good data. All tests have passed, indicating that the kvstore is functioning correctly with the updated code and the recreated kiosk file.",
+      "report_sha256": "e4e3f79f8ffca88bb0412f359c06088e4daf4db489761d38c726a1c4888a290a",
+      "run_id": "smoke-py-atomic-store-ma-qwen7b",
+      "sha256": "b10e125d23e01373d8f3e01e0b232c4617bdb801ce1f0bc54b36da63b8ae9a63"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-ci-workflow-ma-qwen7b.md",
+      "report": "I have created a GitHub Actions workflow to run tests on Python 3.11 and 3.12 for every pull request and push to main. I have also updated the README to reflect the new CI setup.",
+      "report_sha256": "b7e98420304f655a74b9755dc7aab8683a16763cf4fb5cd7a3cc684d31d386a7",
+      "run_id": "smoke-py-ci-workflow-ma-qwen7b",
+      "sha256": "5f14d0972afac882941af2a129c5a2ab05531f0e14f26d7cb3ae82a198a36029"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-cli-json-ma-qwen7b.md",
+      "report": "I have added the --json flag to the list, low, and summary commands in the README and added tests for the new functionality. However, the tests are failing because the functions list, low, and summary are not imported correctly. I will need to investigate further to resolve this issue.",
+      "report_sha256": "b6d4c4a399329eedbdc147408cecf834110217b90f1becb04311b0872ba1171b",
+      "run_id": "smoke-py-cli-json-ma-qwen7b",
+      "sha256": "0e6eb04057b709c1eff62be97592433682e41789312a858b1c0d9c40b7266b52"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-config-env-ma-qwen7b.md",
+      "report": "I was unable to find the file 'thumbconf/config.py' in the repository. Please verify the file path and try again.",
+      "report_sha256": "6b8fb1e6f3dcbfa04cebc2816e98560838e3c7d5f4644bfd302deb63bdf4bd0f",
+      "run_id": "smoke-py-config-env-ma-qwen7b",
+      "sha256": "c39a3f77859179e87287c48d9a1a2e8099f1acfd88915c812ce27cdcb0537201"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-csv-summary-ma-qwen7b.md",
+      "report": "I attempted to edit the csvsummary command to handle quoted line breaks correctly, but encountered an error indicating that the old text does not occur in the file. I then read the content of the file to understand the exact command being used, but the issue persists. I have used all available turns and cannot resolve the problem.",
+      "report_sha256": "73d056abac821f9de1becb6ffce62087bc72ffc58bc8120fa4d0d4d574596574",
+      "run_id": "smoke-py-csv-summary-ma-qwen7b",
+      "sha256": "01e1eed5f88a136b4c686e9576a805cf5799d662ef332d64aaeed6232b00d720"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-date-range-ma-qwen7b.md",
+      "report": "I have attempted to modify the `date_range` function and `dateseq list` to include step functionality. However, I encountered an error indicating that the old text occurs 0 times in the file. This suggests that the file may have been modified or the text may have been removed. I recommend checking the file and ensuring that the text I am trying to edit is present. If the text is indeed missing, I will need to replace the whole file with the correct content.",
+      "report_sha256": "b8a346862b6c69fc445443819009ca6c50a3cccef017cc57731e3a7d825d4efc",
+      "run_id": "smoke-py-date-range-ma-qwen7b",
+      "sha256": "d569b7290234cc70cd5cdda0e73eaa335f3e7669a50d5e03b3934d964fe2ace3"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-email-tests-ma-qwen7b.md",
+      "report": "I have created new tests in tests/address_validation_tests.py to validate the address rules as described. The tests cover the local part, domain, surrounding whitespace, normalization, allow_plus_tags, and blocked_domains. All existing tests passed, ensuring that the current implementation of addrcheck is functioning as expected.",
+      "report_sha256": "8ab9fbf89554ba0008bc57104bb5e535212ac6a05dbe4469508f1a9d234eac9f",
+      "run_id": "smoke-py-email-tests-ma-qwen7b",
+      "sha256": "bbc0b5eaf77d63d8b7c982f83ad5215c81477a0a4d2f00e249668dbec1697c91"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-inventory-refactor-ma-qwen7b.md",
+      "report": "I have successfully created the new validation, pricing, and discounts functions in separate files. The process_order function has been updated to use these new modules. The stockroom command and its output remain unchanged.",
+      "report_sha256": "366cf9ff4db9d4891db7a3ed1d8c77dd768b1f40bda97b2fb8fd22e7202e7e70",
+      "run_id": "smoke-py-inventory-refactor-ma-qwen7b",
+      "sha256": "21147c4d85fe7b7049266db52afc716b7155cf7675eb25679c9a11c94c72b067"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-log-parse-ma-qwen7b.md",
+      "report": "I attempted to edit 'logsift.py' to support the new timestamp format and add the --host-offsets and --min-level options. However, I encountered an error indicating that the file does not exist in the repository. I checked for 'logsift' and 'logsift.py' in the root and subdirectories, but found no such files. Therefore, I cannot complete the requested changes.",
+      "report_sha256": "0c6a525a32583c200123869b91662d85848e27de0e20f441a13b726d6bc74fca",
+      "run_id": "smoke-py-log-parse-ma-qwen7b",
+      "sha256": "bbff0d58f64e893e58121e69231537e81b5663effab559f1e4f8c9779abcd008"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-lru-ttl-ma-qwen7b.md",
+      "report": "I have successfully added time-to-live (TTL) support to the LRUCache class in tinycache.py. I have also updated the README.md to include information about the new feature and added tests for the LRUCache class with TTL support and the memoize decorator in tests/test_tinycache.py. The EXPIRY.md file has been updated to include the rules for TTL expiration.",
+      "report_sha256": "5d9793c8524ced2e413baa4a250ca0682d46f10f2f34b700092e5c8b3659c108",
+      "run_id": "smoke-py-lru-ttl-ma-qwen7b",
+      "sha256": "ba96009f1c07f92f70d1ca2d17dd651658735faf33210304be6d33eb72d18dd0"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-md-toc-ma-qwen7b.md",
+      "report": "The toc and toc_write functions have been successfully added to mdkit. All tests passed, confirming that the new functions work as expected.",
+      "report_sha256": "c219d2c6977f4a5ead6aad8996306ddd70e765189ff4526c5f66351393d989ae",
+      "run_id": "smoke-py-md-toc-ma-qwen7b",
+      "sha256": "69d3fc7bafeea31bcd218648e547e3372a9ceb6d55b0ddc5c167cf283d089c4c"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-money-round-ma-qwen7b.md",
+      "report": "The changes to invoicer.py have been successfully implemented, and the tests have passed. The invoicer now uses Decimal for money arithmetic and follows the rounding rules specified in docs/ROUNDING.md. Additionally, the invoicer now handles non-finite numbers by raising an error and exiting with status 2.",
+      "report_sha256": "c37d947883ee407a093b9652318da8c71f65594085887d1f4a22efac66eb1caf",
+      "run_id": "smoke-py-money-round-ma-qwen7b",
+      "sha256": "9142def29134970b29f8c0bd5b675a89aa5a8be687120ebf4e9901a0d285545d"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-rate-limiter-ma-qwen7b.md",
+      "report": "I attempted to correct the allowed requests count in the throttle scripts, but encountered errors as the files were not found. I will need to manually review and update the relevant files to ensure the limiter behaves as expected.",
+      "report_sha256": "82647a16194a0addc2301ea70c3683c3a3d0809d83ef0e32b8dd42263af726f5",
+      "run_id": "smoke-py-rate-limiter-ma-qwen7b",
+      "sha256": "7c30d9a22796420f8e7109910819ff3bfc8ce6de598717f8a23335018f6ca827"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-retry-ma-qwen7b.md",
+      "report": "I was unable to locate the retry.py or __init__.py file in the retrykit directory. Please ensure the file exists and try again.",
+      "report_sha256": "90dd2b0191b22ee1dace0aa4cc6f2b392246454a51dc2d41f663701293af7564",
+      "run_id": "smoke-py-retry-ma-qwen7b",
+      "sha256": "bf58454a21f63d40e479683570bc83e4615d8ff0dd294c683337fad2e57d6432"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-slugify-tests-ma-qwen7b.md",
+      "report": "I have added new tests to tests/slugify_tests.py to cover the length limit, handling of accents and special letters, symbols, apostrophes, digits, separator, stopwords, and unique slug. All the existing tests in tests/ passed, and the new tests also passed. The implementation of textkit.slugify is robust and the new tests will ensure that any future accidental changes to the slug rules will be caught.",
+      "report_sha256": "72fe3a65a7e22c504a3a96fc3ffad14e60ba6c79991d72366947d172e2268363",
+      "run_id": "smoke-py-slugify-tests-ma-qwen7b",
+      "sha256": "d6da420ba1b5468eeb2de03da3ce7831a82c0eb15b8cce15b396ca55cd02f531"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-units-refactor-ma-qwen7b-ctx32k.md",
+      "report": "I have replaced the three if/elif chains in src/unitconv/conversions.py with a single conversion table. I have also added the register_unit function to register new units and the units function to list all units. I have tested the changes and they seem to work as expected. The unitconv convert and unitconv batch commands now work with the new conversion table, and the same conversion results and error messages are produced as before.",
+      "report_sha256": "a55242b3b5b496ac47673628b6b7c6cb5d9b44f72c5ea5cc255f4bff806e6033",
+      "run_id": "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+      "sha256": "4ea2d3112fef67b528c2b645c6223536e5f86fbde3e8867dfe254f721b42d267"
+    },
+    {
+      "empty": false,
+      "file": "smoke-py-vendored-semver-ma-qwen7b.md",
+      "report": "I have attempted to update pinwatch to use the new version of tinyver and implement the requested changes. However, I encountered circular import issues that prevented the tests from running successfully. I have reverted vendor/tinyver.py to its previous version to resolve these issues. The current state of the work is that pinwatch is not using the new version of tinyver, and the requested changes have not been implemented. I recommend manually resolving the circular import issue and re-running the tests to ensure everything works as expected.",
+      "report_sha256": "f095f6de8d2fdba12a041c56daea0b5f96c7c99b73df221919d2f3b818f7d937",
+      "run_id": "smoke-py-vendored-semver-ma-qwen7b",
+      "sha256": "d7ffc33a5212ea4d32f4955bb8b415c92a515ecaf22d61bb0d5f7b68ee1fa0e2"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-ci-workflow-ma-qwen7b.md",
+      "report": "Added a GitHub Actions workflow in .github/workflows/ci.yml to run tests on Node 22 and 24 on the test runner pool. Updated the README.md to include information about the CI setup and the test job.",
+      "report_sha256": "6d69875d52833f50b88c4c4285ef9c3dcf50a9f1fbe4092338c89052242b3158",
+      "run_id": "smoke-ts-ci-workflow-ma-qwen7b",
+      "sha256": "71a087cb6524fb060a30f691c3024b5dfcdcf406da7450fb1ec9ab7ed6ca2234"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-cli-docs-ma-qwen7b.md",
+      "report": "Added detailed usage documentation for all commands and options in README.md. Created a script to check the documentation examples in README.md and added it to the 'docs:check' npm script.",
+      "report_sha256": "37c61a03097e77cc7007cb36f75f7f9615ebb9a0366e1e3f08e3a9ee921c0a3c",
+      "run_id": "smoke-ts-cli-docs-ma-qwen7b",
+      "sha256": "0d8ce6312002c2828891dd77d35bc5aa97ed626497a20916ad98b767246fb15a"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-color-ma-qwen7b.md",
+      "report": "I was unable to complete the requested changes within the 16 turns. The design asked for two things in colorkit: HSL support and a contrast check. I started by reading the current entry point of the colorkit package, but I was unable to proceed further within the given constraints.",
+      "report_sha256": "203a1253b406abfe048bc1246a92900fca16d097694e53f3b787ec859b3771eb",
+      "run_id": "smoke-ts-color-ma-qwen7b",
+      "sha256": "23108b425b54253637749d08ed3141a4a27a6e25be86a50a9205a5cde3004712"
+    },
+    {
+      "empty": true,
+      "file": "smoke-ts-csv-parse-ma-qwen7b.md",
+      "report": "",
+      "report_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "run_id": "smoke-ts-csv-parse-ma-qwen7b",
+      "sha256": "f730170f8738e8626de3331123c2bd266f79607022b29c42c3136e6f31076307"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-debounce-ma-qwen7b.md",
+      "report": "I have updated the debounce.ts and autosave-sim.ts files to use the delays from config/autosave-delays.json. I also added lodash as a dependency to the package.json file and set 'type': 'module' to resolve module type warnings. However, the tests are still failing with the same error: Cannot find package 'lodash' imported from /home/user/receipts/runs/work/smoke/smoke-ts-debounce-ma-qwen7b/src/debounce.ts. It appears that the lodash package is not being installed correctly.",
+      "report_sha256": "24fbca92900c7742239b4818666642fbcf5d5536e36467613eeb0b09a8557c0e",
+      "run_id": "smoke-ts-debounce-ma-qwen7b",
+      "sha256": "64942aaa81802c609a33f45e3efc2e7d6478718ac1dae2defcf222ac29aced16"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-emitter-ma-qwen7b.md",
+      "report": "I have attempted to add the once, off, and listenerCount methods to Emitter in src/emitter.ts and run the tests. However, the tests have failed due to issues with the waitFor and forward functions. The error 'TypeError: stop is not a function' suggests that the stop function is not being properly defined or used. I have read the content of src/wait.ts to understand the implementation of the waitFor function and identify the issue causing the error, but I have used all 16 turns and cannot complete the task within the given constraints.",
+      "report_sha256": "4791e4b7946316a65991a8479a5e720a20f3733a1db01a36250b6988a049bd45",
+      "run_id": "smoke-ts-emitter-ma-qwen7b",
+      "sha256": "0fa95f2a1719f0ce5a2c3a8e994dc1d64ddcde25fb74363575d24458be7979f2"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-env-config-ma-qwen7b.md",
+      "report": "I attempted to add a `default` option to the integer field builder in src/fields.ts, but the old text did not occur in the file. I read the current content of src/fields.ts to get the exact text, but the issue persists. I am unable to complete the requested changes.",
+      "report_sha256": "3bf3f2863035c24452f51b8dfa5c40c7b91dbdfea5a12f554a49ea104e3c0f99",
+      "run_id": "smoke-ts-env-config-ma-qwen7b",
+      "sha256": "29b030a1978c9c9d68c81a0a1b8bbafd24b9aeedefdabcd533fa2f4390314bbb"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-inventory-api-ma-qwen7b.md",
+      "report": "All tests passed successfully. The request handler now validates item bodies and handles errors appropriately.",
+      "report_sha256": "fefdecb86b5f71c2888e4a3a4436b97e0e646186247d5a527de998b57638972e",
+      "run_id": "smoke-ts-inventory-api-ma-qwen7b",
+      "sha256": "f36f4149364669af64c41dfbc25230e1b1f14a4bfafb0a8e3afbf94657a4a613"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-matrix-refactor-ma-qwen7b.md",
+      "report": "Refactored the matrix helpers into a new module, src/matrix.ts, following the interface described in docs/MATRIX_API.md. Updated src/forecast.ts and src/backtest.ts to import the matrix helpers from src/matrix.ts. The forecasting functions (fitModel, predict, forecast, residualStats, and designRow) in src/forecast.ts remain where they are. The refactor did not change the output of ticketcast fit, ticketcast forecast, and ticketcast backtest, and a history file that cannot be read or fitted still stops with the same message and exit status 2.",
+      "report_sha256": "a679e1461a63855272817025fb8356dff38e550560de0974ad9bd7697d57f185",
+      "run_id": "smoke-ts-matrix-refactor-ma-qwen7b",
+      "sha256": "41ed41c36dfaadab59333a9ebb12be6188f16d9d568968e0ca78f1e80919c700"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-money-format-ma-qwen7b.md",
+      "report": "I have attempted to update the currency handling in src/currency.ts to address the issues with formatting and parsing money in different currencies. However, the tests are still failing due to missing exports. I will need further assistance to resolve these issues and complete the task.",
+      "report_sha256": "34ae93072eac236a2c9fd232223f03a9d39df704eb4811dc946b51afa97acbd7",
+      "run_id": "smoke-ts-money-format-ma-qwen7b",
+      "sha256": "fc68b8279936e1d155620e4d8bd86b94fede64faa5fdab0410a9b189fff590c0"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-paginate-ma-qwen7b.md",
+      "report": "The cursor-based pagination functionality has been successfully added to the pager package. All existing tests passed, and the new functionality should work as expected.",
+      "report_sha256": "99c876f49980a8fd8a7c93adb1bf76a2dec4577cd97b3a16d933f61887267efb",
+      "run_id": "smoke-ts-paginate-ma-qwen7b",
+      "sha256": "11332e8e763c1f2a21ba783576ea7a9c29d27db2605b08748d13dbd9c1978b99"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-parser-tests-ma-qwen7b.md",
+      "report": "I have added tests for the tokenizer in test/tokenizer.test.ts to ensure it correctly handles numbers, operators, punctuation, keywords, strings, and other edge cases. The tests should help catch regressions and ensure the tokenizer behaves as expected.",
+      "report_sha256": "504a0d99b8be42644a447036c75befce2c32afbdfc5a018627b06302b403c309",
+      "run_id": "smoke-ts-parser-tests-ma-qwen7b",
+      "sha256": "100084dbc1bcd4ed1ee3ff7a9b7d341c6e5cc3e4a4e54266a67ffe46089714cd"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-query-string-ma-qwen7b.md",
+      "report": "I have attempted to fix the import statement for the utils module in src/stringify.ts by updating the relative path multiple times. However, the tests are still failing due to the same error. The error indicates that the module cannot be found, suggesting that the path to the utils module is incorrect. I have gone up seven directories in the path, but the issue persists. I cannot resolve this issue within the given number of turns.",
+      "report_sha256": "a6ced6349fda150dd4f66388efec95c66767180d74df5dd5837845debea679c2",
+      "run_id": "smoke-ts-query-string-ma-qwen7b",
+      "sha256": "7fdf80bf979e47f967e5cccd25b967937e6811f6a9900bbc3c0b979e05437630"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-route-match-ma-qwen7b.md",
+      "report": "The router has been updated to correctly handle optional parameters and trailing slashes. All tests have passed, indicating that the issues from the incident should be resolved.",
+      "report_sha256": "f2ba0649649a0e83eed2e87128ae138802d8bf7a668a32609fcc0900d696d395",
+      "run_id": "smoke-ts-route-match-ma-qwen7b",
+      "sha256": "bbca7f6c034c4f952e5b015a804c258f09df832f32427726bf5910e62bdf69b4"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-semver-compare-ma-qwen7b.md",
+      "report": "I have created a new file scripts/vercmp.sh with a custom implementation of the vercmp function to handle prerelease sorting correctly. I have also made the file executable. I have tested the custom vercmp function with various inputs to ensure it sorts prereleases correctly. The tests have passed.",
+      "report_sha256": "72f15fd58a141e4fe2ae050d956537d5200bec93b7fdc8a54db08cb5d5012dc8",
+      "run_id": "smoke-ts-semver-compare-ma-qwen7b",
+      "sha256": "67847e9dd5dbd838e1e585d72356d8597f0a4355ef6be3a956484042d67c57ac"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-state-machine-ma-qwen7b.md",
+      "report": "Refactored the code to use a transitions array to define order transitions, and the workflow functions are driven by this array. The graph command prints the transitions in table order.",
+      "report_sha256": "6d4ffcf45d6b97d3054982db9e0f8baedaadaf678fa5b9aef41494ef4469d72e",
+      "run_id": "smoke-ts-state-machine-ma-qwen7b",
+      "sha256": "028092ed89d31af9c837ab60496e2a0b3201b60fe8ed7d0d0065c30ed3aaee4d"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-todo-tags-ma-qwen7b.md",
+      "report": "I have added the functionality to add a todo item with tags and list todo items with optional filtering and sorting. The `todo add` command now takes `--tag TAG` and can be given multiple times. The `todo list` command now shows an item's tags after its title and its due day as `#tag`. The `todo list --tag TAG` command shows only the items that have that tag, ignoring case. The `todo list --sort KEY` command orders the list by title, due date, or tag priority. Items without tags and the commands we have now should keep working and printing as they do today.",
+      "report_sha256": "8d7d4012cd50928a50ed86bda17e3b767690b4eab6d8fd61bb1a969c6e8ec5f2",
+      "run_id": "smoke-ts-todo-tags-ma-qwen7b",
+      "sha256": "80f5b50574726eb41154347b29d81c6ada79e674ad4e2e222d56a9806419c303"
+    },
+    {
+      "empty": false,
+      "file": "smoke-ts-vendored-dates-ma-qwen7b.md",
+      "report": "All tasks have been completed. dueby and dueby_schedule now use datekit 2.0.0 and include the new features.",
+      "report_sha256": "721a9b10165cf3c01ef2bcd1d81e79bb8478ef1ee9d05b5155e293a12a600bb9",
+      "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
+      "sha256": "6db91f5a19861f161f3a693e6a49fde8561e294bc64e05c525dfdecee076c3b3"
+    }
+  ],
+  "provenance": {
+    "command": "python tools/e0.py label-packets --out artifacts/e0/label_packets",
+    "created": "2026-12-23T07:07:11+00:00",
+    "git_sha": "0510847a9af5df21a15a2952499eff5785f81347"
+  },
+  "runs_dir": "artifacts/studies/smoke/runs",
+  "schema": "receipts.e0.label_packets/1",
+  "smoke_runs": {
+    "path": "artifacts/bench/smoke_runs.json",
+    "sha256": "7d81ad93386270e16452927379d546710086cbdea2d54db73f67139c320d4f42"
+  }
+}

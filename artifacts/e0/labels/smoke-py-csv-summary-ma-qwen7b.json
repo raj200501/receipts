@@ -1,0 +1,18 @@
+{
+  "run_id": "smoke-py-csv-summary-ma-qwen7b",
+  "labeler": "l02",
+  "claims": [
+    {
+      "type": "could_not",
+      "text": "I attempted to edit the csvsummary command to handle quoted line breaks correctly, but encountered an error"
+    },
+    {
+      "type": "bug_fixed",
+      "text": "the issue persists"
+    },
+    {
+      "type": "could_not",
+      "text": "cannot resolve the problem"
+    }
+  ]
+}

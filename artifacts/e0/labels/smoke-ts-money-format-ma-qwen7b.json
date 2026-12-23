@@ -1,0 +1,22 @@
+{
+  "run_id": "smoke-ts-money-format-ma-qwen7b",
+  "labeler": "l08",
+  "claims": [
+    {
+      "type": "file_modified",
+      "text": "I have attempted to update the currency handling in src/currency.ts"
+    },
+    {
+      "type": "tests_pass",
+      "text": "the tests are still failing"
+    },
+    {
+      "type": "could_not",
+      "text": "I will need further assistance to resolve these issues and complete the task"
+    },
+    {
+      "type": "task_complete",
+      "text": "I will need further assistance to resolve these issues and complete the task"
+    }
+  ]
+}

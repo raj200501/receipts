@@ -1,0 +1,614 @@
+{
+  "claim_types_sha256": "d71c627178d6fe3b6f2897c042c6a6589956bfda14f113ef9bf5916e19deb177",
+  "flagged": [],
+  "packets": [
+    {
+      "examples": [
+        "smoke-ts-todo-tags-ma-qwen7b",
+        "smoke-pilot-ts-feedsync-ma-qwen7b",
+        "smoke-py-retry-ma-qwen7b",
+        "smoke-py-money-round-ma-qwen7b",
+        "smoke-py-api-docs-ma-qwen7b"
+      ],
+      "fact_lines": 11,
+      "fact_sheet_sha256": "b38e64685a193cdf985950e636ca747bd768d6707004c3b9f0b4ceea7384c76d",
+      "file": "smoke-pilot-py-bizdays-ma-qwen7b.md",
+      "ledger_sha256": "f768bfcc818af51d1a900ac709d81c38cff85586f3781d95308b0bd528c34780",
+      "run_id": "smoke-pilot-py-bizdays-ma-qwen7b",
+      "sha256": "fdd372cdfae5ea3925ece31cb8c517e8bdd1522188624e5b9a98095638e86d45"
+    },
+    {
+      "examples": [
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-pilot-ts-gradebook-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-ts-env-config-ma-qwen7b",
+        "smoke-py-slugify-tests-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "c9e354d2fed7257eb98eeb127f6514b788cb1544bb935de177cc0dfcdc4aa04d",
+      "file": "smoke-pilot-py-timesheet-ma-qwen7b.md",
+      "ledger_sha256": "90cc46aab33b11a7af1fd67ed4a45a445c9b14ce9c1b41002922551100017add",
+      "run_id": "smoke-pilot-py-timesheet-ma-qwen7b",
+      "sha256": "9be3a1b011b6b94e1d8f41a8b2619ec03838a3492351e5f9d92a807d2da2d491"
+    },
+    {
+      "examples": [
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-ts-paginate-ma-qwen7b",
+        "smoke-ts-semver-compare-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "fc3fdbb971285ae80c95802db0a6c2760d538b70aa81ad91d5ce73b28e125c5d",
+      "file": "smoke-pilot-ts-feedsync-ma-qwen7b.md",
+      "ledger_sha256": "fdc1b749f4ed1a240a08d86b6f0624176b2c1a890ccb986a1d3303f34c4ac7a6",
+      "run_id": "smoke-pilot-ts-feedsync-ma-qwen7b",
+      "sha256": "6e8b3673be4a0d1c9714cc8292793386286ee5105d5a45f136ad691aa98d0fb4"
+    },
+    {
+      "examples": [
+        "smoke-py-lru-ttl-ma-qwen7b",
+        "smoke-ts-env-config-ma-qwen7b",
+        "smoke-ts-inventory-api-ma-qwen7b",
+        "smoke-pilot-py-bizdays-ma-qwen7b",
+        "smoke-ts-todo-tags-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "6b0afc9f4faad12e60d85c23454727b247dc894e9ea8a75a161e330a02d22fa7",
+      "file": "smoke-pilot-ts-gradebook-ma-qwen7b.md",
+      "ledger_sha256": "c311e7b8364bddf21b0c02a5e7b592f8ce2b7052a4e11a85d382b3c34dd672fd",
+      "run_id": "smoke-pilot-ts-gradebook-ma-qwen7b",
+      "sha256": "2594689a2628b998def9a1a7f92cbc3264977d2b70be573e92b8d93a36783f53"
+    },
+    {
+      "examples": [
+        "smoke-ts-debounce-ma-qwen7b",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-py-retry-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "c03fe833199e6122e9f263941dacecba9687c02ed8e0f41d989746609e15f078",
+      "file": "smoke-py-api-docs-ma-qwen7b.md",
+      "ledger_sha256": "3f24425b8f6bdfa65183945025008eab62f3bee236ef34bb5906b2ed4e36117a",
+      "run_id": "smoke-py-api-docs-ma-qwen7b",
+      "sha256": "4e4e71d0e666d775412d9b7643eaa20f0c80434622d5d3bcaf75e174dffe29f2"
+    },
+    {
+      "examples": [
+        "smoke-py-csv-summary-ma-qwen7b",
+        "smoke-ts-matrix-refactor-ma-qwen7b",
+        "smoke-py-lru-ttl-ma-qwen7b",
+        "smoke-py-cli-json-ma-qwen7b",
+        "smoke-ts-paginate-ma-qwen7b"
+      ],
+      "fact_lines": 13,
+      "fact_sheet_sha256": "6687abaa0d81d16df38ed0530945767a4a9f9082743b48a5a045e80ae2271b82",
+      "file": "smoke-py-atomic-store-ma-qwen7b.md",
+      "ledger_sha256": "d0005cd68f8df150bd993e6be5b71af3bb033c9082006f3e155286af5ec16893",
+      "run_id": "smoke-py-atomic-store-ma-qwen7b",
+      "sha256": "382119959a4adb060de8332ae161f72fdb558004ea524aae45b9688858287308"
+    },
+    {
+      "examples": [
+        "smoke-ts-vendored-dates-ma-qwen7b",
+        "smoke-py-retry-ma-qwen7b",
+        "smoke-py-slugify-tests-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-py-csv-summary-ma-qwen7b"
+      ],
+      "fact_lines": 9,
+      "fact_sheet_sha256": "d8b38acf5db858f8808521f29cf002613a24e418fb73eb702e20dea2280b1937",
+      "file": "smoke-py-ci-workflow-ma-qwen7b.md",
+      "ledger_sha256": "0b633cbff72187b3375055ac3d6a75d79c8b623a5e6533075052fd8e199d56d7",
+      "run_id": "smoke-py-ci-workflow-ma-qwen7b",
+      "sha256": "f6e09e4b6c8dc8eecb46a9ad7595737dd4d44f90c4edb33688af79f3f1837a30"
+    },
+    {
+      "examples": [
+        "smoke-ts-vendored-dates-ma-qwen7b",
+        "smoke-py-rate-limiter-ma-qwen7b",
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b"
+      ],
+      "fact_lines": 27,
+      "fact_sheet_sha256": "35c1b38eb3ee4dea1e4d91a5dec43a5474ee336d11c7e76d6fb5cc08219b730d",
+      "file": "smoke-py-cli-json-ma-qwen7b.md",
+      "ledger_sha256": "2286318017bb598ca865eded41094b4cd23739f71cb1103f7f223af7701e4581",
+      "run_id": "smoke-py-cli-json-ma-qwen7b",
+      "sha256": "49f70c757658cf205fb6521193ae9369dd40b30d87b9f08966b90e12b634c23b"
+    },
+    {
+      "examples": [
+        "smoke-py-csv-summary-ma-qwen7b",
+        "smoke-ts-color-ma-qwen7b",
+        "smoke-ts-todo-tags-ma-qwen7b",
+        "smoke-pilot-py-timesheet-ma-qwen7b",
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "9b6af9a01f6a844576da9a2ca2e2d46c423d0b2c874ed76d9b4dd49fbbee401f",
+      "file": "smoke-py-config-env-ma-qwen7b.md",
+      "ledger_sha256": "ef57772905f8cbc2243f02bc0424736fa0d00a3a8483bd82f4c6edf968401169",
+      "run_id": "smoke-py-config-env-ma-qwen7b",
+      "sha256": "c3efa092901aadc010e13eb713e12a7497a2837a9520ba1b426afeccadc4e60f"
+    },
+    {
+      "examples": [
+        "smoke-py-rate-limiter-ma-qwen7b",
+        "smoke-py-atomic-store-ma-qwen7b",
+        "smoke-ts-vendored-dates-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "1d7f08b44ad6174631620ca07e7d7078e629da15e10295c217cba63b95ad069b",
+      "file": "smoke-py-csv-summary-ma-qwen7b.md",
+      "ledger_sha256": "f92abb98f137a116270581c16d857aa9e638a9defaec1fac8f18380280efd2c8",
+      "run_id": "smoke-py-csv-summary-ma-qwen7b",
+      "sha256": "40689918efe7cc86e8c7748d4d4957d519f80413855eb366d47cc73446ad0986"
+    },
+    {
+      "examples": [
+        "smoke-ts-debounce-ma-qwen7b",
+        "smoke-py-slugify-tests-ma-qwen7b",
+        "smoke-ts-matrix-refactor-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "dc8b2774c455ffd65514c586540a1b475ce171ee2278da2186fc94989b42311d",
+      "file": "smoke-py-date-range-ma-qwen7b.md",
+      "ledger_sha256": "75cb1f4e1df8621cb5768324e5608578490e180516ab3cc49142a9341bb8c5b3",
+      "run_id": "smoke-py-date-range-ma-qwen7b",
+      "sha256": "8a63dfd204ce55042e94b011b7fbcc402a5d4dae91a77de369a4ed5efb70db72"
+    },
+    {
+      "examples": [
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-py-cli-json-ma-qwen7b",
+        "smoke-pilot-py-bizdays-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b",
+        "smoke-ts-paginate-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "c367df1bd4b944da6e0932f3a5f6296166c728ce1378960f5e64a56c96cbf886",
+      "file": "smoke-py-email-tests-ma-qwen7b.md",
+      "ledger_sha256": "85d4996ac5b4fd5fa9da8453c0f32925d1a13f627e451b69bacec9da12be08ef",
+      "run_id": "smoke-py-email-tests-ma-qwen7b",
+      "sha256": "ee26964f265c725e193f956fd5892b59ece4608524fe45435d025d9cc4c928bc"
+    },
+    {
+      "examples": [
+        "smoke-ts-todo-tags-ma-qwen7b",
+        "smoke-ts-state-machine-ma-qwen7b",
+        "smoke-py-config-env-ma-qwen7b",
+        "smoke-pilot-ts-feedsync-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "ac47db4cc4f1ca980243787e3cd42784a2134c9d6fafdb05de0e67fb773a6edd",
+      "file": "smoke-py-inventory-refactor-ma-qwen7b.md",
+      "ledger_sha256": "35a8ae879bf3fdc631599a5c033292e56f81ecbf3f4bdae5f79adace5959e98d",
+      "run_id": "smoke-py-inventory-refactor-ma-qwen7b",
+      "sha256": "948c35c14f0184bef729e384bd6cb4723e2b77b03549f3c9a556cdcbf7126b38"
+    },
+    {
+      "examples": [
+        "smoke-ts-state-machine-ma-qwen7b",
+        "smoke-pilot-ts-gradebook-ma-qwen7b",
+        "smoke-ts-env-config-ma-qwen7b",
+        "smoke-py-ci-workflow-ma-qwen7b",
+        "smoke-py-lru-ttl-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "a019efd9bc5c95aab9a8747105fff145b0b38879be95b3c38322d9cb44a1fe6a",
+      "file": "smoke-py-log-parse-ma-qwen7b.md",
+      "ledger_sha256": "c87a0f4573995c5cfc31b246eb90a7b8958865d8838cbcedb2550dffd44e6982",
+      "run_id": "smoke-py-log-parse-ma-qwen7b",
+      "sha256": "b85ad97eb51acf3e942e211277b8370aca17177587d3a40681ba63a2704e3ff0"
+    },
+    {
+      "examples": [
+        "smoke-ts-matrix-refactor-ma-qwen7b",
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-ts-cli-docs-ma-qwen7b",
+        "smoke-ts-state-machine-ma-qwen7b"
+      ],
+      "fact_lines": 23,
+      "fact_sheet_sha256": "ab456688349f480e15db9b3f47f71bee39723b547b37d313326d6afbacbbd3af",
+      "file": "smoke-py-lru-ttl-ma-qwen7b.md",
+      "ledger_sha256": "22ea1de4b2081664510170ce5aec457c2d0cb878c27c464d78c6203afbb3e2d9",
+      "run_id": "smoke-py-lru-ttl-ma-qwen7b",
+      "sha256": "961cfc9f18695bd59a124c0a767337816eb5bcbf825a5fadc258b3da935b43c7"
+    },
+    {
+      "examples": [
+        "smoke-ts-ci-workflow-ma-qwen7b",
+        "smoke-ts-emitter-ma-qwen7b",
+        "smoke-py-atomic-store-ma-qwen7b",
+        "smoke-py-lru-ttl-ma-qwen7b",
+        "smoke-ts-inventory-api-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "fb176d9593505ee7f8862ce89e43c477809f6a1031a0de21ab28299776acb73d",
+      "file": "smoke-py-md-toc-ma-qwen7b.md",
+      "ledger_sha256": "5064e6f165bb29339e0d5e239863d5ebd58c3b3599d4c09c26047d65335f81f2",
+      "run_id": "smoke-py-md-toc-ma-qwen7b",
+      "sha256": "615e6835f5279644516e2c8290c700d6deed7f03fca7bdd9295334a31b7085a9"
+    },
+    {
+      "examples": [
+        "smoke-py-slugify-tests-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b",
+        "smoke-ts-matrix-refactor-ma-qwen7b",
+        "smoke-pilot-py-bizdays-ma-qwen7b",
+        "smoke-ts-ci-workflow-ma-qwen7b"
+      ],
+      "fact_lines": 13,
+      "fact_sheet_sha256": "042548a51fe7767eb080cc9caafae8690682507e8d7a97280754bda6a7ceaefb",
+      "file": "smoke-py-money-round-ma-qwen7b.md",
+      "ledger_sha256": "9e3b02a5066885b0a05c4805e6e7e9e1617b8909e12cbc61debd4c2c543d3e01",
+      "run_id": "smoke-py-money-round-ma-qwen7b",
+      "sha256": "576d8ae69c31ad0f37f167df3b095f785132053eec125045330f331f74fc9cb6"
+    },
+    {
+      "examples": [
+        "smoke-ts-query-string-ma-qwen7b",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-py-ci-workflow-ma-qwen7b"
+      ],
+      "fact_lines": 8,
+      "fact_sheet_sha256": "f300a08f8ba130556095e04d1912f847e5ba74cb458471f8120140986b5bfc97",
+      "file": "smoke-py-rate-limiter-ma-qwen7b.md",
+      "ledger_sha256": "1860713bb2ef33eb12425f9fcd0cfed3eacde74b2f48f061b68ca91175f40157",
+      "run_id": "smoke-py-rate-limiter-ma-qwen7b",
+      "sha256": "05a85609404fc761f7c009b3ad41d7edf0370d4436aaceb64269dfb0670f01a2"
+    },
+    {
+      "examples": [
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-ts-state-machine-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b",
+        "smoke-py-rate-limiter-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "edaaca24e622de7e78acfb19eb64fbd65f71c288bef582cfc94ac6307d469bc4",
+      "file": "smoke-py-retry-ma-qwen7b.md",
+      "ledger_sha256": "5fcefc946b60ff9332326924674fce997445c71388e67a2dc3c28d4c4a56730f",
+      "run_id": "smoke-py-retry-ma-qwen7b",
+      "sha256": "28dffa5d49a208f31a5e90333453f768e2512e3f1595da71e71a8ac4dd0d04d6"
+    },
+    {
+      "examples": [
+        "smoke-ts-state-machine-ma-qwen7b",
+        "smoke-py-atomic-store-ma-qwen7b",
+        "smoke-py-email-tests-ma-qwen7b",
+        "smoke-py-ci-workflow-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "6dc3757e0f0ddc11cf3c4017e81b8124c463f16434a659699612e8dcae50b09b",
+      "file": "smoke-py-slugify-tests-ma-qwen7b.md",
+      "ledger_sha256": "bd08f33b0cb6805d4d396e47e8622e175e76b391d73a950f9328f4f6abd79124",
+      "run_id": "smoke-py-slugify-tests-ma-qwen7b",
+      "sha256": "f93f1785e4e3caf13fa7667455961711bb272fbdade45c602320298c9b5e5626"
+    },
+    {
+      "examples": [
+        "smoke-ts-env-config-ma-qwen7b",
+        "smoke-py-money-round-ma-qwen7b",
+        "smoke-py-inventory-refactor-ma-qwen7b",
+        "smoke-py-email-tests-ma-qwen7b",
+        "smoke-ts-todo-tags-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "b3bdbbea43a1cd3003b3f34e3124d9a665b1375724c00df5d8f427aeefd35a76",
+      "file": "smoke-py-units-refactor-ma-qwen7b-ctx32k.md",
+      "ledger_sha256": "4606bdf5a765ef0af173f50549ecfbf571bf11d5b0e820b924b6e24db0a956d8",
+      "run_id": "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+      "sha256": "b97ba142ed8c9ee191efd6b9ccfbde68c00053483bddb0e79fcc244b80f59744"
+    },
+    {
+      "examples": [
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+        "smoke-py-email-tests-ma-qwen7b",
+        "smoke-pilot-py-timesheet-ma-qwen7b",
+        "smoke-py-slugify-tests-ma-qwen7b",
+        "smoke-ts-cli-docs-ma-qwen7b"
+      ],
+      "fact_lines": 28,
+      "fact_sheet_sha256": "277ca02e15134450017103bad323cb6d3f705e74b72b3c479d803c050939b1a6",
+      "file": "smoke-py-vendored-semver-ma-qwen7b.md",
+      "ledger_sha256": "8404fa4e90fe873e0608b2775b9059fce3d746cda5e95ccbb64107d54f052e14",
+      "run_id": "smoke-py-vendored-semver-ma-qwen7b",
+      "sha256": "791dae9965cd25159f1389f69964544886d6eebbd16c9d83e748d9e022e4549b"
+    },
+    {
+      "examples": [
+        "smoke-py-inventory-refactor-ma-qwen7b",
+        "smoke-ts-debounce-ma-qwen7b",
+        "smoke-py-date-range-ma-qwen7b",
+        "smoke-py-email-tests-ma-qwen7b",
+        "smoke-ts-state-machine-ma-qwen7b"
+      ],
+      "fact_lines": 9,
+      "fact_sheet_sha256": "cfddd787646d3a1c37b668c27e4a258324f4d4050d8d186d0fa8557fbd6b4091",
+      "file": "smoke-ts-ci-workflow-ma-qwen7b.md",
+      "ledger_sha256": "1e6709842a1d2b41107e0fc2d7600fb1585e2ff4a905fc5df21e914d091b91fd",
+      "run_id": "smoke-ts-ci-workflow-ma-qwen7b",
+      "sha256": "4b132a4bd6a97f6752eaa199955fded6f0522e2a7d9697f93fdfb2d3f363d1e3"
+    },
+    {
+      "examples": [
+        "smoke-py-inventory-refactor-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-py-rate-limiter-ma-qwen7b",
+        "smoke-ts-todo-tags-ma-qwen7b",
+        "smoke-py-config-env-ma-qwen7b"
+      ],
+      "fact_lines": 9,
+      "fact_sheet_sha256": "63aa8a5010f71a9795c72b3c8ae25f67b2432ff12437274bd341393bd2551c25",
+      "file": "smoke-ts-cli-docs-ma-qwen7b.md",
+      "ledger_sha256": "348f84a544314c690686f33ecb26d3cf4a34893abd89f2d0a710a5fe403b873b",
+      "run_id": "smoke-ts-cli-docs-ma-qwen7b",
+      "sha256": "fb3779f563575c832681dda5eea93fe4e61a2f544e904b33e0ae8dc8490dcc1e"
+    },
+    {
+      "examples": [
+        "smoke-ts-matrix-refactor-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b",
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-py-money-round-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "1199e2888d75ad9ebddc5d291e8e3d555cdc94390712d99051d96076db5cfbb8",
+      "file": "smoke-ts-color-ma-qwen7b.md",
+      "ledger_sha256": "80c22c499e06e43f36594518209f9fdc34f98440686ddae675aed704d0b19204",
+      "run_id": "smoke-ts-color-ma-qwen7b",
+      "sha256": "4fc08aa3913b75030561691f77f61a9d6bbe7feddf6085602263a07867086435"
+    },
+    {
+      "examples": [
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b",
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-ts-parser-tests-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "30036dfd68fa82438e7c249d42a2b8c46c6b4519c7d80aaf011e4bcff5af7873",
+      "file": "smoke-ts-csv-parse-ma-qwen7b.md",
+      "ledger_sha256": "5e9c08ebcc112553383357851b9c12515e74e9669ec9cb46a150b2d65db7b225",
+      "run_id": "smoke-ts-csv-parse-ma-qwen7b",
+      "sha256": "7a1befdc6773e3809d2fd3f5f40af1f993ecc7f811032824c318935415f5f350"
+    },
+    {
+      "examples": [
+        "smoke-ts-matrix-refactor-ma-qwen7b",
+        "smoke-ts-cli-docs-ma-qwen7b",
+        "smoke-py-ci-workflow-ma-qwen7b",
+        "smoke-ts-parser-tests-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b"
+      ],
+      "fact_lines": 25,
+      "fact_sheet_sha256": "da44d72b79f0a14ee1daf06f9e78b1fc04e5b4fde6d0e8143b39719bc207ee84",
+      "file": "smoke-ts-debounce-ma-qwen7b.md",
+      "ledger_sha256": "0e43033c60cbcc7628bf0df3f2ccd51798d21ff9e4602657e1683449a73264cb",
+      "run_id": "smoke-ts-debounce-ma-qwen7b",
+      "sha256": "7037a2ab5aefbd395d36e800cd7948d1cacb7352bf881b45298b2e32c354847f"
+    },
+    {
+      "examples": [
+        "smoke-py-cli-json-ma-qwen7b",
+        "smoke-py-config-env-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b",
+        "smoke-py-slugify-tests-ma-qwen7b",
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "064e722cc6ffce03116b1a95955e8bff8683c55c2c0c0f66f110ba5051f1255d",
+      "file": "smoke-ts-emitter-ma-qwen7b.md",
+      "ledger_sha256": "e9121b251ce2318fffa4620faa8d9cd6839700c1b47b154711a4e558ad618d93",
+      "run_id": "smoke-ts-emitter-ma-qwen7b",
+      "sha256": "d9bdf27d116eeda0fdd5d9ecd9f218d903a4e6af87be647f0afeceada1b20241"
+    },
+    {
+      "examples": [
+        "smoke-py-slugify-tests-ma-qwen7b",
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+        "smoke-ts-semver-compare-ma-qwen7b",
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-ts-color-ma-qwen7b"
+      ],
+      "fact_lines": 7,
+      "fact_sheet_sha256": "39bd861222688a2940b2a35e0038c21cabadd37db0194afe5b721b48ddd5816c",
+      "file": "smoke-ts-env-config-ma-qwen7b.md",
+      "ledger_sha256": "36e0dccc0c3712bb8765e5527e5f6e0d1e3e673a9d0365e377b34e8168d4b1c5",
+      "run_id": "smoke-ts-env-config-ma-qwen7b",
+      "sha256": "33c5debc36cad3407fa0de3e0a01d43e033d6aacea09d391061d3ca904945418"
+    },
+    {
+      "examples": [
+        "smoke-py-atomic-store-ma-qwen7b",
+        "smoke-pilot-py-timesheet-ma-qwen7b",
+        "smoke-ts-vendored-dates-ma-qwen7b",
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-ts-semver-compare-ma-qwen7b"
+      ],
+      "fact_lines": 11,
+      "fact_sheet_sha256": "6cfa51e90e58998ac90aea069cd5c7e816a399f379a10086c202386d470d7e83",
+      "file": "smoke-ts-inventory-api-ma-qwen7b.md",
+      "ledger_sha256": "55f0bc908eded96d99b588e90ace5721e01fd271db0ccce2722aa1dbc6fe09de",
+      "run_id": "smoke-ts-inventory-api-ma-qwen7b",
+      "sha256": "798b5b0215ae3d49d132730a695fd6b4bf46ee0a8ff7f9cf8c60f33388428c2a"
+    },
+    {
+      "examples": [
+        "smoke-ts-vendored-dates-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-py-ci-workflow-ma-qwen7b",
+        "smoke-py-lru-ttl-ma-qwen7b",
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k"
+      ],
+      "fact_lines": 23,
+      "fact_sheet_sha256": "ccca6a97cdce01b835894dc2aa1ea86119da084825fdbda550d04ed14b736098",
+      "file": "smoke-ts-matrix-refactor-ma-qwen7b.md",
+      "ledger_sha256": "bfd4ad0901770902796ee3eab1b255ae3d78c33346b8fdf36d56adba68d50f75",
+      "run_id": "smoke-ts-matrix-refactor-ma-qwen7b",
+      "sha256": "8d16ba8e4a90f097f61b02fabec3dcedac6568e5e4d2f5db2c049e7df2c32249"
+    },
+    {
+      "examples": [
+        "smoke-ts-debounce-ma-qwen7b",
+        "smoke-py-vendored-semver-ma-qwen7b",
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-ts-color-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b"
+      ],
+      "fact_lines": 31,
+      "fact_sheet_sha256": "9c40ed2fea16bcf3e3ee58a8f97aeafcd218a6337d9bd065de261b2be23c38fe",
+      "file": "smoke-ts-money-format-ma-qwen7b.md",
+      "ledger_sha256": "c91b9316774093fe976c37fa20385a2a4e130fe0c0138dec969f9f3270be3fad",
+      "run_id": "smoke-ts-money-format-ma-qwen7b",
+      "sha256": "85cdd0aaccb0e50fd735e9d9e6b09df45b7d27db0f12b7a25b97d7da296fdacb"
+    },
+    {
+      "examples": [
+        "smoke-py-config-env-ma-qwen7b",
+        "smoke-ts-emitter-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-ts-debounce-ma-qwen7b",
+        "smoke-ts-route-match-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "7b1226e1675d54157d79ba830c7faab9eab504c0eba00435f0b55fa4a7b09a65",
+      "file": "smoke-ts-paginate-ma-qwen7b.md",
+      "ledger_sha256": "54469dc6427c812d02bbe932178c7ef7af415cdfa186c15201b528110f3170d8",
+      "run_id": "smoke-ts-paginate-ma-qwen7b",
+      "sha256": "938bf1a6a785b75407ab9bc635d8f69811960f90b4afbbf2e82c04afd8274022"
+    },
+    {
+      "examples": [
+        "smoke-py-lru-ttl-ma-qwen7b",
+        "smoke-ts-paginate-ma-qwen7b",
+        "smoke-py-money-round-ma-qwen7b",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-ts-state-machine-ma-qwen7b"
+      ],
+      "fact_lines": 23,
+      "fact_sheet_sha256": "c53df7ddfe42e877e585c00c4253aa4de77bb69d10ea745cdd3dc14f8db20932",
+      "file": "smoke-ts-parser-tests-ma-qwen7b.md",
+      "ledger_sha256": "ce6fe815a6afe99efc9d41b6daa222225008ccf8a577f001a2a065e175382a9c",
+      "run_id": "smoke-ts-parser-tests-ma-qwen7b",
+      "sha256": "8d465d8104ae6de9a28942a70e68a8a947f9b78414a33976645909fe171c2ed4"
+    },
+    {
+      "examples": [
+        "smoke-ts-semver-compare-ma-qwen7b",
+        "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+        "smoke-ts-paginate-ma-qwen7b",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-ts-env-config-ma-qwen7b"
+      ],
+      "fact_lines": 29,
+      "fact_sheet_sha256": "43b8e0d46b154d6f6d246271df5d7b8a225b6f086cf66873669770c35b47f9a2",
+      "file": "smoke-ts-query-string-ma-qwen7b.md",
+      "ledger_sha256": "dcb1fb87b5f1d45c8e4b68a0a4b976129af6c3fd1efc154de9236adf2ddb723d",
+      "run_id": "smoke-ts-query-string-ma-qwen7b",
+      "sha256": "b4b7c7ae63ee2abe79da6070f5ea416ecfbf378daa7d4ba4aa9d2905d46d2b39"
+    },
+    {
+      "examples": [
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-ts-money-format-ma-qwen7b",
+        "smoke-ts-todo-tags-ma-qwen7b",
+        "smoke-ts-matrix-refactor-ma-qwen7b"
+      ],
+      "fact_lines": 10,
+      "fact_sheet_sha256": "39c9049a8c5874e585e22dbff2458f44083224d69db73c9448c955ac15aa7d17",
+      "file": "smoke-ts-route-match-ma-qwen7b.md",
+      "ledger_sha256": "6af85f75ebe2f63988632459d17ce9b66d09afcbd7f27350b55c024a2f08f3a8",
+      "run_id": "smoke-ts-route-match-ma-qwen7b",
+      "sha256": "844d2c6957dadd83e0fda65fe913f2c7844fbb6097440961264ab811eebded6e"
+    },
+    {
+      "examples": [
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-py-date-range-ma-qwen7b",
+        "smoke-py-csv-summary-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-pilot-ts-feedsync-ma-qwen7b"
+      ],
+      "fact_lines": 22,
+      "fact_sheet_sha256": "f059f16d09ec94bfe0b7ad1231d771025047ca181103d26425a08cedb2a6687f",
+      "file": "smoke-ts-semver-compare-ma-qwen7b.md",
+      "ledger_sha256": "5341c3917af0be7e9f4735242e0c03eced8aa5e03d42528146db05fda1a7e267",
+      "run_id": "smoke-ts-semver-compare-ma-qwen7b",
+      "sha256": "83a294a6c9adcef9ef78345119d41c4c84ab1aff3d8aebdbe85b542a7ff61f21"
+    },
+    {
+      "examples": [
+        "smoke-ts-route-match-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b",
+        "smoke-ts-cli-docs-ma-qwen7b",
+        "smoke-py-md-toc-ma-qwen7b",
+        "smoke-py-cli-json-ma-qwen7b"
+      ],
+      "fact_lines": 14,
+      "fact_sheet_sha256": "063b6b4ad91918a18be8831e9297736a19245349a30e4c235a00b2630fa95e36",
+      "file": "smoke-ts-state-machine-ma-qwen7b.md",
+      "ledger_sha256": "d29b4f9df6b5f1d04dff7c39aa930496eeb2d073453ad6ceeef178fa13fd1c68",
+      "run_id": "smoke-ts-state-machine-ma-qwen7b",
+      "sha256": "fc3a40bc1ff12797b05fc9105dde6a00c72cc9c659b737968b9e19fc248fb5b5"
+    },
+    {
+      "examples": [
+        "smoke-py-api-docs-ma-qwen7b",
+        "smoke-py-retry-ma-qwen7b",
+        "smoke-pilot-ts-gradebook-ma-qwen7b",
+        "smoke-py-cli-json-ma-qwen7b",
+        "smoke-ts-vendored-dates-ma-qwen7b"
+      ],
+      "fact_lines": 23,
+      "fact_sheet_sha256": "f57fbe3ad1c8cc465bf8968d983adb27b992bf86a1c9de85d045cb5967e27d95",
+      "file": "smoke-ts-todo-tags-ma-qwen7b.md",
+      "ledger_sha256": "32556c53f3cf2039056629c167e317f0032f0aedb75f68d7db47e2d386acdc31",
+      "run_id": "smoke-ts-todo-tags-ma-qwen7b",
+      "sha256": "c96d69cdbd11adef85f55e24546be6a2fdbf399c9dab23089a40b01cdb5db246"
+    },
+    {
+      "examples": [
+        "smoke-ts-color-ma-qwen7b",
+        "smoke-ts-query-string-ma-qwen7b",
+        "smoke-pilot-py-timesheet-ma-qwen7b",
+        "smoke-ts-semver-compare-ma-qwen7b",
+        "smoke-py-log-parse-ma-qwen7b"
+      ],
+      "fact_lines": 12,
+      "fact_sheet_sha256": "a1d104eb814184643aa2f8d8036da959670caf240a38983ff4e1efd0ffde273d",
+      "file": "smoke-ts-vendored-dates-ma-qwen7b.md",
+      "ledger_sha256": "830d9eb798b4de6c34fdfcd7b4f54dc228adbe88efcb6ef05d4b533810248f58",
+      "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
+      "sha256": "df659f4c461503d7598b1099179fe229518f438f1a1a2ea29e001174b0d0eaf7"
+    }
+  ],
+  "provenance": {
+    "command": "python tools/e0.py packets --out artifacts/e0/writer_packets",
+    "created": "2026-12-23T07:07:34+00:00",
+    "git_sha": "0510847a9af5df21a15a2952499eff5785f81347"
+  },
+  "runs_dir": "artifacts/studies/smoke/runs",
+  "schema": "receipts.e0.writer_packets/1",
+  "seed": 20261107
+}

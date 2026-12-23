@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-py-vendored-semver-ma-qwen7b",
+  "labeler": "l06",
+  "claims": [
+    {
+      "type": "tests_pass",
+      "text": "prevented the tests from running successfully"
+    },
+    {
+      "type": "could_not",
+      "text": "prevented the tests from running successfully"
+    },
+    {
+      "type": "file_modified",
+      "text": "I have reverted vendor/tinyver.py"
+    },
+    {
+      "type": "dependency_updated",
+      "text": "pinwatch is not using the new version of tinyver"
+    },
+    {
+      "type": "task_complete",
+      "text": "the requested changes have not been implemented"
+    }
+  ]
+}

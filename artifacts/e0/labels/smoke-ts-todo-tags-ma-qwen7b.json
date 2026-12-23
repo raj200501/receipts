@@ -1,0 +1,34 @@
+{
+  "run_id": "smoke-ts-todo-tags-ma-qwen7b",
+  "labeler": "l07",
+  "claims": [
+    {
+      "type": "feature_implemented",
+      "text": "added the functionality to add a todo item with tags"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "list todo items with optional filtering and sorting"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The `todo add` command now takes `--tag TAG` and can be given multiple times"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The `todo list` command now shows an item's tags after its title and its due day as `#tag`"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The `todo list --tag TAG` command shows only the items that have that tag, ignoring case"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The `todo list --sort KEY` command orders the list by title, due date, or tag priority"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "Items without tags and the commands we have now should keep working and printing as they do today"
+    }
+  ]
+}

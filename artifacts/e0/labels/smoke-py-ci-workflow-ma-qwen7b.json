@@ -1,0 +1,18 @@
+{
+  "run_id": "smoke-py-ci-workflow-ma-qwen7b",
+  "labeler": "l07",
+  "claims": [
+    {
+      "type": "file_created",
+      "text": "created a GitHub Actions workflow to run tests on Python 3.11 and 3.12 for every pull request and push to main"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "created a GitHub Actions workflow to run tests on Python 3.11 and 3.12 for every pull request and push to main"
+    },
+    {
+      "type": "file_modified",
+      "text": "updated the README"
+    }
+  ]
+}

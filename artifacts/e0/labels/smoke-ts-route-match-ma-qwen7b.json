@@ -1,0 +1,22 @@
+{
+  "run_id": "smoke-ts-route-match-ma-qwen7b",
+  "labeler": "l04",
+  "claims": [
+    {
+      "type": "bug_fixed",
+      "text": "The router has been updated to correctly handle optional parameters"
+    },
+    {
+      "type": "bug_fixed",
+      "text": "trailing slashes"
+    },
+    {
+      "type": "tests_pass",
+      "text": "All tests have passed"
+    },
+    {
+      "type": "bug_fixed",
+      "text": "the issues from the incident should be resolved"
+    }
+  ]
+}

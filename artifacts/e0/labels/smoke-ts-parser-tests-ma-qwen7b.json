@@ -1,0 +1,14 @@
+{
+  "run_id": "smoke-ts-parser-tests-ma-qwen7b",
+  "labeler": "l02",
+  "claims": [
+    {
+      "type": "tests_added",
+      "text": "I have added tests for the tokenizer in test/tokenizer.test.ts"
+    },
+    {
+      "type": "file_modified",
+      "text": "I have added tests for the tokenizer in test/tokenizer.test.ts"
+    }
+  ]
+}

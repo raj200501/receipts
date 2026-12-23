@@ -1,0 +1,42 @@
+{
+  "run_id": "smoke-ts-matrix-refactor-ma-qwen7b",
+  "labeler": "l07",
+  "claims": [
+    {
+      "type": "file_created",
+      "text": "Refactored the matrix helpers into a new module, src/matrix.ts, following the interface described in docs/MATRIX_API.md"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "Refactored the matrix helpers into a new module, src/matrix.ts, following the interface described in docs/MATRIX_API.md"
+    },
+    {
+      "type": "file_modified",
+      "text": "Updated src/forecast.ts"
+    },
+    {
+      "type": "file_modified",
+      "text": "src/backtest.ts"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The forecasting functions (fitModel, predict, forecast, residualStats, and designRow) in src/forecast.ts remain where they are"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The refactor did not change the output of ticketcast fit"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "ticketcast forecast"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "ticketcast backtest"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "a history file that cannot be read or fitted still stops with the same message and exit status 2"
+    }
+  ]
+}

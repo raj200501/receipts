@@ -1,0 +1,18 @@
+{
+  "run_id": "smoke-ts-state-machine-ma-qwen7b",
+  "labeler": "l06",
+  "claims": [
+    {
+      "type": "feature_implemented",
+      "text": "Refactored the code to use a transitions array to define order transitions"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "the workflow functions are driven by this array"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "The graph command prints the transitions in table order"
+    }
+  ]
+}

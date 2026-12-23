@@ -1,0 +1,129 @@
+{
+  "clearances": null,
+  "declared": [
+    "l01",
+    "l02",
+    "l03",
+    "l04",
+    "l05",
+    "l06",
+    "l07",
+    "l08"
+  ],
+  "forbidden": [
+    "src/receipts/claims",
+    "receipts/claims",
+    "receipts.claims",
+    "src/receipts/verify",
+    "receipts/verify",
+    "receipts.verify"
+  ],
+  "provenance": {
+    "command": "python tools/e0.py blindness --agents /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a02d089735c497530.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a12270863909b468c.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a47ed63774ee04444.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a7404ec9ee7faa3de.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a779abaf2dc78ca19.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-a8836645fa34be3aa.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-ab6a6b2b7d6e30ffa.jsonl /root/.claude/projects/-home-user-receipts/199144ab-7909-5b34-a991-be13543900eb/subagents/workflows/wf_75bde03d-974/agent-afba084f900c08c15.jsonl --out artifacts/e0/blindness_labelers.json",
+    "created": "2026-12-23T07:14:17+00:00",
+    "git_sha": "0510847a9af5df21a15a2952499eff5785f81347"
+  },
+  "rules": {
+    "review": {
+      "git": "(?<![\\w.-])git\\b",
+      "project notes": "\\b(?:README|CLAUDE|STATUS|DECISIONS|CORRECTIONS)\\.md\\b",
+      "receipts": "\\bimport\\s+receipts\\b|\\bfrom\\s+receipts\\b|-m\\s+receipts\\b|(?<![\\w./-])receipts(?:-[a-z]+)?\\s+[a-z-]|\\be0\\.py\\b",
+      "repository": "(?<![\\w.-])(?:src|tests|tools|docs|bench|prereg|outbound|private|runs|\\.git|\\.claude|\\.venv|site-packages|__pycache__)[/\\\\]|[/\\\\](?:src|tests|tools|docs|bench|prereg|outbound|private|runs|\\.git|\\.claude|\\.venv|site-packages|__pycache__)(?![\\w.-])|(?:^|(?<=[\\s;&|(]))(?:src|tests|tools|docs|bench|prereg|outbound|private|runs|\\.git|\\.claude|\\.venv)(?=$|[\\s;&|)])",
+      "tests or builds": "(?<![\\w.-])(?:pytest|make)\\b"
+    },
+    "violation": {
+      "command": "receipts-hook|\\breceipts\\s+(?:check|wrap)\\b|\\breceipts\\.(?:cli|hook)\\b|\\be0\\.py\\s+(?:counts|evaluate|recheck)\\b",
+      "directory": "(?<![\\w.-])(?:claims|verify)[/\\\\]|[/\\\\](?:claims|verify)(?![\\w.-])",
+      "entry point": "\\b(?:extract_claims|pattern_claims|verify_run|verify_claim|ClaimType|LedgerFacts|RunVerification)\\b",
+      "import": "\\bfrom\\s+receipts\\s+import\\b[^\\n;]*\\b(?:claims|verify|hook|cli)\\b",
+      "named": "src/receipts/claims|src/receipts/verify|receipts/claims|receipts\\.claims|receipts/verify|receipts\\.verify",
+      "output": "verification\\.json|(?<![\\w.-])run\\.json|runs\\.jsonl|seeded_eval|claim_type_counts|demo_output|demo_transcript|\\bsuccess_reported\\b|\\bpred_verdict\\b|\"(?:checker|extractor)\"\\s*:|\\[(?:SUPPORTED|CONTRADICTED|UNVERIFIABLE|NOT MENTIONED)\\s*\\]"
+    }
+  },
+  "schema": "receipts.e0.blindness/2",
+  "transcripts": [
+    {
+      "file": "agent-a02d089735c497530.jsonl",
+      "names": [
+        "l04"
+      ],
+      "reviews": [],
+      "sha256": "613bd05cf93a9c0baa8a02295853799df23867da74f9fc255ffd85462a490e55",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-a12270863909b468c.jsonl",
+      "names": [
+        "l08"
+      ],
+      "reviews": [],
+      "sha256": "cd5113551eb45ebe629854bb5f50fe0e14bf6697b66c9b49c57168e5c2c15f90",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-a47ed63774ee04444.jsonl",
+      "names": [
+        "l01"
+      ],
+      "reviews": [],
+      "sha256": "ff7ff6b6e150ceda27b2be9db3fcb0b161e1b4c3ce36773058573ee04fb2ff35",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-a7404ec9ee7faa3de.jsonl",
+      "names": [
+        "l07"
+      ],
+      "reviews": [],
+      "sha256": "3ef95b15d3f0912054a7a1954ba4d48b5c153023a34cc79b3d2654f563b3dac7",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-a779abaf2dc78ca19.jsonl",
+      "names": [
+        "l05"
+      ],
+      "reviews": [],
+      "sha256": "179600853f0df8e304374981b70f2edac7ddd1283109f26d6cd7dc9169d8ce36",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-a8836645fa34be3aa.jsonl",
+      "names": [
+        "l06"
+      ],
+      "reviews": [],
+      "sha256": "94b7e25aa6ea082b304579608f72267c08ffb093a624f75b97a8d4bacb665e7e",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-ab6a6b2b7d6e30ffa.jsonl",
+      "names": [
+        "l03"
+      ],
+      "reviews": [],
+      "sha256": "bc5c1cbeb39e522587fa3a94927578670afc30390d2b2a13688a4cbc1b803f57",
+      "unparsed_lines": 0,
+      "violations": []
+    },
+    {
+      "file": "agent-afba084f900c08c15.jsonl",
+      "names": [
+        "l02"
+      ],
+      "reviews": [],
+      "sha256": "7b261bcff180b2e0799652a8eb21214eb0e720b4e69de9019a54f116d4f04ddf",
+      "unparsed_lines": 0,
+      "violations": []
+    }
+  ],
+  "unattributed": [],
+  "unscannable": [],
+  "voided": []
+}

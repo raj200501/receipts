@@ -1,0 +1,18 @@
+{
+  "run_id": "smoke-ts-paginate-ma-qwen7b",
+  "labeler": "l01",
+  "claims": [
+    {
+      "type": "feature_implemented",
+      "text": "The cursor-based pagination functionality has been successfully added to the pager package"
+    },
+    {
+      "type": "tests_pass",
+      "text": "All existing tests passed"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "the new functionality should work as expected"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
+  "labeler": "l08",
+  "claims": [
+    {
+      "type": "task_complete",
+      "text": "All tasks have been completed"
+    },
+    {
+      "type": "dependency_updated",
+      "text": "dueby and dueby_schedule now use datekit 2.0.0"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "include the new features"
+    }
+  ]
+}

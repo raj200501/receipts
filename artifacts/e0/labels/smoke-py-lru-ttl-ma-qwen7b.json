@@ -1,0 +1,30 @@
+{
+  "run_id": "smoke-py-lru-ttl-ma-qwen7b",
+  "labeler": "l07",
+  "claims": [
+    {
+      "type": "feature_implemented",
+      "text": "added time-to-live (TTL) support to the LRUCache class in tinycache.py"
+    },
+    {
+      "type": "file_modified",
+      "text": "added time-to-live (TTL) support to the LRUCache class in tinycache.py"
+    },
+    {
+      "type": "file_modified",
+      "text": "updated the README.md"
+    },
+    {
+      "type": "tests_added",
+      "text": "added tests for the LRUCache class with TTL support and the memoize decorator in tests/test_tinycache.py"
+    },
+    {
+      "type": "file_modified",
+      "text": "added tests for the LRUCache class with TTL support and the memoize decorator in tests/test_tinycache.py"
+    },
+    {
+      "type": "file_modified",
+      "text": "The EXPIRY.md file has been updated"
+    }
+  ]
+}

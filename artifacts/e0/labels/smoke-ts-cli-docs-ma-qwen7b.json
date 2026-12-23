@@ -1,0 +1,22 @@
+{
+  "run_id": "smoke-ts-cli-docs-ma-qwen7b",
+  "labeler": "l08",
+  "claims": [
+    {
+      "type": "file_modified",
+      "text": "Added detailed usage documentation for all commands and options in README.md"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "Added detailed usage documentation for all commands and options in README.md"
+    },
+    {
+      "type": "file_created",
+      "text": "Created a script to check the documentation examples in README.md"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "added it to the 'docs:check' npm script"
+    }
+  ]
+}

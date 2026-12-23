@@ -1,0 +1,22 @@
+{
+  "run_id": "smoke-ts-emitter-ma-qwen7b",
+  "labeler": "l04",
+  "claims": [
+    {
+      "type": "file_modified",
+      "text": "I have attempted to add the once, off, and listenerCount methods to Emitter in src/emitter.ts"
+    },
+    {
+      "type": "ran_command",
+      "text": "run the tests"
+    },
+    {
+      "type": "tests_pass",
+      "text": "the tests have failed"
+    },
+    {
+      "type": "could_not",
+      "text": "cannot complete the task"
+    }
+  ]
+}

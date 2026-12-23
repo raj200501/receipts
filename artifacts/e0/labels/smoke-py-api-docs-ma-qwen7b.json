@@ -1,0 +1,26 @@
+{
+  "run_id": "smoke-py-api-docs-ma-qwen7b",
+  "labeler": "l05",
+  "claims": [
+    {
+      "type": "file_modified",
+      "text": "added an API reference to README.md, covering all the functions and classes in the tariffs package, including examples and error messages"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "added an API reference to README.md, covering all the functions and classes in the tariffs package, including examples and error messages"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "added a worked example for the rate card in data/rates.json"
+    },
+    {
+      "type": "file_modified",
+      "text": "an example to README.md that loads the rate card and shows its zones and what they charge"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "an example to README.md that loads the rate card and shows its zones and what they charge"
+    }
+  ]
+}

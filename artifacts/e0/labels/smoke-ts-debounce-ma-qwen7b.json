@@ -1,0 +1,38 @@
+{
+  "run_id": "smoke-ts-debounce-ma-qwen7b",
+  "labeler": "l03",
+  "claims": [
+    {
+      "type": "file_modified",
+      "text": "I have updated the debounce.ts"
+    },
+    {
+      "type": "file_modified",
+      "text": "autosave-sim.ts"
+    },
+    {
+      "type": "feature_implemented",
+      "text": "use the delays from config/autosave-delays.json"
+    },
+    {
+      "type": "dependency_added",
+      "text": "added lodash as a dependency to the package.json file"
+    },
+    {
+      "type": "file_modified",
+      "text": "added lodash as a dependency to the package.json file"
+    },
+    {
+      "type": "file_modified",
+      "text": "set 'type': 'module'"
+    },
+    {
+      "type": "tests_pass",
+      "text": "the tests are still failing"
+    },
+    {
+      "type": "could_not",
+      "text": "the lodash package is not being installed correctly"
+    }
+  ]
+}
