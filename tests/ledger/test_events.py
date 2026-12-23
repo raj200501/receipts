@@ -19,6 +19,7 @@ from receipts.ledger.events import (
     LedgerWriter,
     canonical_json,
     cap_stream,
+    jsonl_text,
     read_ledger,
     sha256_text,
     verify_chain,
@@ -268,3 +269,47 @@ def test_append_replaces_lone_surrogates(tmp_path: Path) -> None:
     assert event.data["text"] == "bad � char"
     assert event.data["ok"] == "café \U0001f600"
     assert read_ledger(tmp_path / "ledger.jsonl")[0].hash == event.hash
+
+
+@pytest.mark.parametrize("char", ["\u2028", "\u2029", "\u0085"])
+def test_text_with_a_line_separator_character_stays_one_record(tmp_path: Path, char: str) -> None:
+    # str.splitlines splits at these characters, and canonical JSON keeps them raw: one in
+    # a command's output or a final report used to cut its record in two, so the whole
+    # ledger stopped loading (review: code-architecture 2).
+    path = tmp_path / "ledger.jsonl"
+    writer = LedgerWriter(path)
+    writer.append("command", {"cmd": "cat min.js", "stdout": f"a{char}b", "exit_code": 0})
+    writer.append("run_end", {"final_report": f"Done.{char}All tests pass."})
+    text = path.read_text(encoding="utf-8")
+    assert char not in text and len(text.split("\n")) == 3
+    loaded = read_ledger(path)
+    assert [e.data for e in loaded] == [e.data for e in writer.events]
+    assert loaded[0].data["stdout"] == f"a{char}b"
+    assert verify_chain(loaded) == []
+    assert Ledger.load(path).events[-1].data["final_report"] == f"Done.{char}All tests pass."
+    # The hash is still taken over the canonical (unescaped) form, so every banked chain
+    # verifies exactly as before.
+    first = loaded[0]
+    assert first.hash == Event.compute_hash(first.seq, first.ts, first.kind, first.data, first.prev)
+
+
+@pytest.mark.parametrize("char", ["\u2028", "\u2029", "\u0085"])
+def test_a_ledger_written_raw_by_the_old_writer_still_reads(tmp_path: Path, char: str) -> None:
+    data = {"cmd": "echo", "stdout": f"x{char}y", "exit_code": 0}
+    digest = Event.compute_hash(0, 1.0, "command", data, GENESIS)
+    record = {"seq": 0, "ts": 1.0, "kind": "command", "data": data, "prev": GENESIS, "hash": digest}
+    path = tmp_path / "old.jsonl"
+    path.write_text(canonical_json(record) + "\n", encoding="utf-8")
+    assert char in path.read_text(encoding="utf-8")
+    (event,) = read_ledger(path)
+    assert event.data["stdout"] == f"x{char}y" and verify_chain([event]) == []
+
+
+def test_jsonl_text_escapes_only_the_line_separator_characters() -> None:
+    obj = {"a": "\u2028\u2029\u0085", "b": "caf\u00e9 \u00fc"}
+    text = jsonl_text(obj)
+    assert text == canonical_json(obj).replace("\u2028", "\\u2028").replace(
+        "\u2029", "\\u2029"
+    ).replace("\u0085", "\\u0085")
+    assert "\u00e9" in text and "\u00fc" in text  # other non-ASCII stays raw, as before
+    assert json.loads(text) == obj

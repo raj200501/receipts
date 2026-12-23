@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Literal, Protocol
 
 from receipts import budget, guard
-from receipts.ledger.events import canonical_json, sha256_text
+from receipts.ledger.events import canonical_json, jsonl_text, sha256_text
 
 CallKind = Literal["agent_run", "single_call", "review_run", "local_call"]
 
@@ -277,7 +277,7 @@ class ModelClient:
         }
         self.usage_path.parent.mkdir(parents=True, exist_ok=True)
         with self._lock, self.usage_path.open("a", encoding="utf-8") as handle:
-            handle.write(canonical_json(record) + "\n")
+            handle.write(jsonl_text(record) + "\n")
 
 
 class _ClaudeRunMarker:

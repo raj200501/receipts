@@ -244,6 +244,22 @@ def stored_text(text: str) -> str:
     return _LONE_SURROGATE.sub("\ufffd", text)
 
 
+#: Characters that ``str.splitlines`` treats as line breaks but JSON leaves unescaped in a
+#: string (``ensure_ascii=False``): written raw, one would split a JSONL record in two for
+#: any reader that splits on them.
+JSONL_UNSAFE = {"\u2028": "\\u2028", "\u2029": "\\u2029", "\u0085": "\\u0085"}
+
+
+def jsonl_text(obj: Any) -> str:
+    """``obj`` as one JSONL record: :func:`canonical_json` with U+2028, U+2029, and U+0085
+    written as JSON escapes, so the record stays one line for every reader. Parsing gives
+    back the same object, so a hash taken over :func:`canonical_json` still verifies."""
+    text = canonical_json(obj)
+    for raw, escaped in JSONL_UNSAFE.items():
+        text = text.replace(raw, escaped)
+    return text
+
+
 def sha256_text(text: str) -> str:
     """Return the hex SHA-256 of UTF-8 text."""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -281,8 +297,9 @@ class Event:
         return sha256_text(canonical_json(body))
 
     def to_json(self) -> str:
-        """Return the event as one canonical JSON line (without the newline)."""
-        return canonical_json(
+        """Return the event as one canonical JSON line (without the newline), with the
+        characters of :data:`JSONL_UNSAFE` escaped (:func:`jsonl_text`)."""
+        return jsonl_text(
             {
                 "seq": self.seq,
                 "ts": self.ts,
@@ -360,9 +377,11 @@ class LedgerWriter:
 
 
 def read_ledger(path: Path) -> list[Event]:
-    """Read every event from a ledger file (blank lines are ignored)."""
+    """Read every event from a ledger file (blank lines are ignored). Records are split on
+    ``\n`` only, so a ledger written before :func:`jsonl_text` escaped U+2028, U+2029, and
+    U+0085 still reads."""
     events: list[Event] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), start=1):
         if line.strip():
             try:
                 events.append(Event.from_json(line))

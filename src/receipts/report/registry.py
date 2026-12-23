@@ -60,7 +60,8 @@ def load_artifact(path: Path) -> Any:
     """Load a JSON or JSONL artifact (JSONL becomes a list of rows)."""
     text = path.read_text(encoding="utf-8")
     if path.suffix == ".jsonl":
-        return [json.loads(line) for line in text.splitlines() if line.strip()]
+        # Split on "\n" only: splitlines also splits at characters JSON may hold raw.
+        return [json.loads(line) for line in text.split("\n") if line.strip()]
     return json.loads(text)
 
 

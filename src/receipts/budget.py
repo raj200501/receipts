@@ -265,7 +265,8 @@ def read_usage(path: Path) -> list[UsageRecord]:
     if not path.is_file():
         return []
     records: list[UsageRecord] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    # Split on "\n" only: splitlines also splits at characters JSON may hold raw.
+    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), start=1):
         if not line.strip():
             continue
         try:

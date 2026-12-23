@@ -407,7 +407,9 @@ def load_jsonl(root: Path, rel: str) -> list[Any]:
     if not path.is_file():
         raise GateError(f"{rel} missing")
     rows: list[Any] = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+    # Split on "\n" only: str.splitlines also splits at U+2028, U+2029, and U+0085, which
+    # JSON may hold raw inside a string.
+    for number, line in enumerate(path.read_text(encoding="utf-8").split("\n"), start=1):
         if line.strip():
             try:
                 rows.append(json.loads(line))
@@ -3375,7 +3377,7 @@ def check_failure_log(
         )
     else:
         data = path.read_bytes()
-        lines = [line for line in data.decode("utf-8").splitlines() if line.strip()]
+        lines = [line for line in data.decode("utf-8").split("\n") if line.strip()]
         for number, line in enumerate(lines, start=1):
             try:
                 entry = json.loads(line)

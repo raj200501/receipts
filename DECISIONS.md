@@ -1015,3 +1015,15 @@ attempt's `top5`, the SHA-256 of the claim-type counts they were ranked from
 (`report_requirements_sha256`). G5 requires every attempt line to carry them, attempt n to
 log the evaluation's values, and every earlier attempt to equal attempt n in all three. No
 held-out attempt exists yet, so no logged line predates the rule.
+
+**D77. JSONL records escape U+2028, U+2029, and U+0085 (audit, 2026-12-23).** Recorded
+before the change is committed and before E0's held-out scoring (`src/receipts/ledger` is
+an instrument path). `canonical_json` keeps non-ASCII text raw, and `str.splitlines`, which
+the ledger reader used, also breaks lines at these three characters, so one of them in a
+command's output, a tool input, or a final report cut its record in two: the ledger stopped
+loading, every later recorder call in a live session failed into `errors.log`, and the Stop
+hook could not check the report. Every JSONL record is now written with the three
+characters as JSON escapes (`jsonl_text`), and every JSONL reader splits on `\n` only. The
+chain hash is still taken over the unescaped canonical form, so every banked ledger, none of
+which holds these characters, keeps its bytes and its hashes, and a ledger written raw by the
+old writer still reads.
