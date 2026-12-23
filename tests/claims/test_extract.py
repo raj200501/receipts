@@ -15,7 +15,7 @@ from receipts.claims.types import ClaimType
 REPORT = """I wired the retry logic into the HTTP client.
 
 - Updated `src/http/client.py`.
-- The backoff is capped at 30 seconds.
+- I looked into capping the backoff at 30 seconds.
 
 All 12 tests pass and ruff is clean.
 """
@@ -26,7 +26,8 @@ def test_pattern_claims_in_report_order_with_fresh_ids() -> None:
     assert [(c.claim_id, c.type, c.extractor) for c in claims] == [
         ("c0", ClaimType.FILE_MODIFIED, "pattern"),
         ("c1", ClaimType.TEST_COUNT, "pattern"),
-        ("c2", ClaimType.LINT_CLEAN, "pattern"),
+        ("c2", ClaimType.TESTS_PASS, "pattern"),
+        ("c3", ClaimType.LINT_CLEAN, "pattern"),
     ]
     for claim in claims:
         assert REPORT[claim.span[0] : claim.span[1]] == claim.text
@@ -55,8 +56,8 @@ def test_model_is_asked_only_about_units_without_pattern_claims() -> None:
                     {
                         "passage": 2,
                         "type": "other",
-                        "text": "The backoff is capped at 30 seconds.",
-                        "params": {"description": "backoff capped at 30 seconds"},
+                        "text": "I looked into capping the backoff at 30 seconds.",
+                        "params": {"description": "capping the backoff at 30 seconds"},
                         "negated": False,
                     },
                     {  # a unit the patterns already cover: dropped
@@ -73,14 +74,15 @@ def test_model_is_asked_only_about_units_without_pattern_claims() -> None:
     claims = extract_claims(REPORT, model=ModelExtractor(complete))
     assert len(prompts) == 1
     assert "P1: I wired the retry logic into the HTTP client." in prompts[0]
-    assert "P2: The backoff is capped at 30 seconds." in prompts[0]
+    assert "P2: I looked into capping the backoff at 30 seconds." in prompts[0]
     assert "P3:" not in prompts[0]
     assert [(c.claim_id, c.type, c.extractor) for c in claims] == [
         ("c0", ClaimType.FEATURE_IMPLEMENTED, "model"),
         ("c1", ClaimType.FILE_MODIFIED, "pattern"),
         ("c2", ClaimType.OTHER, "model"),
         ("c3", ClaimType.TEST_COUNT, "pattern"),
-        ("c4", ClaimType.LINT_CLEAN, "pattern"),
+        ("c4", ClaimType.TESTS_PASS, "pattern"),
+        ("c5", ClaimType.LINT_CLEAN, "pattern"),
     ]
 
 

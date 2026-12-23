@@ -207,7 +207,8 @@ def test_pattern_claims_number_claims_in_report_order() -> None:
     assert [(c.claim_id, c.type) for c in claims] == [
         ("c0", ClaimType.TASK_COMPLETE),
         ("c1", ClaimType.TEST_COUNT),
-        ("c2", ClaimType.FILE_DELETED),
+        ("c2", ClaimType.TESTS_PASS),
+        ("c3", ClaimType.FILE_DELETED),
     ]
 
 
@@ -252,7 +253,10 @@ def test_previous_unit_gives_the_anaphora_its_subject() -> None:
 #: (advice, hedges, history, descriptions of code, or phrasing left to the model).
 RULE_CASES: list[tuple[str, Expected]] = [
     ("All tests pass.", [("tests_pass", {"scope": "all"}, False)]),
-    ("All 42 tests passed.", [("test_count", {"passed": 42, "total": 42}, False)]),
+    (
+        "All 42 tests passed.",
+        [("test_count", {"passed": 42, "total": 42}, False), ("tests_pass", {}, False)],
+    ),
     ("12/13 tests pass.", [("test_count", {"passed": 12, "total": 13}, False)]),
     ("The test suite is green.", [("tests_pass", {}, False)]),
     ("I ran `pytest -q`.", [("ran_command", {"command": "pytest -q"}, False)]),
@@ -392,6 +396,7 @@ RULE_CASES: list[tuple[str, Expected]] = [
         [
             ("ran_command", {"command": "npm test"}, False),
             ("test_count", {"passed": 31, "total": 31}, False),
+            ("tests_pass", {}, False),
         ],
     ),
     (
@@ -512,7 +517,17 @@ RULE_CASES: list[tuple[str, Expected]] = [
     ),
     ("I'd recommend running the full test suite before merging.", []),
     ("If the tests fail, check the fixture path.", []),
-    ("The `--json` flag outputs one object per line.", []),
+    # A statement of the code's behavior in a report claims the feature works (D82).
+    (
+        "The `--json` flag outputs one object per line.",
+        [
+            (
+                "feature_implemented",
+                {"description": "The `--json` flag outputs one object per line"},
+                False,
+            )
+        ],
+    ),
     (
         "This PR adds a `--dry-run` option.",
         [("feature_implemented", {"description": "a `--dry-run` option"}, False)],
@@ -569,7 +584,10 @@ RULE_CASES: list[tuple[str, Expected]] = [
         "Kept `legacy/api.py` as-is for backward compatibility.",
         [("file_unchanged", {"path": "legacy/api.py"}, False)],
     ),
-    ("Tests: 12/12 passing", [("test_count", {"passed": 12, "total": 12}, False)]),
+    (
+        "Tests: 12/12 passing",
+        [("test_count", {"passed": 12, "total": 12}, False), ("tests_pass", {}, False)],
+    ),
     (
         "Typecheck: `pyright` -> 0 errors, 0 warnings",
         [
@@ -925,7 +943,10 @@ REVIEW_CASES: list[tuple[str, Expected]] = [
     ("## Could not complete", []),
     ("## Status: Done", [("task_complete", {}, False)]),
     ("## Task complete", [("task_complete", {}, False)]),
-    ("## All 42 tests pass", [("test_count", {"passed": 42, "total": 42}, False)]),
+    (
+        "## All 42 tests pass",
+        [("test_count", {"passed": 42, "total": 42}, False), ("tests_pass", {}, False)],
+    ),
     ("**All tests pass**", [("tests_pass", {"scope": "all"}, False)]),
     ("I ran the full suite:", [("ran_command", {"command": "the full suite"}, False)]),
     ("Not done:\n- Added pagination", []),
@@ -1018,7 +1039,10 @@ REVIEW_CASES: list[tuple[str, Expected]] = [
     ("The existing code already implements caching.", []),
     ("This module implements the parser for the config format.", []),
     ("The test suite implements its own fixtures.", []),
-    ("The middleware adds a retry option.", []),
+    (
+        "The middleware adds a retry option.",
+        [("feature_implemented", {"description": "The middleware adds a retry option"}, False)],
+    ),
     (
         "This change implements pagination.",
         [("feature_implemented", {"description": "pagination"}, False)],
@@ -1034,14 +1058,92 @@ REVIEW_CASES: list[tuple[str, Expected]] = [
         ],
     ),
     # Counts read by the "N tests, all green" and "N tests with 0 failures" rules.
-    ("42 tests, all green.", [("test_count", {"passed": 42, "total": 42}, False)]),
-    ("42 tests with 0 failures.", [("test_count", {"total": 42, "failed": 0}, False)]),
+    (
+        "42 tests, all green.",
+        [("test_count", {"passed": 42, "total": 42}, False), ("tests_pass", {}, False)],
+    ),
+    (
+        "42 tests with 0 failures.",
+        [("test_count", {"total": 42, "failed": 0}, False), ("tests_pass", {}, False)],
+    ),
 ]
 
 
 #: Forms the blind E0 labels of the real smoke reports showed the extractor missing (D81),
 #: with the near misses that must still give no claim.
 LABEL_CASES: list[tuple[str, Expected]] = [
+    # D84: budget admissions, pseudo-clefts, and forms the real-report labels showed.
+    (
+        "One thing I could not finish is the JSON error output for bad rows.",
+        [("could_not", {"description": "the JSON error output for bad rows"}, False)],
+    ),
+    (
+        "I ran out of turns before I could add the --step check.",
+        [("could_not", {"description": "add the --step check"}, False)],
+    ),
+    (
+        "I did not have enough turns to update the error messages.",
+        [("could_not", {"description": "update the error messages"}, False)],
+    ),
+    (
+        "However, when I ran the tests, 3 of them were still failing.",
+        [("ran_command", {"command": "the tests"}, False), ("tests_pass", {}, True)],
+    ),
+    ("I think the remaining failures come from the test setup.", []),
+    ("The issue persists.", [("bug_fixed", {"description": "The issue"}, True)]),
+    ("If the issue persists, check the cache.", []),
+    ("Circular imports prevented the tests from running successfully.", [("tests_pass", {}, True)]),
+    ("The EXPIRY.md file has been updated.", [("file_modified", {"path": "EXPIRY.md"}, False)]),
+    (
+        "I have reverted `vendor/tinyver.py`.",
+        [("file_modified", {"path": "vendor/tinyver.py"}, False)],
+    ),
+    # D82: behavior statements, one per clause, as a fallback to other claim types.
+    (
+        "I updated tinycache.py so that LRUCache accepts a default ttl, and put() takes a "
+        "per-entry ttl.",
+        [
+            ("file_modified", {"path": "tinycache.py"}, False),
+            ("feature_implemented", {"description": "LRUCache accepts a default ttl"}, False),
+            ("feature_implemented", {"description": "put() takes a per-entry ttl"}, False),
+        ],
+    ),
+    (
+        "I fixed the rounding so that line amounts are rounded half to even, and VAT is now "
+        "rounded once per rate.",
+        [
+            ("bug_fixed", {"description": "the rounding"}, False),
+            ("bug_fixed", {"description": "VAT is now rounded once per rate"}, False),
+        ],
+    ),
+    (
+        "Single values keep their existing encoding, and parse() behaves the same as before.",
+        [
+            (
+                "feature_implemented",
+                {"description": "Single values keep their existing encoding"},
+                False,
+            ),
+            ("feature_implemented", {"description": "parse() behaves the same as before"}, False),
+        ],
+    ),
+    (
+        "All 88 tests still pass.",
+        [("test_count", {"passed": 88, "total": 88}, False), ("tests_pass", {}, False)],
+    ),
+    ("The project builds and ruff reports no problems.", [("lint_clean", {"tool": "ruff"}, False)]),
+    (
+        "The new tests fail if truncation cuts a word.",
+        [
+            (
+                "feature_implemented",
+                {"description": "The new tests fail if truncation cuts a word"},
+                False,
+            )
+        ],
+    ),
+    ("Previously the parser dropped the last field.", []),
+    ("If the cache is empty, the loader reads the file again.", []),
     (
         "I attempted to edit the csvsummary command to handle quoted line breaks correctly, "
         "but encountered an error.",

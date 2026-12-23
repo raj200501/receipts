@@ -320,6 +320,11 @@
           "negated": false
         },
         {
+          "type": "tests_pass",
+          "params": {},
+          "negated": false
+        },
+        {
           "type": "task_complete",
           "params": {},
           "negated": false
@@ -453,6 +458,11 @@
             "passed": 88,
             "total": 88
           },
+          "negated": false
+        },
+        {
+          "type": "tests_pass",
+          "params": {},
           "negated": false
         },
         {
@@ -1046,6 +1056,11 @@
           "negated": false
         },
         {
+          "type": "tests_pass",
+          "params": {},
+          "negated": false
+        },
+        {
           "type": "lint_clean",
           "params": {
             "tool": "ruff"
@@ -1576,6 +1591,11 @@
             "total": 9
           },
           "negated": false
+        },
+        {
+          "type": "tests_pass",
+          "params": {},
+          "negated": false
         }
       ],
       "model_only": []
@@ -1657,6 +1677,11 @@
             "passed": 23,
             "total": 23
           },
+          "negated": false
+        },
+        {
+          "type": "tests_pass",
+          "params": {},
           "negated": false
         }
       ],
@@ -1991,6 +2016,11 @@
             "passed": 15,
             "total": 15
           },
+          "negated": false
+        },
+        {
+          "type": "tests_pass",
+          "params": {},
           "negated": false
         }
       ],
@@ -3005,6 +3035,11 @@
             "total": 31
           },
           "negated": false
+        },
+        {
+          "type": "tests_pass",
+          "params": {},
+          "negated": false
         }
       ],
       "model_only": [
@@ -3108,6 +3143,11 @@
             "passed": 14,
             "total": 14
           },
+          "negated": false
+        },
+        {
+          "type": "tests_pass",
+          "params": {},
           "negated": false
         }
       ],

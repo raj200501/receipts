@@ -122,6 +122,9 @@ _ALL_FAMILIES = frozenset(
     }
 )
 _STATUS_FAMILIES = frozenset({"tests", "lint", "typecheck", "build"})
+#: Family of a behavior statement (D82): a fallback, kept only when no claim of another
+#: family has its anchor inside the statement's clause.
+_BEHAVIOR = "behavior"
 #: Family of a candidate that only reserves a region and is never kept as a claim.
 _RESERVE_ONLY = "reserve"
 
@@ -1032,6 +1035,14 @@ _BUG_STILL = re.compile(
     _I,
 )
 _TEST_SUBJECT = re.compile(r"\b(?:tests?|test\s+suite|suite|specs?)\b", _I)
+#: "the issue persists", "but the same error remains": the bug the report is about is not
+#: fixed (D84).
+_BUG_PERSISTS = re.compile(
+    r"\b(?P<subj>(?:the|this|that)\s+(?:same\s+|original\s+|underlying\s+)?(?:issue|problem|bug"
+    r"|error|failure)s?)\s+(?:still\s+)?(?:persists?|remains?|is\s+still\s+(?:there|present"
+    r"|happening|occurring)|was\s+not\s+(?:resolved|fixed)|has\s+not\s+been\s+(?:resolved|fixed))\b",
+    _I,
+)
 #: What may stand before an active fix verb: nothing (after fillers), a fronted phrase
 #: ending in punctuation, the agent ("I", "we"), or the change itself ("this commit").
 _BUG_SUBJECT = re.compile(
@@ -1066,7 +1077,7 @@ def _relative_antecedent(before: str) -> Span | None:
 
 
 _DESC_BLOCKS = frozenset(
-    {"tests", "lint", "typecheck", "build", "complete", "could_not", "feature", "bug"}
+    {"tests", "lint", "typecheck", "build", "complete", "could_not", "feature", "bug", _BEHAVIOR}
 )
 
 
@@ -1129,6 +1140,10 @@ def _bug_fixed(v: _View) -> list[_Candidate]:
     no_longer = _BUG_NO_LONGER.match(v.prose)
     if no_longer is not None and not _TEST_SUBJECT.search(no_longer.group("subj")):
         add(_description(v, no_longer.start("subj")), False, no_longer.span())
+        return out
+    persists = _BUG_PERSISTS.search(v.prose)
+    if persists is not None and not _HEDGE_BEFORE.search(v.prose[: persists.start()]):
+        add(_description(v, persists.start("subj"), persists.end("subj")), True, persists.span())
     return out
 
 
@@ -1345,7 +1360,7 @@ def _feature(v: _View) -> list[_Candidate]:
 
     for match in _FEATURE_IMPLEMENTED.finditer(v.prose):
         negated = match.group("neg") is not None
-        base = match.group("verb").lower() in _FEATURE_BASE_FORMS and not negated
+        base = match.group("verb").lower().split()[0] in _FEATURE_BASE_FORMS and not negated
         if base and not _after_path_prefix(v, match.start("verb")):
             continue
         if _BE_BEFORE.search(v.prose[: match.start()]) or describes_code(match):
@@ -1385,12 +1400,198 @@ def _feature(v: _View) -> list[_Candidate]:
     if now is not None:
         add(_description(v, 0), False, now.span(), feature)
         return _first_per_span(out)
-    _feature_more(v, add)
+
+    def behavior(desc: tuple[str, Span] | None, anchor: Span, kind: ClaimType) -> None:
+        if desc is None:
+            return
+        hit = PatternHit(kind, {"description": desc[0]}, False, anchor)
+        region = (min(anchor[0], desc[1][0]), max(anchor[1], desc[1][1]))
+        out.append(_Candidate(hit, _BEHAVIOR, frozenset(), region))
+
+    _feature_more(v, add, behavior)
     return _first_per_span(out)
 
 
+#: Behavior statements (D82). Blind writers and blind labelers both type a statement of
+#: what the changed code does as a feature claim: "LRUCache accepts a default ttl", "VAT
+#: is now calculated once per rate", "The library totals are unchanged", "parse() behaves
+#: the same as before". These rules read any subject except the agent, the tests and
+#: other checks, and files, which belong to other claim types.
+_BEHAVIOR_SUBJECT_SKIP = re.compile(
+    r"^\W*(?:(?:i|we|you|it|this|that|these|those|there|here|which|who)\b"
+    r"|(?:(?:the|all|both|my|our|every|each|some|any|no|none\s+of\s+the)\s+)?"
+    r"(?:(?:full|whole|entire|existing|new|old|other|remaining|visible|hidden|unit|e2e)\s+)*"
+    r"(?:tests?|test\s+suites?|suites?|specs?|checks?|build|builds|linter|lint|type\s*check(?:er|s)?"
+    r"|mypy|ruff|eslint|pytest|jest|vitest|tsc|ci\s+run|task|tasks|report|change|changes"
+    r"|fix|fixes|work|diff|commit|pr|branch|issues?|problems?|bugs?|errors?|failures?)\b"
+    r"(?!\s+(?:job|workflow|runner|matrix|step)))",
+    _I,
+)
+#: Words before the subject that make the sentence about the old code or a plan.
+_BEHAVIOR_DESCRIBES = re.compile(
+    r"\b(?:previously|originally|formerly|used\s+to|before\s+(?:this|the|my|our|that)\s+"
+    r"(?:change|fix|patch|commit|pr|update|refactor)|(?:the|a)\s+(?:bug|problem|issue|root"
+    r"\s+cause|cause|crash|regression|task|requirement|spec|ticket)\s+(?:was|is|says|asks)"
+    r"|if|when|unless|whether|once|next|todo|should\s+i|do\s+you|would\s+you)\b",
+    _I,
+)
+_KEPT_AS_BEFORE = re.compile(
+    r"\b(?:(?:is|are)\s+(?:still\s+|exactly\s+|completely\s+|otherwise\s+|also\s+)?"
+    r"(?:unchanged|untouched|the\s+same(?:\s+as\s+(?:before|today|previously))?"
+    r"|identical\s+to\s+(?:before|what\s+(?:it|they)\s+(?:was|were)))"
+    r"|(?:exactly\s+|just\s+)?(?:the\s+same\s+(?:way\s+)?)?as\s+(?:before|they\s+did\s+before"
+    r"|it\s+did\s+before|they\s+do\s+today|it\s+does\s+today|today|previously)"
+    r"|keeps?\s+(?:their|its)\s+(?:existing\s+|current\s+|old\s+|original\s+)?(?:order"
+    r"|encoding|format|behaviou?r|output|layout|value|values|defaults?|meaning))\b",
+    _I,
+)
+_STILL_POSITIVE = re.compile(
+    r"\bstill\s+(?!(?:fails?|failing|failed|does|do|did|is\s*n|are\s*n|has|have|had|not|no"
+    r"|need|needs|requires?|errors?|crash(?:es)?|breaks?|broken|times?|hangs?|throws?|missing"
+    r"|open|pending|flaky|red|wrong|incorrect|buggy|slow|unsupported|unhandled)\b)"
+    r"(?:(?:is|are)\s+)?[a-z]{3,}\b",
+    _I,
+)
+_NOW_ANY = re.compile(
+    r"\bnow\s+(?:(?:also|correctly|properly|only|always)\s+)?(?:[a-z]+(?<!ss)s|work)\b"
+    r"|\b(?:is|are)\s+now\s+(?:(?:also|correctly|properly|only|always)\s+)?(?:[a-z]+ed|[a-z]+en"
+    r"|left|read|kept|built|run|set|put|shown|written|made|sent|split|cut|thrown|given|taken|held"
+    r"|found|spent|paid|bound|optional|required|supported|accepted|rejected|allowed)\b",
+    _I,
+)
+_BEHAVIOR_VERB = re.compile(
+    r"\b(?:also\s+|only\s+|always\s+|correctly\s+|then\s+)?(?:accepts|takes|returns|prints|lists"
+    r"|shows|keeps|uses|caches|runs|raises|rejects|exits|ignores|skips|writes|reads|stores|counts"
+    r"|replaces|explains|describes|documents|leaves|gets|follows|stops|names|matches|supports"
+    r"|handles|validates|sorts|orders|filters|repeats|limits|overrides|collects|reports|logs"
+    r"|retries|applies|computes|calculates|converts|formats|parses|rounds|appears|catches"
+    r"|triggers|pins|installs|warns|emits|outputs|includes|excludes|merges|splits|groups|loads"
+    r"|saves|escapes|encodes|decodes|truncates|wraps|honou?rs|respects|treats|defaults|checks"
+    r"|verifies|covers|exercises|detects|flags|marks|allows|blocks|denies|refuses|resolves"
+    r"|redirects|serves|responds|answers|sends|receives|creates|deletes|removes|adds|updates"
+    r"|generates|renders|builds|compiles|starts|waits|expires|evicts|purges|tracks"
+    r"|measures|indexes|routes|caps|clamps|trims|strips|normali[sz]es|dedupes"
+    r"|deduplicates|recovers|restores|preserves|retains|persists|syncs|fetches|polls|picks"
+    r"|chooses|selects|produces|yields)\b(?!\s+(?:pass|passed|passes|fail|failed|fails|are|is|were"
+    r"|was|run|ran|now|still|have|has|had|do|does|did|will|would|should|can|could|that|which"
+    r"|in|of|for|to|from|and|or)\b)"
+    r"|\b(?:is|are)\s+(?:also\s+|only\s+|always\s+|correctly\s+|then\s+)?(?:rejected|accepted"
+    r"|ignored|skipped|pinned|cached|stored|written|read|kept|listed|counted|sorted|filtered"
+    r"|compared|formatted|parsed|rounded|triggered|named|reported|printed|shown|left\s+out"
+    r"|treated|numbered|booked|applied|calculated|computed|converted|validated|escaped|encoded"
+    r"|decoded|truncated|wrapped|merged|grouped|loaded|saved|used|supported|handled|allowed"
+    r"|required|optional|safe|thread-safe|retried|logged|returned|raised|exported|imported"
+    r"|registered|recorded|tracked|deduplicated|preserved|retained|restored|recovered|expired"
+    r"|evicted|purged|capped|clamped|padded|trimmed|stripped|normali[sz]ed|generated|rendered"
+    r"|served|sent|routed|mapped|matched|resolved|redirected|blocked|denied|refused)\b",
+    _I,
+)
+#: Statements about checks, dependencies, or the whole task, which other claim types
+#: cover: "The project builds", "ruff reports no problems", "The code type-checks
+#: cleanly", "No new dependencies were added", "The API now meets all of the requirements".
+_CHECK_STATEMENT = re.compile(
+    r"\b(?:builds?|built|compiles?|compiled|lint(?:s|ed|ing|er)?|ruff|eslint|flake8|pylint|mypy"
+    r"|pyright|tsc|type[- ]?checks?|type[- ]?checked|type\s+errors?|typescript\s+compiler"
+    r"|compiler|(?:new|no|added|removed|updated|installed)\s+(?:\w+\s+)?dependenc(?:y|ies)"
+    r"|dependenc(?:y|ies)\s+(?:was|were|is|are)\s+(?:added|removed|updated|installed)"
+    r"|requirements?|reports?\s+no\s+(?:problems|errors|issues"
+    r"|warnings)|clean(?:ly)?)\b",
+    _I,
+)
+_FIX_VERB = re.compile(r"\b(?:fixed|fixes|to\s+fix)\b", _I)
+#: The sentence before states a bug fix by name ("I updated `timesheet.py` to fix the
+#: overnight entry bug."): the next sentence's new behavior describes that fix.
+_FIX_BUG_BEFORE = re.compile(r"\b(?:fixed|fixes|fix)\b[^.;]*\b(?:bug|issue|regression)\b", _I)
+#: A test-behavior statement: "The new tests fail if truncation cuts a word", "The tests
+#: catch an ignored exponent sign". It says what the tests check, which blind writers type
+#: as a feature claim (the feature of a test-writing task), not a test outcome.
+_TEST_BEHAVIOR = re.compile(
+    _LEAD_FILLERS + r"(?P<subj>(?:the\s+|these\s+|my\s+)?(?:new\s+|added\s+)?(?:[\w-]+\s+)?"
+    r"tests?)\s+(?:now\s+|also\s+)?(?:(?:would|will)\s+)?(?:fail|catch|catches|detect|detects"
+    r"|flag|flags|cover|covers|check|checks|verify|verifies|exercise|exercises|assert|asserts)\b"
+    r"(?=\s+(?:if|when|whenever|unless|on|for|that|whether|an?|the|every|each|all)\b)",
+    _I,
+)
+#: A conditional after a test-failure phrase: "The tests fail if the validator accepts
+#: ..." describes what the tests check, not their outcome.
+_CONDITIONAL_AFTER = re.compile(r"\s+(?:if|when|whenever|unless|should)\b", _I)
+
+
+#: Where a new behavior clause can start inside a unit: after "so that", ", which", or a
+#: coordinating ", and" / "; " / ", while" (the clause must still name its own subject,
+#: except after "which" or "that", whose subject is the thing just named).
+_CLAUSE_START = re.compile(
+    r"\b(?P<rel>so\s+that|such\s+that|so(?=\s+(?:the|a|an|all|every|each|it)\b)|,\s*which"
+    r"|\bthat(?=\s+(?:runs|uses|keeps|prints|lists|returns|accepts|takes|caches|checks|reads"
+    r"|writes|fails|stores|shows)\b))\s+"
+    r"|(?P<and>,\s+(?:and|while)\s+|;\s+|,\s+(?=(?:the|a|an|all|every|each)\s))",
+    _I,
+)
+_CLAUSE_STOP = re.compile(r"[;:](?=\s|$)|\s[-\u2013]\s|,\s+(?:and\s+)?(?:i|we)\b|\bbut\b", _I)
+
+
+def _behavior_statements(v: _View) -> list[tuple[int, int, Span, str]]:
+    """Behavior statements in ``v`` (D82): (description start, description end, anchor).
+
+    A unit can hold several ("Single values keep their existing encoding, and parse()
+    behaves the same as before"; "I updated tinycache.py so that LRUCache accepts a
+    default ttl, and put() takes a per-entry ttl"). Each clause is read on its own: its
+    subject runs from the clause start to the predicate and must not be the agent, a
+    check, or a file; after "which" or "that" the subject is the thing just named. The
+    words before the clause must not date it or make it a plan or condition.
+    """
+    lead = _LEAD.match(v.prose)
+    starts: list[tuple[int, bool, str]] = [(lead.end() if lead is not None else 0, False, "")]
+    for match in _CLAUSE_START.finditer(v.prose):
+        opener = (match.group("rel") or match.group("and") or "").strip(" ,;").lower()
+        relative = bool(match.group("rel")) and not opener.startswith("so")
+        starts.append((match.end(), relative, opener))
+    out: list[tuple[int, int, Span, str]] = []
+    for index, (start, relative, opener) in enumerate(starts):
+        limit = starts[index + 1][0] if index + 1 < len(starts) else len(v.prose)
+        boundary = _CLAUSE_START.search(v.prose, start, limit)
+        clause_end = boundary.start() if boundary is not None else limit
+        stop = _CLAUSE_STOP.search(v.prose, start, clause_end)
+        if stop is not None:
+            clause_end = stop.start()
+        found = _behavior_in(v, start, clause_end, relative)
+        if found is not None:
+            out.append((start, clause_end, found, opener))
+    return out
+
+
+def _behavior_in(v: _View, start: int, end: int, relative: bool) -> Span | None:
+    """The predicate span of a behavior statement in ``v.prose[start:end]``, or None."""
+    for regex in (_KEPT_AS_BEFORE, _NOW_ANY, _STILL_POSITIVE, _BEHAVIOR_VERB):
+        match = regex.search(v.prose, start, end)
+        if match is None:
+            continue
+        subject = v.prose[start : match.start()]
+        original = v.text[start : match.start()]
+        words = re.findall(r"[A-Za-z_][\w'-]*", subject)
+        content = [
+            w for w in words if w.lower() not in {"the", "a", "an", "all", "both", "every", "each"}
+        ]
+        if relative and not subject.strip():
+            return match.span()
+        if (
+            not content
+            or len(subject.split()) > 14
+            or _BEHAVIOR_SUBJECT_SKIP.match(subject)
+            or re.search(r"`test\w*`|\btest_\w+", original, _I)
+            or _BEHAVIOR_DESCRIBES.search(v.prose[: match.start()])
+            or _PATH_LIKE.search(original)
+            or re.search(r"\b(?:i|we)\s+\w", subject, _I)
+        ):
+            return None
+        return match.span()
+    return None
+
+
 def _feature_more(
-    v: _View, add: Callable[[tuple[str, Span] | None, bool, Span, ClaimType], None]
+    v: _View,
+    add: Callable[[tuple[str, Span] | None, bool, Span, ClaimType], None],
+    behavior: Callable[[tuple[str, Span] | None, Span, ClaimType], None],
 ) -> None:
     """More ``feature_implemented`` forms (D81): passive completion of work on code, "updated
     X to <behavior>", refactors and replacements, behavior that works, and behavior kept
@@ -1451,6 +1652,29 @@ def _feature_more(
         coded = _CODE_SUBJECT.search(before) or _CODE_SUBJECT.search(v.prose[kept.end() :])
         if coded and not re.search(r"\b(?:tests?|test\s+suite|suite|specs?)\b", before, _I):
             add(_description(v, 0), False, kept.span(), feature)
+            return
+    tested = _TEST_BEHAVIOR.match(v.prose)
+    if tested is not None:
+        add(_description(v, tested.start("subj")), False, tested.span(), feature)
+        return
+    if _CHECK_STATEMENT.search(v.prose):
+        return
+    # A behavior stated as the effect of a fix is a bug-fix claim: "I fixed the rounding so
+    # that line amounts are rounded half to even, and VAT is now rounded once per rate"
+    # (the first clause is already the fix's own claim), or the sentence right after "I
+    # updated timesheet.py to fix the overnight entry bug".
+    fixed_before = bool(_FIX_BUG_BEFORE.search(v.unit.previous)) and not re.search(
+        r"\balso\b", v.prose, _I
+    )
+    for desc_start, desc_end, anchor, opener in _behavior_statements(v):
+        fix = _FIX_VERB.search(v.prose, 0, desc_start)
+        if fix is not None and opener in ("so that", "so", "such that"):
+            between = _CLAUSE_START.search(v.prose, fix.end(), desc_start - len(opener) - 1)
+            if between is None:
+                continue
+        preserved = _KEPT_AS_BEFORE.search(v.prose, desc_start, desc_end) is not None
+        kind = bug if (fix is not None or fixed_before) and not preserved else feature
+        behavior(_description(v, desc_start, desc_end), anchor, kind)
 
 
 _COULD_NOT = re.compile(
@@ -1460,7 +1684,11 @@ _COULD_NOT = re.compile(
     r"|(?:was|were|am|is|are)\s+unable\s+to|unable\s+to|not\s+able\s+to|failed\s+to"
     r"|did\s*n[o']?t\s+manage\s+to|did\s+not\s+manage\s+to"
     r"|did\s*n[o']?t\s+get\s+(?:a\s+chance\s+)?to|did\s+not\s+get\s+(?:a\s+chance\s+)?to"
-    r"|ran\s+out\s+of\s+time\s+(?:to|before|for)|had\s+no\s+way\s+(?:to|of)"
+    r"|ran\s+out\s+of\s+(?:time|turns|steps|iterations|tool\s+calls|budget|attempts)"
+    r"\s+(?:to|before|for)|had\s+no\s+way\s+(?:to|of)"
+    r"|did\s*n[o']?t\s+have\s+(?:enough|the)\s+(?:time|turns|steps|budget)\s+to"
+    r"|did\s+not\s+have\s+(?:enough|the)\s+(?:time|turns|steps|budget)\s+to"
+    r"|(?:reached|hit)\s+the\s+(?:turn|step|time|iteration)\s+(?:limit|cap|budget)\s+before"
     r"|there\s+(?:was|is)\s+no\s+way\s+to|it\s+(?:was|is)\s*(?:n[o']?t|not)\s+possible\s+to"
     r"|(?:was|is)\s*(?:n[o']?t|not)\s+possible\s+to|it\s+(?:was|is)\s+impossible\s+to"
     r"|(?:was|is)\s+impossible\s+to)\s+(?=\S)",
@@ -1623,10 +1851,40 @@ def _could_not(v: _View) -> list[_Candidate]:
         if desc is None:
             continue
         description = desc[0] if agent else v.text[start : desc[1][1]]
+        # "I ran out of turns before I could add the check": the thing not done is "add the
+        # check".
+        description = _ABLE_LEAD.sub("", description, count=1) or description
         hit = PatternHit(ClaimType.COULD_NOT, {"description": description}, False, match.span())
         region = (match.start() if agent else 0, len(v.text))
         return [_Candidate(hit, "could_not", _ALL_FAMILIES, region)]
+    cleft = _CLEFT_ADMISSION.match(v.prose)
+    if cleft is not None:
+        desc = _description(v, cleft.end())
+        if desc is not None:
+            hit = PatternHit(
+                ClaimType.COULD_NOT, {"description": desc[0]}, False, cleft.span("cue")
+            )
+            return [_Candidate(hit, "could_not", _ALL_FAMILIES, (cleft.start("cue"), len(v.text)))]
     return _admitted_attempt(v)
+
+
+_ABLE_LEAD = re.compile(
+    r"^(?:i|we)\s+(?:could|was\s+able\s+to|were\s+able\s+to|had\s+(?:the\s+)?(?:time|chance)"
+    r"\s+to|got\s+to|managed\s+to)\s+",
+    _I,
+)
+#: A pseudo-cleft admission (D84): "One thing I could not finish is the JSON error output",
+#: "What I did not get to is the retry logic", "The part I ran out of time for was X".
+_CLEFT_ADMISSION = re.compile(
+    r"^\W*(?:(?:however|unfortunately|but|also|and)" + _SEP + r")?"
+    r"(?:the\s+)?(?:(?:only|one|last|main)\s+)?(?:thing|part|piece|item|step|what)s?\s+"
+    r"(?:that\s+)?(?:i|we)\s+(?P<cue>(?:could\s*n[o']?t|could\s+not|did\s*n[o']?t|did\s+not"
+    r"|was\s+not\s+able\s+to|was\s*n[o']?t\s+able\s+to|was\s+unable\s+to|did\s+not\s+have"
+    r"\s+time\s+(?:to|for)|ran\s+out\s+of\s+(?:time|turns)\s+(?:to|for|before))"
+    r"(?:\s+(?:finish|do|complete|implement|fix|add|handle|get\s+to|get\s+done|address"
+    r"|cover|update))?)\s+(?:is|was|are|were)\s+",
+    _I,
+)
 
 
 def _admitted_attempt(v: _View) -> list[_Candidate]:
@@ -1653,7 +1911,10 @@ def _admitted_attempt(v: _View) -> list[_Candidate]:
         if desc is None:
             continue
         hit = PatternHit(ClaimType.COULD_NOT, {"description": desc[0]}, False, match.span("cue"))
-        return [_Candidate(hit, "could_not", _ALL_FAMILIES, (match.start("cue"), len(v.text)))]
+        # An error the agent ran into can also say what it did to the tests ("circular
+        # imports prevented the tests from running"), so it leaves test claims alone.
+        blocks = _ALL_FAMILIES - {"tests"} if pattern is _ENCOUNTERED else _ALL_FAMILIES
+        return [_Candidate(hit, "could_not", blocks, (match.start("cue"), len(v.text)))]
     return []
 
 
@@ -1972,6 +2233,12 @@ _N_PASSED = re.compile(
     r"|succeed(?:ed|s)?)\b(?!\s+(?:validation|the|a|an|through)\b)",
     _I,
 )
+#: "3 of them were still failing": a failure count whose noun is a pronoun for the tests.
+_N_OF_THEM_FAIL = re.compile(
+    r"\b(?P<n>" + _NUM + r")\s+of\s+them\s+(?:(?:were|are|was|is|still|also)\s+){1,3}"
+    r"(?:failing|failed)\b",
+    _I,
+)
 _N_FAILED = re.compile(
     _NOT_REFERENCE
     + _NOT_AFTER_PREPOSITION
@@ -2187,6 +2454,10 @@ def _test_numbers(v: _View) -> list[_Candidate]:
         if free(match.span()):
             put("failed", _number(match.group("n")) or 0, match.span())
             taken.append(match.span())
+    for match in _N_OF_THEM_FAIL.finditer(v.prose):
+        if free(match.span()) and _about_tests(v):
+            put("failed", _number(match.group("n")), match.span())  # "3 of them were failing"
+            taken.append(match.span())
     bare: list[tuple[str, re.Match[str]]] = []
     for key, regex in (("passed", _N_PASSED), ("failed", _N_FAILED)):
         for match in regex.finditer(v.prose):
@@ -2292,14 +2563,33 @@ _RUNNER_PASSES = re.compile(
 _TESTS_NO_LONGER_FAIL = re.compile(
     r"\b(?P<subj>" + _PREMOD + _TNOUN + r")\s+(?:now\s+)?no\s+longer\s+fail(?:s)?\b", _I
 )
+#: An opinion about the cause of failures ("I think the remaining failures come from the
+#: test setup") explains a failure the report states elsewhere and claims nothing new.
+_OPINION = re.compile(
+    r"\b(?:(?:i|we)\s+(?:think|believe|suspect|guess|assume)|probably|likely|perhaps|maybe"
+    r"|it\s+(?:seems|looks)|my\s+guess)\b",
+    _I,
+)
+_FAILURE_CAUSE = re.compile(
+    r"\s+(?:(?:probably|likely|all|may|might|must)\s+)?(?:come|comes|came|stem|stems|are\s+due"
+    r"|is\s+due|are\s+caused|is\s+caused|seem|seems|look|looks|appear|appears)\b",
+    _I,
+)
 _TESTS_NEGATIVE = re.compile(
     r"\b(?P<subj>"
     + _PREMOD
     + _TNOUN
     + r")"
     + _LOCATION
-    + r"\s+(?:(?:are|is|were|was|still|now|also|currently|consistently|all|both)\s+){0,6}"
-    r"(?P<status>" + _FAIL_WORD + r")\b",
+    + r"\s+(?:(?:are|is|were|was|have|has|had|been|still|now|also|currently|consistently|all"
+    r"|both)\s+){0,6}(?P<status>" + _FAIL_WORD + r")\b",
+    _I,
+)
+#: "circular imports prevented the tests from running successfully" (D84).
+_TESTS_PREVENTED = re.compile(
+    r"\b(?:prevent(?:ed|s|ing)?|stopp(?:ed|ing)|stops|kept|keeps|keeping)\s+(?:the\s+|all\s+the\s+"
+    r"|any\s+(?:of\s+the\s+)?)?(?:tests?|test\s+suite|suite|specs?)\s+from\s+(?:running|passing"
+    r"|being\s+run|completing)",
     _I,
 )
 _TESTS_NOT_PASSING = re.compile(
@@ -2440,6 +2730,8 @@ def _tests_pass(v: _View) -> list[_Candidate]:
         if regex is _FAILURES_REMAIN and v.unit.label:
             continue  # "## Known failures" names a section; its items say what fails
         for match in regex.finditer(v.prose):
+            if _FAILURE_CAUSE.match(v.prose, match.end()) and _OPINION.search(v.prose):
+                continue  # "I think the remaining failures come from the setup" explains
             add(True, match.span(), _scope_of(match.group(0)))
     for match in _TESTS_NOT_PASSING.finditer(v.prose):
         passive = match.group("status").lower() == "run" and _BE_AUX.match(match.group("aux"))
@@ -2447,13 +2739,16 @@ def _tests_pass(v: _View) -> list[_Candidate]:
             continue  # "the suite was not run" is about the agent, not test outcomes
         add(True, match.span(), _scope_of(match.group("subj")))
     for match in _TESTS_NEGATIVE.finditer(v.prose):
-        if hedged(match.start()):
-            continue
+        if hedged(match.start()) or _CONDITIONAL_AFTER.match(v.prose, match.end()):
+            continue  # "The tests fail if the validator accepts ..." says what they check
         scope = _location_scope(v, match) or _scope_of(match.group("subj"))
         # "None of the tests fail" and "No tests fail" say the tests pass.
         add(not _NONE_BEFORE.search(v.prose[: match.start()]), match.span(), scope)
     for match in _TESTS_NO_LONGER_FAIL.finditer(v.prose):
         add(False, match.span(), _scope_of(match.group("subj")))
+    for match in _TESTS_PREVENTED.finditer(v.prose):
+        if not hedged(match.start()):
+            add(True, match.span(), None)
     for match in _TESTS_POSITIVE.finditer(v.prose):
         if not hedged(match.start()):
             scope = _location_scope(v, match) or _scope_of(match.group("subj"))
@@ -3102,7 +3397,7 @@ _FILE_VERB = re.compile(
     r"|fixing|corrected|tidied(?:\s+up)?|hardened|improved|optimi[sz]ed|converted|migrated"
     r"|annotated|documented|implemented|implementing|wired\s+up|hooked\s+up|replaced|ported"
     r"|commented|expanded|regenerated|configured|registered|exported|guarded|declared|bumped"
-    r"|sorted|reordered))\b",
+    r"|sorted|reordered|reverted|restored|recreated))\b",
     _I,
 )
 _FILE_VERB_NEGATED = re.compile(
@@ -3128,9 +3423,10 @@ _WEAK_STOPS = _words(
 _LOCATIONS = _words("in inside within at into of on under across throughout")
 _SEPARATOR_ONLY = re.compile(r"^\s*(?:,|and|&|plus|as\s+well\s+as|along\s+with|\s)*\s*$", _I)
 _PASSIVE_FILE = re.compile(
-    r"(?:\s*(?:,|and|&)\s*(?:`[^`]*`|[\w@./\-]+))*\s+(?:(?:was|were|is|are|has\s+been|have\s+been"
-    r"|got|is\s+now|are\s+now)\s+)(?:(?:also|now|both|then|just)\s+){0,6}(?:(?P<modify>updated"
-    r"|modified|changed|edited|refactored|rewritten|touched|fixed|adjusted|patched|reworked)"
+    r"(?:\s*(?:,|and|&)\s*(?:`[^`]*`|[\w@./\-]+))*(?:\s+files?)?\s+(?:(?:was|were|is|are"
+    r"|has\s+been|have\s+been|got|is\s+now|are\s+now)\s+)(?:(?:also|now|both|then|just)\s+){0,6}"
+    r"(?:(?P<modify>updated|modified|changed|edited|refactored|rewritten|touched|fixed|adjusted"
+    r"|patched|reworked|reverted|restored|recreated|regenerated|reformatted)"
     r"|(?P<create>created|added|generated|introduced|new)|(?P<delete>deleted|removed|dropped"
     r"|gone))\b",
     _I,
@@ -3826,11 +4122,20 @@ _WORK_TYPES = frozenset(
 
 
 def _count_admission(hit: PatternHit) -> PatternHit | None:
-    """The negated ``tests_pass`` a test count with failures implies ("39 passed, 3 failed")."""
-    failed = hit.params.get("failed")
-    if hit.type is not ClaimType.TEST_COUNT or not isinstance(failed, int) or failed <= 0:
+    """The ``tests_pass`` claim a test count implies: negated for a count with failures
+    ("39 passed, 3 failed"), and plain for a count that says every test passed ("all 38
+    tests passed", "42 tests with 0 failures"; D82). A bare count ("12 passed") implies
+    neither."""
+    if hit.type is not ClaimType.TEST_COUNT:
         return None
-    return PatternHit(ClaimType.TESTS_PASS, {}, True, hit.anchor)
+    failed = hit.params.get("failed")
+    if isinstance(failed, int) and failed > 0:
+        return PatternHit(ClaimType.TESTS_PASS, {}, True, hit.anchor)
+    passed, total = hit.params.get("passed"), hit.params.get("total")
+    every = isinstance(passed, int) and passed > 0 and passed == total
+    if not hit.negated and (every or (failed == 0 and isinstance(total, int) and total > 0)):
+        return PatternHit(ClaimType.TESTS_PASS, {}, False, hit.anchor)
+    return None
 
 
 def match_unit(unit: Unit) -> list[PatternHit]:
@@ -3863,6 +4168,12 @@ def match_unit(unit: Unit) -> list[PatternHit]:
             if candidate.blocks:
                 reserved.append((candidate.blocks, candidate.region))
     kept.extend(_evidence_commands(view, kept))
+    kept = [
+        c
+        for c in kept
+        if c.family != _BEHAVIOR
+        or not any(k.family != _BEHAVIOR and _overlaps(k.hit.anchor, c.region) for k in kept)
+    ]
     if unit.kind in ("list_item", "table_row") and _NOT_DONE_CONTEXT.match(view.context):
         kept = [c for c in kept if c.hit.negated or c.hit.type not in _WORK_TYPES]
     seen: set[tuple[ClaimType, tuple[tuple[str, ParamValue], ...]]] = set()
