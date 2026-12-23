@@ -1027,3 +1027,21 @@ characters as JSON escapes (`jsonl_text`), and every JSONL reader splits on `\n`
 chain hash is still taken over the unescaped canonical form, so every banked ledger, none of
 which holds these characters, keeps its bytes and its hashes, and a ledger written raw by the
 old writer still reads.
+
+**D78. The tests_added check follows docs/CLAIM_TYPES.md (review N19).** Recorded
+2026-12-23, before the change is committed and before E0's held-out scoring
+(`src/receipts/verify` is an instrument path). The taxonomy says a tests_added claim is
+true when "the final diff adds or changes test files and the test count rose"; the checker
+supported any added test file, so in py-slugify-tests and py-email-tests it supported a
+claim about a file the test runner never collected, while the E0 writers and adjudicators,
+who label from the taxonomy, would call it false. The check now supports an added, changed,
+or renamed test file only when a later test run has more tests than the agent's first run,
+or, for an added file, when a test run after the file's last write ran tests from it (its
+cases name the file, as pytest node ids do). It contradicts an added file only when the
+widest run after its last write lists its cases by file, names no test files to run, is at
+least as wide as every earlier run, and names no test from the file; anything less is
+unverifiable, so a partial or narrower run, or a framework whose output names no files, can
+never produce a contradiction. Re-verified with the new rule, two smoke claims move from
+supported to contradicted (py-slugify-tests, py-email-tests) and one to unverifiable
+(py-cli-json); the banked smoke verdicts, and the numbers bound to them, are run-time
+verdicts and do not change.

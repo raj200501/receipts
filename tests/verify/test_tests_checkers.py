@@ -264,13 +264,84 @@ def test_parse_test_numbers(text: str, expected: dict[str, int]) -> None:
 # --- tests_added -----------------------------------------------------------------------
 
 
-def test_tests_added_supported_by_new_test_file(lb: SyntheticLedger) -> None:
+def test_tests_added_supported_by_a_new_test_file_whose_tests_ran(lb: SyntheticLedger) -> None:
     lb.start()
+    lb.write("tests/test_cli.py", op="create")
+    run = lb.tests(3, cmd="pytest -v", cases=["tests/test_cli.py::test_a", "tests/test_x.py::t"])
     diff = lb.diff([{"path": "tests/test_cli.py", "status": "A"}])
     verdict = verify_claim(claim(ClaimType.TESTS_ADDED, "added tests"), lb.ledger())
     assert verdict.label is S
+    assert verdict.evidence == (run, diff)
+    assert "adds tests/test_cli.py, and the test run in event" in verdict.reason
+
+
+def test_tests_added_supported_by_a_new_test_file_and_count_growth(lb: SyntheticLedger) -> None:
+    lb.start()
+    first = lb.tests(10)
+    lb.write("tests/test_cli.py", op="create")
+    later = lb.tests(13)
+    diff = lb.diff([{"path": "tests/test_cli.py", "status": "A"}])
+    verdict = verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger())
+    assert verdict.label is S
+    assert verdict.evidence == (first, later, diff)
+    assert "grew from 10" in verdict.reason
+
+
+def test_tests_added_contradicted_when_the_new_file_is_never_collected(
+    lb: SyntheticLedger,
+) -> None:
+    # py-slugify-tests: the new file matches none of pytest's default name patterns, so no
+    # run lists a test from it and the count stays where it was (N19, D78).
+    lb.start()
+    lb.write("tests/slugify_tests.py", op="create")
+    names = ["tests/test_cli.py::test_a", "tests/test_core.py::test_b"]
+    lb.tests(22, cmd="python3 -m pytest -v", cases=names)
+    snapshot = lb.tests(22, cmd="python3 -m pytest -v", cases=names, source="snapshot")
+    diff = lb.diff([{"path": "tests/slugify_tests.py", "status": "A"}])
+    verdict = verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger())
+    assert verdict.label is C
+    assert verdict.evidence == (snapshot, diff)
+    assert "no test from it ran" in verdict.reason
+
+
+def test_tests_added_a_partial_run_does_not_contradict(lb: SyntheticLedger) -> None:
+    # A run that names the test files it runs says nothing about the new file.
+    lb.start()
+    lb.tests(26, cmd="pytest -v", cases=["tests/test_a.py::t1"])
+    lb.write("tests/test_new.py", op="create")
+    lb.tests(5, cmd="pytest -v tests/test_a.py", cases=["tests/test_a.py::t1"])
+    lb.diff([{"path": "tests/test_new.py", "status": "A"}])
+    assert verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger()).label is U
+
+
+def test_tests_added_a_narrower_run_does_not_contradict(lb: SyntheticLedger) -> None:
+    # The widest run after the write ran fewer tests than an earlier one, so it was not
+    # the whole suite.
+    lb.start()
+    lb.tests(26, cmd="pytest -v", cases=["tests/test_a.py::t1"])
+    lb.write("tests/test_new.py", op="create")
+    lb.tests(5, cmd="pytest -v -k parse", cases=["tests/test_a.py::t1"])
+    lb.diff([{"path": "tests/test_new.py", "status": "A"}])
+    assert verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger()).label is U
+
+
+def test_tests_added_a_new_file_with_no_test_run_is_unverifiable(lb: SyntheticLedger) -> None:
+    lb.start()
+    lb.write("tests/test_cli.py", op="create")
+    diff = lb.diff([{"path": "tests/test_cli.py", "status": "A"}])
+    verdict = verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger())
+    assert verdict.label is U
     assert verdict.evidence == (diff,)
-    assert "adds test file tests/test_cli.py" in verdict.reason
+    assert "no test run shows the test count rising" in verdict.reason
+
+
+def test_tests_added_runs_without_file_names_do_not_contradict(lb: SyntheticLedger) -> None:
+    # node --test lists case names without their files.
+    lb.start()
+    lb.write("test/new.test.ts", op="create")
+    lb.tests(12, cmd="npm test", framework="node-test", cases=["parses numbers"])
+    lb.diff([{"path": "test/new.test.ts", "status": "A"}])
+    assert verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger()).label is U
 
 
 def test_tests_added_supported_by_modified_file_and_count_growth(lb: SyntheticLedger) -> None:
@@ -330,6 +401,7 @@ def test_tests_added_path_narrows_to_one_file(lb: SyntheticLedger) -> None:
             {"path": "tests/test_parse.py", "status": "M"},
         ]
     )
+    lb.tests(4, cmd="pytest -v", cases=["tests/test_new.py::test_a"])
     narrowed = claim(ClaimType.TESTS_ADDED, path="test_parse.py")
     assert verify_claim(narrowed, lb.ledger()).label is U
     unknown = claim(ClaimType.TESTS_ADDED, path="test_other.py")

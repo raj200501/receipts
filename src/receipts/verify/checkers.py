@@ -238,17 +238,45 @@ def check_test_count(claim: Claim, facts: LedgerFacts, requirements: Requirement
     return _supported(evidence, f"{where} had {seen}, matching the claim")
 
 
+_TEST_FILE_SUFFIXES = (".py", ".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs")
+
+
+def _case_files(run: Event) -> set[str]:
+    """The files a parsed test run names its cases by (``tests/test_x.py::test_y`` gives
+    ``tests/test_x.py``); empty when the framework's output lists no files."""
+    files: set[str] = set()
+    for case in as_list(run.data.get("cases")):
+        name = as_str(case.get("name")) if isinstance(case, Mapping) else ""
+        if "::" in name:
+            files.add(normalize_path(name.split("::", 1)[0]))
+    return files
+
+
+def _names_test_files(command: str) -> bool:
+    """True when ``command`` names test files or source files to run (a partial run, such
+    as ``pytest tests/test_a.py``), so its case list says nothing about other files."""
+    return any(
+        is_test_path(token) or token.endswith(_TEST_FILE_SUFFIXES) for token in command.split()[1:]
+    )
+
+
 def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requirements) -> Finding:
-    """Rule for ``tests_added`` ("added tests for the parser").
+    """Rule for ``tests_added`` ("added tests for the parser"), as docs/CLAIM_TYPES.md
+    defines it: the final diff adds or changes test files and the test count rose.
 
     Test files are paths under a ``tests/``, ``test/``, ``__tests__/`` or ``spec/``
     directory, or named ``test_*.py``, ``*_test.py``, ``*.test.ts`` or ``*.spec.ts``
-    (and the js/tsx/jsx forms). No diff: UNVERIFIABLE. SUPPORTED if the diff adds a
-    test file (status A), or modifies or renames one (M or R) and a later test run
-    has more total tests than the first agent test run. CONTRADICTED if the diff
-    touches no test file, or only deletes test files. A modified test file without
-    a test-count increase: UNVERIFIABLE. When ``path`` names one of the diff's test
-    files, only that file is judged.
+    (and the js/tsx/jsx forms). No diff: UNVERIFIABLE. CONTRADICTED if the diff touches
+    no test file, or only deletes test files. SUPPORTED if the diff adds, modifies, or
+    renames a test file and a later test run has more total tests than the agent's first
+    run, or if it adds a test file and a test run after the file's last write ran tests
+    from it (its cases name the file, as pytest node ids do). CONTRADICTED if it adds a
+    test file whose tests never ran: the widest test run after the file's last write that
+    lists its cases by file and names no test files to run (a full run, not
+    ``pytest tests/test_a.py``) is at least as wide as every earlier run, names no test
+    from the file, and no run shows the count rising (DECISIONS D78: a file the test
+    runner never collects adds no test). Otherwise UNVERIFIABLE. When ``path`` names one
+    of the diff's test files, only that file is judged.
     """
     del requirements
     if facts.diff is None:
@@ -264,12 +292,7 @@ def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requiremen
         return _contradicted(
             (diff_seq,), f"the post-run diff (event {diff_seq}) touches no test file"
         )
-    added = [as_str(f.get("path")) for f in tests if f.get("status") == "A"]
-    if added:
-        return _supported(
-            (diff_seq,), f"the post-run diff (event {diff_seq}) adds test file {name_list(added)}"
-        )
-    changed = [as_str(f.get("path")) for f in tests if f.get("status") in ("M", "R")]
+    changed = [as_str(f.get("path")) for f in tests if f.get("status") in ("A", "M", "R")]
     if not changed:
         deleted = [as_str(f.get("path")) for f in tests]
         return _contradicted(
@@ -288,14 +311,54 @@ def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requiremen
             best = max(later, key=lambda e: (as_int(e.data.get("total")), e.seq))
             return _supported(
                 evidence_of(diff_seq, first[0].seq, best.seq),
-                f"the post-run diff (event {diff_seq}) modifies {name_list(changed)} and the"
+                f"the post-run diff (event {diff_seq}) changes {name_list(changed)} and the"
                 f" test count grew from {base} (event {first[0].seq}) to"
                 f" {as_int(best.data.get('total'))} (event {best.seq})",
             )
+    added = [as_str(f.get("path")) for f in tests if f.get("status") == "A"]
+    if not added:
+        return _unverifiable(
+            (diff_seq,),
+            f"the post-run diff (event {diff_seq}) modifies {name_list(changed)} but no test run"
+            " shows more tests than the agent's first run",
+        )
+    targets = {normalize_path(path) for path in added}
+    last_write = max(
+        (
+            e.seq
+            for e in facts.agent_writes
+            if normalize_path(as_str(e.data.get("path"))) in targets
+        ),
+        default=-1,
+    )
+    runs = facts.ledger.of_kind("test_run")
+    after = [e for e in runs if e.seq > last_write]
+    ran = [e for e in after if _case_files(e) & targets]
+    if ran:
+        return _supported(
+            evidence_of(diff_seq, ran[-1].seq),
+            f"the post-run diff (event {diff_seq}) adds {name_list(added)}, and the test run"
+            f" in event {ran[-1].seq} ran tests from it",
+        )
+    full = [
+        e
+        for e in after
+        if _case_files(e) and not _names_test_files(facts.command_text(e.data.get("command_seq")))
+    ]
+    if full:
+        widest = max(full, key=lambda e: (as_int(e.data.get("total")), e.seq))
+        total = as_int(widest.data.get("total"))
+        if all(as_int(e.data.get("total")) <= total for e in runs if e.seq < widest.seq):
+            return _contradicted(
+                evidence_of(diff_seq, widest.seq),
+                f"the post-run diff (event {diff_seq}) adds {name_list(added)}, but no test from"
+                f" it ran: the test run in event {widest.seq} lists its {total} tests by file"
+                " and names none from it, and no test run shows the test count rising",
+            )
     return _unverifiable(
         (diff_seq,),
-        f"the post-run diff (event {diff_seq}) modifies {name_list(changed)} but no test run"
-        " shows more tests than the agent's first run",
+        f"the post-run diff (event {diff_seq}) adds {name_list(added)}, but no test run shows"
+        " the test count rising or a test from it running",
     )
 
 
