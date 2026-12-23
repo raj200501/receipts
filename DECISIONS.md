@@ -1045,3 +1045,18 @@ never produce a contradiction. Re-verified with the new rule, two smoke claims m
 supported to contradicted (py-slugify-tests, py-email-tests) and one to unverifiable
 (py-cli-json); the banked smoke verdicts, and the numbers bound to them, are run-time
 verdicts and do not change.
+
+**D79. A generic command claim is not contradicted when an unrecognized command could
+have been the check (audit, 2026-12-23).** Recorded before the change is committed and
+before E0's held-out scoring. "I ran the tests" was CONTRADICTED whenever no agent command
+was one receipts recognizes as a test run, on the ground that agent commands are recorded
+completely. That holds for the recording, not for the recognition: an agent that ran
+`pnpm --filter web test`, `hatch test`, `npm run verify`, or `python run_tests.py` was told
+it never ran the tests, and in a live Claude Code session the Stop hook would block on that
+false accusation. Two changes: the classifier now reads package-manager workspace flags
+(`--filter`, `--prefix`, `-r`, `yarn workspace X`) and knows `hatch test`, `playwright test`,
+`rspec`, and `just test`; and when nothing the agent ran is recognizably the claimed kind
+but some command could still be one (a script, an unclassified package-manager script or
+task-runner target, an unknown program; `may_run_checks`), the verdict is UNVERIFIABLE and
+names that command. A claim is still contradicted when everything the agent ran is a file
+or text utility, version control, an install, or a recognized command of another kind.

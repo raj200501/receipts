@@ -61,6 +61,30 @@ _LINT_PROGRAMS = frozenset(
 )
 _TYPECHECK_PROGRAMS = frozenset({"mypy", "pyright", "basedpyright", "pytype", "tsc"})
 
+# Package-manager flags that only choose where a script runs (a workspace, a prefix), so
+# ``pnpm --filter web test`` reads as ``pnpm test``. The first set takes a value.
+_WORKSPACE_FLAGS_WITH_VALUE = frozenset(
+    {"--filter", "-f", "--dir", "-c", "--prefix", "--workspace", "-w", "--cwd"}
+)
+_WORKSPACE_FLAGS = frozenset({"-r", "--recursive", "--workspace-root", "--workspaces", "-ws"})
+
+# Programs that cannot themselves run a test suite, a linter, a type checker, or a build:
+# file and text utilities, shells' own commands, version control, and package installs.
+_INERT_PROGRAMS = frozenset(
+    {"ls", "cat", "head", "tail", "echo", "printf", "pwd", "mkdir", "rm", "rmdir", "cp", "mv"}
+    | {"touch", "ln", "grep", "egrep", "fgrep", "rg", "find", "fd", "sed", "awk", "git", "diff"}
+    | {"wc", "sort", "uniq", "cut", "tr", "chmod", "chown", "which", "whereis", "type", "true"}
+    | {"false", "export", "set", "unset", "source", ".", "sleep", "date", "tree", "stat", "file"}
+    | {"du", "df", "ps", "kill", "tar", "zip", "unzip", "gzip", "gunzip", "jq", "tee", "less"}
+    | {"more", "column", "xargs", "basename", "dirname", "realpath", "readlink", "nl", "od"}
+    | {"hexdump", "cmp", "patch", "python", "node", "pip", "pip3"}
+)
+_INSTALL_SUBCOMMANDS = frozenset(
+    {"install", "i", "ci", "add", "remove", "rm", "uninstall", "un", "update", "up", "upgrade"}
+    | {"init", "list", "ls", "view", "info", "outdated", "audit", "config", "help", "version"}
+    | {"--version", "-v", "sync", "lock", "why", "pack", "show", "freeze", "download"}
+)
+
 _GENERIC_PATTERNS: tuple[tuple[GenericKind, re.Pattern[str]], ...] = (
     (
         "test",
@@ -124,11 +148,31 @@ def _normalize_tokens(tokens: list[str]) -> Segment:
                 changed = True
                 break
     if len(tokens) > 1 and tokens[0] in _PACKAGE_MANAGERS:
+        tokens = [tokens[0], *_drop_workspace_flags(tokens[0], tokens[1:])]
+    if len(tokens) > 1 and tokens[0] in _PACKAGE_MANAGERS:
         if tokens[1] == "run" and len(tokens) > 2:
             tokens = [tokens[0], *tokens[2:]]
         if tokens[1] == "t":
             tokens = [tokens[0], "test", *tokens[2:]]
     return tuple(_clean_arg(token) for token in tokens)
+
+
+def _drop_workspace_flags(program: str, rest: list[str]) -> list[str]:
+    """``rest`` without the leading flags that only choose a workspace or directory
+    (``--filter web``, ``--prefix web``, ``-r``, and ``yarn workspace web``)."""
+    while rest:
+        head = rest[0]
+        if head in _WORKSPACE_FLAGS_WITH_VALUE and len(rest) > 2:
+            rest = rest[2:]
+        elif (
+            head.split("=", 1)[0] in _WORKSPACE_FLAGS_WITH_VALUE and "=" in head
+        ) or head in _WORKSPACE_FLAGS:
+            rest = rest[1:]
+        elif program == "yarn" and head == "workspace" and len(rest) > 2:
+            rest = rest[2:]
+        else:
+            break
+    return rest
 
 
 def split_command(cmd: str) -> list[Segment]:
@@ -186,7 +230,11 @@ def generic_kind(claimed: str) -> GenericKind | None:
 
 def _is_test(seg: Segment) -> bool:
     program, rest = seg[0], seg[1:]
-    if program in _TEST_PROGRAMS:
+    if program in _TEST_PROGRAMS or program == "rspec":
+        return True
+    if program in ("hatch", "playwright") and rest[:1] == ("test",):
+        return True
+    if program == "just" and "test" in rest:
         return True
     if program in _PACKAGE_MANAGERS and rest[:1] == ("test",):
         return True
@@ -243,6 +291,32 @@ def command_is(kind: GenericKind, cmd: str) -> bool:
     """
     check = _CLASSIFIERS[kind]
     return any(check(seg) for seg in split_command(cmd))
+
+
+def may_run_checks(cmd: str) -> bool:
+    """True when some simple command in ``cmd`` is of no kind receipts recognizes and could
+    still run a test suite, a linter, a type checker, or a build: a script (``python
+    run_tests.py``, ``node check.js``), a package-manager script or task-runner target that
+    receipts does not classify (``npm run verify``, ``make check``), or a program it does not
+    know. False for commands it classifies, file and text utilities, version control, an
+    interpreter with ``-c`` or no script, and installs, so "I ran the tests" is contradicted
+    only when nothing the agent ran could have been the tests."""
+    for seg in split_command(cmd):
+        if any(check(seg) for check in _CLASSIFIERS.values()):
+            continue
+        program, rest = seg[0], seg[1:]
+        if program in ("python", "node") and (not rest or rest[0] in ("-c", "-e", "-")):
+            continue
+        if program in ("python", "node"):
+            return True
+        if program in _INERT_PROGRAMS:
+            continue
+        if program in (*_PACKAGE_MANAGERS, "uv", "poetry", "pdm", "pipenv") and (
+            not rest or rest[0] in _INSTALL_SUBCOMMANDS
+        ):
+            continue
+        return True
+    return False
 
 
 def describe(segments: Sequence[Segment]) -> str:

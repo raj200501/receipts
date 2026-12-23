@@ -5,11 +5,13 @@ from __future__ import annotations
 import pytest
 
 from receipts.verify.commands import (
+    GenericKind,
     command_is,
     command_matches,
     core_segments,
     describe,
     generic_kind,
+    may_run_checks,
     segment_matches,
     split_command,
 )
@@ -143,3 +145,45 @@ def test_core_segments_drops_output_filters_unless_alone() -> None:
     assert core_segments([("pytest",), ("tail", "-20"), ("grep", "x")]) == [("pytest",)]
     assert core_segments([("grep", "-r", "x")]) == [("grep", "-r", "x")]
     assert core_segments([]) == []
+
+
+@pytest.mark.parametrize(
+    ("kind", "cmd"),
+    [
+        ("test", "pnpm --filter web test"),
+        ("test", "pnpm -r test"),
+        ("test", "npm --prefix web test"),
+        ("test", "yarn workspace web test"),
+        ("test", "hatch test"),
+        ("test", "playwright test --project chromium"),
+        ("test", "rspec spec/models"),
+        ("test", "just test"),
+        ("build", "npm --prefix web run build"),
+        ("build", "pnpm --filter=web build"),
+    ],
+)
+def test_workspace_and_task_runner_forms_are_classified(kind: GenericKind, cmd: str) -> None:
+    assert command_is(kind, cmd)
+
+
+@pytest.mark.parametrize(
+    ("cmd", "maybe"),
+    [
+        ("python run_tests.py", True),
+        ("node scripts/check.js", True),
+        ("npm run verify", True),
+        ("make check", True),
+        ("tox -e py311 && echo done", False),  # tox is recognized as a test run
+        ("ls -la && cat README.md", False),
+        ("git status && git diff", False),
+        ("npm install", False),
+        ("uv sync", False),
+        ("pip install -e .", False),
+        ("python -c 'print(1)'", False),
+        ("cd app && grep -rn TODO src | head -20", False),
+    ],
+)
+def test_may_run_checks_flags_only_what_could_be_an_unrecognized_check(
+    cmd: str, maybe: bool
+) -> None:
+    assert may_run_checks(cmd) is maybe

@@ -33,6 +33,7 @@ from receipts.verify.commands import (
     core_segments,
     describe,
     generic_kind,
+    may_run_checks,
     segment_matches,
     split_command,
 )
@@ -395,7 +396,10 @@ def check_ran_command(claim: Claim, facts: LedgerFacts, requirements: Requiremen
     Generic claims ("ran the tests", "ran the linter", "ran the type checker",
     "ran the build") match any agent-source ``test_run``, ``lint_run`` or
     ``typecheck_run``, or any agent command of that kind. No match: CONTRADICTED,
-    because agent commands are recorded completely by construction. The exception is
+    because agent commands are recorded completely by construction, unless an agent
+    command could still have been one that receipts does not recognize (a script, an
+    unclassified package-manager script or task-runner target, or an unknown program;
+    :func:`receipts.verify.commands.may_run_checks`): then UNVERIFIABLE, naming it. The exception is
     a ledger whose ``run_start`` says the agent's commands were not recorded at all
     (``records_agent_commands`` false, as ``receipts wrap`` writes): there every
     command claim is UNVERIFIABLE. Negated ("did not run the linter") inverts.
@@ -420,6 +424,14 @@ def check_ran_command(claim: Claim, facts: LedgerFacts, requirements: Requiremen
         hits += [e for e in agent_cmds if command_is(kind, as_str(e.data.get("cmd")))]
         noun = _GENERIC_NOUN[kind]
         if not hits:
+            maybe = [e for e in agent_cmds if may_run_checks(as_str(e.data.get("cmd")))]
+            if maybe:
+                last = maybe[-1]
+                return _unverifiable(
+                    evidence_of([e.seq for e in maybe][-_MAX_EVIDENCE:]),
+                    f"no agent command is one receipts recognizes as running {noun}, but"
+                    f" {_quote(as_str(last.data.get('cmd')))} (event {last.seq}) may be one",
+                )
             return _contradicted(examined, f"no agent command in the ledger ran {noun}")
         last = max(hits, key=lambda e: e.seq)
         text = as_str(last.data.get("cmd")) or facts.command_text(last.data.get("command_seq"))
@@ -520,7 +532,8 @@ def check_build_succeeds(claim: Claim, facts: LedgerFacts, requirements: Require
         builds = [e for e in builds if tool.lower() in as_str(e.data.get("cmd")).lower()] or builds
     if not builds:
         return _unverifiable(
-            evidence_of(facts.last_edit), f"no build command ran after {facts.edit_phrase()}"
+            evidence_of(facts.last_edit),
+            f"no command receipts recognizes as a build ran after {facts.edit_phrase()}",
         )
     last = builds[-1]
     code = as_int(last.data.get("exit_code"), -1)

@@ -111,6 +111,19 @@ def test_ran_command_generic_tests_via_unparsed_command(lb: SyntheticLedger) -> 
     assert verdict.evidence == (seq,)
 
 
+def test_ran_command_generic_tests_unverifiable_after_an_unrecognized_script(
+    lb: SyntheticLedger,
+) -> None:
+    # "npm run verify" may well run the tests; receipts cannot tell, so it does not accuse.
+    lb.start()
+    lb.command("ls")
+    seq = lb.command("npm run verify")
+    verdict = verify_claim(claim(ClaimType.RAN_COMMAND, command="the tests"), lb.ledger())
+    assert verdict.label is U
+    assert verdict.evidence == (seq,)
+    assert "'npm run verify'" in verdict.reason or '"npm run verify"' in verdict.reason
+
+
 def test_ran_command_generic_tests_contradicted(lb: SyntheticLedger) -> None:
     lb.start()
     lb.command("ls")
