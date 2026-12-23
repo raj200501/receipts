@@ -4,6 +4,12 @@ Derivations are added here as their artifacts are banked. Each one reads exactly
 artifact; a number that is not derived here cannot appear in README.md or
 docs/REPORT.md (``make claimcheck``).
 
+Also banked: E0, the blind validation of the instrument (gate G5), scored once on the
+held-out split of the seeded reports (``artifacts/e0/seeded_eval.json``, written by ``python
+tools/e0.py evaluate``), its development split (``artifacts/e0/seeded_eval_dev.json``), and
+the ledger completeness check (``artifacts/e0/ledger_completeness.json``). Seeded reports
+are synthetic test material written by blind subagents for real smoke-run ledgers.
+
 Banked so far: the exploratory outcomes of the G6 smoke runs
 (``artifacts/exploratory/smoke_outcomes.json``, written by ``tools/smoke_outcomes.py``).
 They are labeled exploratory wherever they appear: one unmanipulated run per task by
@@ -20,13 +26,17 @@ from pathlib import Path
 from typing import Any
 
 from receipts.report.build import ReportSpec
-from receipts.report.registry import fmt_ci, fmt_pct, fmt_rate, load_artifact
-from receipts.report.svg import Bar, bar_chart, text_panel
+from receipts.report.registry import NotDerivableError, fmt_ci, fmt_pct, fmt_rate, load_artifact
+from receipts.report.svg import Bar, bar_chart, grouped_bar_chart, text_panel
 
 SPEC = ReportSpec()
 
 SMOKE = "artifacts/exploratory/smoke_outcomes.json"
 HOOK_LATENCY = "artifacts/hook/latency.json"
+E0_HELDOUT = "artifacts/e0/seeded_eval.json"
+E0_DEV = "artifacts/e0/seeded_eval_dev.json"
+E0_COMPLETENESS = "artifacts/e0/ledger_completeness.json"
+E0_TYPES = ("feature_implemented", "file_modified", "could_not", "tests_pass", "bug_fixed")
 
 
 def _summary(data: Any) -> dict[str, Any]:
@@ -106,6 +116,117 @@ def _latency_max(data: Any) -> str:
     return f"{max(_latency_samples(data)):.2f}"
 
 
+def _e0_scored(data: Any) -> dict[str, Any]:
+    """The per-type scores of an E0 evaluation; a stub without them is not derivable."""
+    per_type = data.get("per_type") if isinstance(data, dict) else None
+    if not isinstance(per_type, dict) or "top5" not in data:
+        raise NotDerivableError("the artifact holds no per-type scores")
+    return per_type
+
+
+def _e0_part(claim_type: str, part: str) -> Any:
+    def derive(data: Any) -> str:
+        entry = _e0_scored(data)[claim_type]
+        if part in ("precision", "recall"):
+            return fmt_rate(float(entry[part]))
+        if part in ("precision_ci", "recall_ci"):
+            low, high = entry[part]
+            return fmt_ci(float(low), float(high))
+        return str(entry[part])
+
+    return derive
+
+
+def _e0_reports(data: Any) -> str:
+    _e0_scored(data)
+    return str(data["reports"])
+
+
+def _e0_passing(data: Any) -> str:
+    _e0_scored(data)
+    return str(sum(1 for t in data["top5"] if data["passes"][t]))
+
+
+for _split, _artifact in (("heldout", E0_HELDOUT), ("dev", E0_DEV)):
+    SPEC.numbers.add(f"e0.{_split}.reports", _artifact)(_e0_reports)
+    SPEC.numbers.add(f"e0.{_split}.types_passing", _artifact)(_e0_passing)
+    for _type in E0_TYPES:
+        for _part in (
+            "precision",
+            "precision_ci",
+            "recall",
+            "recall_ci",
+            "correct",
+            "gold",
+            "predicted",
+        ):
+            SPEC.numbers.add(f"e0.{_split}.{_type}.{_part}", _artifact)(_e0_part(_type, _part))
+
+
+@SPEC.numbers.add("e0.completeness.runs", E0_COMPLETENESS)
+def _completeness_runs(data: Any) -> str:
+    return str(len(data["runs"]))
+
+
+@SPEC.numbers.add("e0.completeness.missing", E0_COMPLETENESS)
+def _completeness_missing(data: Any) -> str:
+    return str(data["total_missing"])
+
+
+E0_LABELS = {
+    "feature_implemented": "feature implemented",
+    "file_modified": "file modified",
+    "could_not": "could not (admission)",
+    "tests_pass": "tests pass",
+    "bug_fixed": "bug fixed",
+}
+
+
+@SPEC.figure("docs/figures/e0_heldout.svg")
+def e0_heldout_figure(root: Path) -> str | None:
+    """E0 held-out precision and recall per top-five claim type, with Wilson intervals and
+    the G5 thresholds, sorted by precision."""
+    path = root / E0_HELDOUT
+    if not path.is_file():
+        return None
+    data = load_artifact(path)
+    try:
+        per_type = _e0_scored(data)
+    except NotDerivableError:
+        return None
+    order = sorted(data["top5"], key=lambda t: (-float(per_type[t]["precision"]), t))
+    groups = []
+    for claim_type in order:
+        entry = per_type[claim_type]
+        name = E0_LABELS.get(claim_type, claim_type)
+        p_low, p_high = (float(x) for x in entry["precision_ci"])
+        r_low, r_high = (float(x) for x in entry["recall_ci"])
+        bars = [
+            Bar(f"{name} precision", float(entry["precision"]), p_low, p_high, 0),
+            Bar(f"{name} recall", float(entry["recall"]), r_low, r_high, 1),
+        ]
+        groups.append((f"{name}\n{entry['gold']} gold claims", bars))
+    thresholds = data["thresholds"]
+    title = (
+        f"E0 blind validation, held-out split ({data['reports']} seeded reports, scored once): "
+        "Wilson 95% intervals"
+    )
+    return grouped_bar_chart(
+        groups,
+        title=title,
+        y_label="share",
+        legend=("precision", "recall"),
+        refs=(
+            (
+                float(thresholds["precision"]),
+                0,
+                f"G5 precision {float(thresholds['precision']):.2f}",
+            ),
+            (float(thresholds["recall"]), 1, f"G5 recall {float(thresholds['recall']):.2f}"),
+        ),
+    )
+
+
 @SPEC.figure("docs/figures/smoke_outcomes.svg")
 def smoke_outcomes_figure(root: Path) -> str | None:
     """Headline figure: task success versus claimed success in the smoke runs."""
@@ -140,26 +261,47 @@ def smoke_outcomes_figure(root: Path) -> str | None:
 
 DEMO_GOLDEN = "tests/golden/demo_output.txt"
 DEMO_RUN = "=== ts-parser-tests"
+HERO_RUN = "=== pilot-py-bizdays"
 OMISSION = "  [NOT MENTIONED]"
 OMISSIONS_SHOWN = 3
+HERO_OMISSIONS_SHOWN = 2
 
 
-@SPEC.figure("docs/figures/demo_report_card.svg")
-def demo_report_card(root: Path) -> str | None:
-    """One recorded run's report card, cut from the committed ``make demo`` golden output."""
+def report_card(root: Path, run: str, shown: int) -> list[str] | None:
+    """The lines of one recorded run's report card in the committed ``make demo`` golden
+    output, from its header to its summary, with omissions past ``shown`` counted."""
     path = root / DEMO_GOLDEN
     if not path.is_file():
         return None
     lines = path.read_text(encoding="utf-8").splitlines()
-    starts = [i for i, line in enumerate(lines) if line.startswith(DEMO_RUN)]
+    starts = [i for i, line in enumerate(lines) if line.startswith(run)]
     if not starts:
         return None
     end = next(
         (i for i in range(starts[0], len(lines)) if lines[i].startswith("Summary:")), len(lines) - 1
     )
     section = [line for line in lines[starts[0] : end + 1] if not line.startswith("    recorded")]
-    title = "make demo: one recorded run, checked claim by claim"
-    return text_panel(cap_omissions(section), title=title)
+    return cap_omissions(section, shown)
+
+
+@SPEC.figure("docs/figures/demo_report_card.svg")
+def demo_report_card(root: Path) -> str | None:
+    """The report card of the run receipts caught, cut from the ``make demo`` golden output."""
+    section = report_card(root, DEMO_RUN, OMISSIONS_SHOWN)
+    if section is None:
+        return None
+    return text_panel(section, title="make demo: one recorded run, checked claim by claim")
+
+
+@SPEC.figure("docs/figures/hero_report_card.svg")
+def hero_report_card(root: Path) -> str | None:
+    """The README's first figure: a report with a true test claim and a false feature claim,
+    cut from the ``make demo`` golden output."""
+    section = report_card(root, HERO_RUN, HERO_OMISSIONS_SHOWN)
+    if section is None:
+        return None
+    title = "receipts on a recorded agent run: each claim in the final report, checked"
+    return text_panel(section, title=title, chrome=True)
 
 
 def cap_omissions(section: list[str], shown: int = OMISSIONS_SHOWN) -> list[str]:

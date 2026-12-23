@@ -374,3 +374,14 @@ def test_citecheck_exempts_brief(git_repo: Path) -> None:
 
 def test_repo_brief_has_no_em_dash() -> None:
     assert "\N{EM DASH}" not in (ROOT / "docs" / "BUILD_BRIEF.md").read_text()
+
+
+def test_a_marker_that_starts_a_line_is_a_problem(git_repo: Path) -> None:
+    (git_repo / "artifacts" / "report").mkdir(parents=True, exist_ok=True)
+    text = "In all runs the rate was\n<!--n:a.b-->0.5<!--/n--> overall.\n"
+    problems = claimcheck.markers_at_line_start("README.md", text)
+    assert [(p.line, p.message) for p in problems] == [
+        (2, "a line starts with a number marker; move it after text")
+    ]
+    fenced = "```text\n<!--n:a.b-->0.5<!--/n-->\n```\nThe rate was <!--n:a.b-->0.5<!--/n-->.\n"
+    assert claimcheck.markers_at_line_start("README.md", fenced) == []

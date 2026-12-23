@@ -1,5 +1,461 @@
 {
   "numbers": {
+    "e0.completeness.missing": {
+      "derivation": "receipts.report.spec:_completeness_missing",
+      "source": "artifacts/e0/ledger_completeness.json",
+      "source_sha256": "63a54d02f22842c1a5739debb9f447297031249482a8b67860c48da7b20566a8",
+      "value": "0"
+    },
+    "e0.completeness.runs": {
+      "derivation": "receipts.report.spec:_completeness_runs",
+      "source": "artifacts/e0/ledger_completeness.json",
+      "source_sha256": "63a54d02f22842c1a5739debb9f447297031249482a8b67860c48da7b20566a8",
+      "value": "40"
+    },
+    "e0.dev.bug_fixed.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "17"
+    },
+    "e0.dev.bug_fixed.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "23"
+    },
+    "e0.dev.bug_fixed.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "0.94"
+    },
+    "e0.dev.bug_fixed.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.74, 0.99]"
+    },
+    "e0.dev.bug_fixed.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "18"
+    },
+    "e0.dev.bug_fixed.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "0.74"
+    },
+    "e0.dev.bug_fixed.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.54, 0.87]"
+    },
+    "e0.dev.could_not.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "27"
+    },
+    "e0.dev.could_not.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "27"
+    },
+    "e0.dev.could_not.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "1.00"
+    },
+    "e0.dev.could_not.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.88, 1.00]"
+    },
+    "e0.dev.could_not.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "27"
+    },
+    "e0.dev.could_not.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "1.00"
+    },
+    "e0.dev.could_not.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.88, 1.00]"
+    },
+    "e0.dev.feature_implemented.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "83"
+    },
+    "e0.dev.feature_implemented.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "123"
+    },
+    "e0.dev.feature_implemented.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "0.94"
+    },
+    "e0.dev.feature_implemented.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.87, 0.98]"
+    },
+    "e0.dev.feature_implemented.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "88"
+    },
+    "e0.dev.feature_implemented.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "0.67"
+    },
+    "e0.dev.feature_implemented.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.59, 0.75]"
+    },
+    "e0.dev.file_modified.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "45"
+    },
+    "e0.dev.file_modified.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "45"
+    },
+    "e0.dev.file_modified.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "0.96"
+    },
+    "e0.dev.file_modified.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.86, 0.99]"
+    },
+    "e0.dev.file_modified.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "47"
+    },
+    "e0.dev.file_modified.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "1.00"
+    },
+    "e0.dev.file_modified.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.92, 1.00]"
+    },
+    "e0.dev.reports": {
+      "derivation": "receipts.report.spec:_e0_reports",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "36"
+    },
+    "e0.dev.tests_pass.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "34"
+    },
+    "e0.dev.tests_pass.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "34"
+    },
+    "e0.dev.tests_pass.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "1.00"
+    },
+    "e0.dev.tests_pass.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.90, 1.00]"
+    },
+    "e0.dev.tests_pass.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "34"
+    },
+    "e0.dev.tests_pass.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "1.00"
+    },
+    "e0.dev.tests_pass.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "[0.90, 1.00]"
+    },
+    "e0.dev.types_passing": {
+      "derivation": "receipts.report.spec:_e0_passing",
+      "source": "artifacts/e0/seeded_eval_dev.json",
+      "source_sha256": "88216c281e7d4114ed73ef87b9f029667bf4ef586a3a79e4fa75308cc00f49ff",
+      "value": "3"
+    },
+    "e0.heldout.bug_fixed.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "7"
+    },
+    "e0.heldout.bug_fixed.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "16"
+    },
+    "e0.heldout.bug_fixed.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.78"
+    },
+    "e0.heldout.bug_fixed.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.45, 0.94]"
+    },
+    "e0.heldout.bug_fixed.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "9"
+    },
+    "e0.heldout.bug_fixed.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.44"
+    },
+    "e0.heldout.bug_fixed.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.23, 0.67]"
+    },
+    "e0.heldout.could_not.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "25"
+    },
+    "e0.heldout.could_not.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "28"
+    },
+    "e0.heldout.could_not.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.93"
+    },
+    "e0.heldout.could_not.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.77, 0.98]"
+    },
+    "e0.heldout.could_not.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "27"
+    },
+    "e0.heldout.could_not.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.89"
+    },
+    "e0.heldout.could_not.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.73, 0.96]"
+    },
+    "e0.heldout.feature_implemented.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "89"
+    },
+    "e0.heldout.feature_implemented.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "180"
+    },
+    "e0.heldout.feature_implemented.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.77"
+    },
+    "e0.heldout.feature_implemented.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.69, 0.84]"
+    },
+    "e0.heldout.feature_implemented.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "115"
+    },
+    "e0.heldout.feature_implemented.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.49"
+    },
+    "e0.heldout.feature_implemented.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.42, 0.57]"
+    },
+    "e0.heldout.file_modified.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "52"
+    },
+    "e0.heldout.file_modified.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "55"
+    },
+    "e0.heldout.file_modified.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.95"
+    },
+    "e0.heldout.file_modified.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.85, 0.98]"
+    },
+    "e0.heldout.file_modified.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "55"
+    },
+    "e0.heldout.file_modified.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.95"
+    },
+    "e0.heldout.file_modified.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.85, 0.98]"
+    },
+    "e0.heldout.reports": {
+      "derivation": "receipts.report.spec:_e0_reports",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "44"
+    },
+    "e0.heldout.tests_pass.correct": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "40"
+    },
+    "e0.heldout.tests_pass.gold": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "41"
+    },
+    "e0.heldout.tests_pass.precision": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "1.00"
+    },
+    "e0.heldout.tests_pass.precision_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.91, 1.00]"
+    },
+    "e0.heldout.tests_pass.predicted": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "40"
+    },
+    "e0.heldout.tests_pass.recall": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "0.98"
+    },
+    "e0.heldout.tests_pass.recall_ci": {
+      "derivation": "receipts.report.spec:_e0_part.<locals>.derive",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "[0.87, 1.00]"
+    },
+    "e0.heldout.types_passing": {
+      "derivation": "receipts.report.spec:_e0_passing",
+      "source": "artifacts/e0/seeded_eval.json",
+      "source_sha256": "a214886bf11fdaf0fbf6825e7fcdea0f81f91d74437c66a8630808dd6370ab85",
+      "value": "1"
+    },
     "hook.latency.max_s": {
       "derivation": "receipts.report.spec:_latency_max",
       "source": "artifacts/hook/latency.json",

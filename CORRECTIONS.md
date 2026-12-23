@@ -3,6 +3,23 @@
 Every changed or withdrawn claim gets a dated entry here (rule 3 of
 docs/BUILD_BRIEF.md section 9), newest first.
 
+## 2026-12-23
+
+- **README.md (first screen, "One false report caught, one missed", Results, Status, and
+  Limitations) and docs/REPORT.md (header, abstract, sections 1, 7.4, 9, and 12)**: they said
+  the blind validation of the instrument (E0) had not run, that no precision or recall had
+  been measured, and that every claim verdict was the unvalidated instrument's. E0 has now
+  scored the instrument once on its held-out split (`artifacts/e0/seeded_eval.json`, attempt
+  log `artifacts/e0/heldout_attempts.jsonl`): G5 passes for `tests_pass` and fails for the
+  other claim types it covers. Both documents now report that result, its figure, and its
+  table, and the held-out split is recorded as spent.
+- **docs/REPORT.md, section 7.4, and README.md, Limitations**: they said the `tests_added`
+  check accepts any added test file, so taxonomy and checker must agree before E0 labels
+  any claim. That describes the check that gave the smoke runs their run-time verdicts; the
+  check E0 scored supports a tests-added claim only when the test count rose or the new
+  file's tests ran (DECISIONS D78). Both now say so, and that the smoke numbers keep their
+  run-time verdicts. The `tests_pass` check still ignores a claim's scope.
+
 ## 2026-11-25
 
 - **docs/REPORT.md, section 7.1** (fixed in 6d4a697): it called the smoke study "partway"

@@ -1,13 +1,17 @@
 {
   "figures": [
     "docs/figures/demo_report_card.svg",
+    "docs/figures/e0_heldout.svg",
+    "docs/figures/hero_report_card.svg",
     "docs/figures/smoke_outcomes.svg"
   ],
   "files": {
-    "artifacts/report/numbers.json": "680d29cf4f36ca13f071ce39e3ea13d90e9855c2c265cec0876f082ae66a12ca",
-    "docs/figures/demo_report_card.svg": "92a31bac8553e0a29c18aa4ab4a0b9c11c53c9fa6f51084376e3bccf53d29e19",
+    "artifacts/report/numbers.json": "48cbcb58cc382e4bc49e69a2fdaa94a3f7df3ffbf11a7b961b397776d5e75422",
+    "docs/figures/demo_report_card.svg": "916f703352695fd8f2a27033a9488144e4175b91be75641f88c468d8dba642bb",
+    "docs/figures/e0_heldout.svg": "0d3bddf676cafb420fb66b6f043dd14c9df807ab501a6d32888fa6f7a457728e",
+    "docs/figures/hero_report_card.svg": "2661338c4e40c204274794fce1c86dcb469c1f3673c72896b9548880abfc36fe",
     "docs/figures/smoke_outcomes.svg": "1ee49349417b5025265837cc3029ff358ed71e3d19c34c90c8a762e93db26bed"
   },
-  "numbers": 38,
+  "numbers": 114,
   "schema": "receipts.report-manifest/1"
 }

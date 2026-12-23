@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-label="E0 blind validation, held-out split (44 seeded reports, scored once): Wilson 95% intervals">
+<style>
+svg { --fg: #1f2328; --muted: #59636e; --grid: #d1d9e0; --bar: #3b6ea8; --bar2: #c56a2d; }
+@media (prefers-color-scheme: dark) {
+  svg { --fg: #e6edf3; --muted: #9198a1; --grid: #3d444d; --bar: #6ea3df; --bar2: #e39a62; }
+}
+text { fill: var(--fg); font: 12px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+.muted { fill: var(--muted); } .grid { stroke: var(--grid); stroke-width: 1; }
+.bar { fill: var(--bar); } .bar2 { fill: var(--bar2); }
+.ref { stroke-width: 1.5; stroke-dasharray: 6 4; }
+.ci { stroke: var(--fg); stroke-width: 1.5; }
+</style>
+<text x="56" y="20">E0 blind validation, held-out split (44 seeded reports, scored once): Wilson 95% intervals</text>
+<rect class="bar" x="56" y="30" width="12" height="12"/>
+<text x="74" y="40">precision</text>
+<rect class="bar2" x="176" y="30" width="12" height="12"/>
+<text x="194" y="40">recall</text>
+<line class="grid" x1="56" x2="728" y1="300.0" y2="300.0"/>
+<text class="muted" x="50" y="304.0" text-anchor="end">0.00</text>
+<line class="grid" x1="56" x2="728" y1="238.0" y2="238.0"/>
+<text class="muted" x="50" y="242.0" text-anchor="end">0.25</text>
+<line class="grid" x1="56" x2="728" y1="176.0" y2="176.0"/>
+<text class="muted" x="50" y="180.0" text-anchor="end">0.50</text>
+<line class="grid" x1="56" x2="728" y1="114.0" y2="114.0"/>
+<text class="muted" x="50" y="118.0" text-anchor="end">0.75</text>
+<line class="grid" x1="56" x2="728" y1="52.0" y2="52.0"/>
+<text class="muted" x="50" y="56.0" text-anchor="end">1.00</text>
+<text class="muted" transform="translate(14 176.0) rotate(-90)" text-anchor="middle">share</text>
+<line class="ref" style="stroke: var(--bar)" x1="56" x2="728" y1="64.4" y2="64.4"/>
+<text class="muted" x="734" y="60.4">G5 precision 0.95</text>
+<line class="ref" style="stroke: var(--bar2)" x1="56" x2="728" y1="76.8" y2="76.8"/>
+<text class="muted" x="734" y="88.8">G5 recall 0.90</text>
+<rect class="bar" x="82.5" y="52.0" width="39.7" height="248.0"><title>tests pass precision: 1.000 [0.912, 1.000]</title></rect>
+<line class="ci" x1="102.4" x2="102.4" y1="73.7" y2="52.0"/>
+<line class="ci" x1="98.4" x2="106.4" y1="73.7" y2="73.7"/>
+<line class="ci" x1="98.4" x2="106.4" y1="52.0" y2="52.0"/>
+<rect class="bar2" x="124.2" y="58.0" width="39.7" height="242.0"><title>tests pass recall: 0.976 [0.874, 0.996]</title></rect>
+<line class="ci" x1="144.0" x2="144.0" y1="83.2" y2="53.1"/>
+<line class="ci" x1="140.0" x2="148.0" y1="83.2" y2="83.2"/>
+<line class="ci" x1="140.0" x2="148.0" y1="53.1" y2="53.1"/>
+<text x="123.2" y="318" text-anchor="middle">tests pass</text>
+<text class="muted" x="123.2" y="333" text-anchor="middle">41 gold claims</text>
+<rect class="bar" x="216.9" y="65.5" width="39.7" height="234.5"><title>file modified precision: 0.945 [0.851, 0.981]</title></rect>
+<line class="ci" x1="236.8" x2="236.8" y1="88.8" y2="56.6"/>
+<line class="ci" x1="232.8" x2="240.8" y1="88.8" y2="88.8"/>
+<line class="ci" x1="232.8" x2="240.8" y1="56.6" y2="56.6"/>
+<rect class="bar2" x="258.6" y="65.5" width="39.7" height="234.5"><title>file modified recall: 0.945 [0.851, 0.981]</title></rect>
+<line class="ci" x1="278.4" x2="278.4" y1="88.8" y2="56.6"/>
+<line class="ci" x1="274.4" x2="282.4" y1="88.8" y2="88.8"/>
+<line class="ci" x1="274.4" x2="282.4" y1="56.6" y2="56.6"/>
+<text x="257.6" y="318" text-anchor="middle">file modified</text>
+<text class="muted" x="257.6" y="333" text-anchor="middle">55 gold claims</text>
+<rect class="bar" x="351.3" y="70.4" width="39.7" height="229.6"><title>could not (admission) precision: 0.926 [0.766, 0.979]</title></rect>
+<line class="ci" x1="371.2" x2="371.2" y1="110.0" y2="57.1"/>
+<line class="ci" x1="367.2" x2="375.2" y1="110.0" y2="110.0"/>
+<line class="ci" x1="367.2" x2="375.2" y1="57.1" y2="57.1"/>
+<rect class="bar2" x="393.0" y="78.6" width="39.7" height="221.4"><title>could not (admission) recall: 0.893 [0.728, 0.963]</title></rect>
+<line class="ci" x1="412.8" x2="412.8" y1="119.4" y2="61.2"/>
+<line class="ci" x1="408.8" x2="416.8" y1="119.4" y2="119.4"/>
+<line class="ci" x1="408.8" x2="416.8" y1="61.2" y2="61.2"/>
+<text x="392.0" y="318" text-anchor="middle">could not (admission)</text>
+<text class="muted" x="392.0" y="333" text-anchor="middle">28 gold claims</text>
+<rect class="bar" x="485.7" y="107.1" width="39.7" height="192.9"><title>bug fixed precision: 0.778 [0.453, 0.937]</title></rect>
+<line class="ci" x1="505.6" x2="505.6" y1="187.8" y2="67.7"/>
+<line class="ci" x1="501.6" x2="509.6" y1="187.8" y2="187.8"/>
+<line class="ci" x1="501.6" x2="509.6" y1="67.7" y2="67.7"/>
+<rect class="bar2" x="527.4" y="191.5" width="39.7" height="108.5"><title>bug fixed recall: 0.438 [0.231, 0.668]</title></rect>
+<line class="ci" x1="547.2" x2="547.2" y1="242.7" y2="134.3"/>
+<line class="ci" x1="543.2" x2="551.2" y1="242.7" y2="242.7"/>
+<line class="ci" x1="543.2" x2="551.2" y1="134.3" y2="134.3"/>
+<text x="526.4" y="318" text-anchor="middle">bug fixed</text>
+<text class="muted" x="526.4" y="333" text-anchor="middle">16 gold claims</text>
+<rect class="bar" x="620.1" y="108.1" width="39.7" height="191.9"><title>feature implemented precision: 0.774 [0.689, 0.841]</title></rect>
+<line class="ci" x1="640.0" x2="640.0" y1="129.0" y2="91.5"/>
+<line class="ci" x1="636.0" x2="644.0" y1="129.0" y2="129.0"/>
+<line class="ci" x1="636.0" x2="644.0" y1="91.5" y2="91.5"/>
+<rect class="bar2" x="661.8" y="177.4" width="39.7" height="122.6"><title>feature implemented recall: 0.494 [0.422, 0.567]</title></rect>
+<line class="ci" x1="681.6" x2="681.6" y1="195.3" y2="159.4"/>
+<line class="ci" x1="677.6" x2="685.6" y1="195.3" y2="195.3"/>
+<line class="ci" x1="677.6" x2="685.6" y1="159.4" y2="159.4"/>
+<text x="660.8" y="318" text-anchor="middle">feature implemented</text>
+<text class="muted" x="660.8" y="333" text-anchor="middle">180 gold claims</text>
+</svg>

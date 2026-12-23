@@ -65,8 +65,14 @@ def load_artifact(path: Path) -> Any:
     return json.loads(text)
 
 
+class NotDerivableError(Exception):
+    """Raised by a derivation whose source artifact exists but does not hold its number
+    (a stub artifact in a synthetic test repository); the number is left out."""
+
+
 def build_registry(root: Path, registry: Registry) -> dict[str, dict[str, str]]:
-    """Run every derivation whose source artifact exists under ``root``."""
+    """Run every derivation whose source artifact exists under ``root``; a derivation that
+    raises :class:`NotDerivableError` is left out."""
     out: dict[str, dict[str, str]] = {}
     cache: dict[str, tuple[Any, str]] = {}
     for item in registry:
@@ -79,8 +85,12 @@ def build_registry(root: Path, registry: Registry) -> dict[str, dict[str, str]]:
                 hashlib.sha256(path.read_bytes()).hexdigest(),
             )
         data, digest = cache[item.source]
+        try:
+            value = item.fn(data)
+        except NotDerivableError:
+            continue
         out[item.key] = {
-            "value": item.fn(data),
+            "value": value,
             "source": item.source,
             "source_sha256": digest,
             "derivation": item.name,

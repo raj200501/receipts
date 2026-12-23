@@ -108,3 +108,54 @@ def test_project_spec_builds_on_an_empty_tree(tmp_path: Path) -> None:
     assert manifest["numbers"] == len(
         json.loads((tmp_path / report_build.NUMBERS).read_text())["numbers"]
     )
+
+
+def test_grouped_bar_chart_draws_groups_legend_and_reference_lines() -> None:
+    with pytest.raises(ValueError):
+        svg.grouped_bar_chart([], title="t", y_label="y", legend=("a", "b"))
+    with pytest.raises(ValueError):
+        svg.grouped_bar_chart([("g", [])], title="t", y_label="y", legend=("a", "b"))
+    bars = [svg.Bar("p", 0.9, 0.8, 0.95, 0), svg.Bar("r", 0.5, 0.4, 0.6, 1)]
+    out = svg.grouped_bar_chart(
+        [("tests pass\n41 gold claims", bars), ("<b>", bars)],
+        title="A & B",
+        y_label="share",
+        legend=("precision", "recall"),
+        refs=((0.95, 0, "bar 0.95"), (0.9, 1, "bar 0.90")),
+    )
+    assert out.count('class="ref"') == 2 and "stroke-dasharray" in out
+    assert out.count("<rect") == 4 + 2  # four bars and two legend swatches
+    assert "41 gold claims" in out and "&lt;b&gt;" in out and "A &amp; B" in out
+
+
+def test_e0_numbers_and_figure_come_from_the_banked_evaluation() -> None:
+    from receipts.report.spec import SPEC
+
+    root = Path(__file__).resolve().parents[2]
+    numbers = registry.build_registry(root, SPEC.numbers)
+    data = json.loads((root / "artifacts/e0/seeded_eval.json").read_text())
+    for claim_type in data["top5"]:
+        entry = data["per_type"][claim_type]
+        assert numbers[f"e0.heldout.{claim_type}.gold"]["value"] == str(entry["gold"])
+        assert numbers[f"e0.heldout.{claim_type}.precision"]["value"] == registry.fmt_rate(
+            float(entry["precision"])
+        )
+    passing = sum(1 for t in data["top5"] if data["passes"][t])
+    assert numbers["e0.heldout.types_passing"]["value"] == str(passing)
+    figure = SPEC.figures["docs/figures/e0_heldout.svg"](root)
+    assert figure is not None and figure.count('class="ref"') == 2
+
+
+def test_a_derivation_can_decline_a_stub_artifact(tmp_path: Path) -> None:
+    (tmp_path / "a.json").write_text('{"x": 1}')
+    reg = registry.Registry()
+
+    @reg.add("kept", "a.json")
+    def _kept(data: Any) -> str:
+        return str(data["x"])
+
+    @reg.add("declined", "a.json")
+    def _declined(data: Any) -> str:
+        raise registry.NotDerivableError("stub")
+
+    assert set(registry.build_registry(tmp_path, reg)) == {"kept"}

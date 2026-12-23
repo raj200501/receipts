@@ -378,6 +378,22 @@ def unbound_numbers(doc: str, text: str, allow_phrases: Sequence[str]) -> list[P
     return problems
 
 
+# A line that opens with a comment starts an HTML block in CommonMark, even inside a
+# paragraph, so a marker there breaks the paragraph and the Markdown on its line.
+MARKER_AT_LINE_START = re.compile(r"^[ \t]*<!--/?n[:-]", re.MULTILINE)
+
+
+def markers_at_line_start(doc: str, text: str) -> list[Problem]:
+    """A problem for each line outside fenced code that starts with a number marker."""
+    code = blank(text, FENCE)
+    return [
+        Problem(
+            doc, line_of(text, m.start()), "a line starts with a number marker; move it after text"
+        )
+        for m in MARKER_AT_LINE_START.finditer(code)
+    ]
+
+
 def check_document(root: Path, doc: str) -> tuple[list[Problem], str]:
     """Check one document; returns problems and a one-line note."""
     path = root / doc
@@ -390,6 +406,7 @@ def check_document(root: Path, doc: str) -> tuple[list[Problem], str]:
     registry = load_registry(root)
     problems = check_markers(doc, text, registry, root)
     problems += unbound_numbers(doc, text, load_allow_phrases(root))
+    problems += markers_at_line_start(doc, text)
     return problems, f"{len(markers(text))} bound number(s)"
 
 
