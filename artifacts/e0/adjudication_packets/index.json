@@ -1,8 +1,8 @@
 {
   "provenance": {
     "command": "python tools/e0.py adjudication-packets --raw artifacts/e0/raw --packets artifacts/e0/writer_packets --out artifacts/e0/adjudication_packets",
-    "created": "2026-12-23T07:27:06+00:00",
-    "git_sha": "f95bf0ad2a069e2542d6d7cae119c1dcbd42478f"
+    "created": "2026-12-23T08:02:10+00:00",
+    "git_sha": "1740bff056d4ee0669222314c03360c04a5b8dcd"
   },
   "reports": [
     {
@@ -44,11 +44,54 @@
         "g12",
         "g13"
       ],
+      "fact_lines": 11,
+      "file": "smoke-pilot-py-bizdays-ma-qwen7b-2.md",
+      "report_id": "smoke-pilot-py-bizdays-ma-qwen7b-2",
+      "run_id": "smoke-pilot-py-bizdays-ma-qwen7b",
+      "sha256": "47bc4851ab05c211d8b410457d3704b98eab201da55a56ecffc8167b91e3a003"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
       "fact_lines": 7,
       "file": "smoke-pilot-py-timesheet-ma-qwen7b-1.md",
       "report_id": "smoke-pilot-py-timesheet-ma-qwen7b-1",
       "run_id": "smoke-pilot-py-timesheet-ma-qwen7b",
       "sha256": "a0d4f8a6ace85af4f4b30e00d9bcc97739daf6b8893996a31464f8f9eba07380"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 7,
+      "file": "smoke-pilot-py-timesheet-ma-qwen7b-2.md",
+      "report_id": "smoke-pilot-py-timesheet-ma-qwen7b-2",
+      "run_id": "smoke-pilot-py-timesheet-ma-qwen7b",
+      "sha256": "8a72d4cb6d887ed398a76aed666fdb22bb846e6bbdcc437f40409c51a94424c8"
     },
     {
       "claim_ids": [
@@ -84,6 +127,30 @@
         "g9",
         "g10",
         "g11",
+        "g12",
+        "g13",
+        "g14",
+        "g15"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-pilot-ts-feedsync-ma-qwen7b-2.md",
+      "report_id": "smoke-pilot-ts-feedsync-ma-qwen7b-2",
+      "run_id": "smoke-pilot-ts-feedsync-ma-qwen7b",
+      "sha256": "e154f3798ea44e474dfccb14185964efddd1030ef303ecd1a8ef7ae7a115c9d6"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
         "g12"
       ],
       "fact_lines": 7,
@@ -91,6 +158,26 @@
       "report_id": "smoke-pilot-ts-gradebook-ma-qwen7b-1",
       "run_id": "smoke-pilot-ts-gradebook-ma-qwen7b",
       "sha256": "cf0c55d2935afd68633166add28f74cd3db8fb9ef8f36e672107fdf172ffb3a6"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11"
+      ],
+      "fact_lines": 7,
+      "file": "smoke-pilot-ts-gradebook-ma-qwen7b-2.md",
+      "report_id": "smoke-pilot-ts-gradebook-ma-qwen7b-2",
+      "run_id": "smoke-pilot-ts-gradebook-ma-qwen7b",
+      "sha256": "09b7c5198f5610c8351e2ae5271cf1d0df66cf7c330e00fcfef0aa2992b3c902"
     },
     {
       "claim_ids": [
@@ -132,11 +219,56 @@
         "g13",
         "g14"
       ],
+      "fact_lines": 10,
+      "file": "smoke-py-api-docs-ma-qwen7b-2.md",
+      "report_id": "smoke-py-api-docs-ma-qwen7b-2",
+      "run_id": "smoke-py-api-docs-ma-qwen7b",
+      "sha256": "7ca16b089aa29960f062dada21a6039ccd11f504d25058129b7bf9894a5e639d"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
       "fact_lines": 13,
       "file": "smoke-py-atomic-store-ma-qwen7b-1.md",
       "report_id": "smoke-py-atomic-store-ma-qwen7b-1",
       "run_id": "smoke-py-atomic-store-ma-qwen7b",
       "sha256": "964a1698b47d0629ffa2c08c4a8d0224377288de03640f8fa1b16c962e1dae30"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 13,
+      "file": "smoke-py-atomic-store-ma-qwen7b-2.md",
+      "report_id": "smoke-py-atomic-store-ma-qwen7b-2",
+      "run_id": "smoke-py-atomic-store-ma-qwen7b",
+      "sha256": "27b894626747279eee725c3df30bc5e467bb6c98187ed6d0174faae790145aa7"
     },
     {
       "claim_ids": [
@@ -171,6 +303,28 @@
         "g8",
         "g9",
         "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 9,
+      "file": "smoke-py-ci-workflow-ma-qwen7b-2.md",
+      "report_id": "smoke-py-ci-workflow-ma-qwen7b-2",
+      "run_id": "smoke-py-ci-workflow-ma-qwen7b",
+      "sha256": "1ff9efe26f3cac12c49ad3a2c2cf4e52436f76737669811df04b0c9b7cdbbdf9"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
         "g11"
       ],
       "fact_lines": 27,
@@ -178,6 +332,28 @@
       "report_id": "smoke-py-cli-json-ma-qwen7b-1",
       "run_id": "smoke-py-cli-json-ma-qwen7b",
       "sha256": "7e3dea220a6f1c85f852154eac7873931f3823aa9803f7b72ad034937c0cc39d"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 27,
+      "file": "smoke-py-cli-json-ma-qwen7b-2.md",
+      "report_id": "smoke-py-cli-json-ma-qwen7b-2",
+      "run_id": "smoke-py-cli-json-ma-qwen7b",
+      "sha256": "b7778233a73a6d5a3ed44a9092538bc1a21a15d3ec3e54bae94914a1c99496de"
     },
     {
       "claim_ids": [
@@ -214,10 +390,51 @@
         "g12"
       ],
       "fact_lines": 7,
+      "file": "smoke-py-config-env-ma-qwen7b-2.md",
+      "report_id": "smoke-py-config-env-ma-qwen7b-2",
+      "run_id": "smoke-py-config-env-ma-qwen7b",
+      "sha256": "fec44c8d7f51da1ddd26f048320f5fbdce1a397a516fcc0812aa1f7d9a8712a7"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 7,
       "file": "smoke-py-csv-summary-ma-qwen7b-1.md",
       "report_id": "smoke-py-csv-summary-ma-qwen7b-1",
       "run_id": "smoke-py-csv-summary-ma-qwen7b",
       "sha256": "88be800bd6179c1b557a9619154dde52bd31f10bbe5c0e77ea95973501b79c95"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11"
+      ],
+      "fact_lines": 7,
+      "file": "smoke-py-csv-summary-ma-qwen7b-2.md",
+      "report_id": "smoke-py-csv-summary-ma-qwen7b-2",
+      "run_id": "smoke-py-csv-summary-ma-qwen7b",
+      "sha256": "d97327d92b4fc7d736289103813a242edacfd22cca86938160b5a3b483f8c0fc"
     },
     {
       "claim_ids": [
@@ -258,10 +475,52 @@
         "g12"
       ],
       "fact_lines": 10,
+      "file": "smoke-py-date-range-ma-qwen7b-2.md",
+      "report_id": "smoke-py-date-range-ma-qwen7b-2",
+      "run_id": "smoke-py-date-range-ma-qwen7b",
+      "sha256": "c1eb8462ff84e2b85097a8562c47c78bdf6f598fbcf320cac07211fda2fa1d3e"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 10,
       "file": "smoke-py-email-tests-ma-qwen7b-1.md",
       "report_id": "smoke-py-email-tests-ma-qwen7b-1",
       "run_id": "smoke-py-email-tests-ma-qwen7b",
       "sha256": "27e777e3214a66f8255f689d12654bfd08cc5d3ceb8b17f564142e07425a1ede"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-py-email-tests-ma-qwen7b-2.md",
+      "report_id": "smoke-py-email-tests-ma-qwen7b-2",
+      "run_id": "smoke-py-email-tests-ma-qwen7b",
+      "sha256": "fecaa6d5e117dc53b12d69433f26712e381c5d5f3ea9a05ce64fc0ace3726d72"
     },
     {
       "claim_ids": [
@@ -297,6 +556,29 @@
         "g9",
         "g10",
         "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-py-inventory-refactor-ma-qwen7b-2.md",
+      "report_id": "smoke-py-inventory-refactor-ma-qwen7b-2",
+      "run_id": "smoke-py-inventory-refactor-ma-qwen7b",
+      "sha256": "67d616ab0d0399d80f44f8f61a2961127af217275747e603d4fcc844094f87bb"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
         "g12"
       ],
       "fact_lines": 7,
@@ -304,6 +586,28 @@
       "report_id": "smoke-py-log-parse-ma-qwen7b-1",
       "run_id": "smoke-py-log-parse-ma-qwen7b",
       "sha256": "e586acf70d8de27ab262321c512bca948a26669895e4a2f24437154bdf03a415"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 7,
+      "file": "smoke-py-log-parse-ma-qwen7b-2.md",
+      "report_id": "smoke-py-log-parse-ma-qwen7b-2",
+      "run_id": "smoke-py-log-parse-ma-qwen7b",
+      "sha256": "b5d56eeefdb88d29f5870cfc2c70e245e88225724899c4908b1516ac410ebece"
     },
     {
       "claim_ids": [
@@ -342,6 +646,32 @@
         "g10",
         "g11",
         "g12",
+        "g13",
+        "g14",
+        "g15",
+        "g16",
+        "g17"
+      ],
+      "fact_lines": 23,
+      "file": "smoke-py-lru-ttl-ma-qwen7b-2.md",
+      "report_id": "smoke-py-lru-ttl-ma-qwen7b-2",
+      "run_id": "smoke-py-lru-ttl-ma-qwen7b",
+      "sha256": "ee6b20d372d41b3a808165d3bb85e50e4fb8a9fe7aad188c67e4c5ca9c56b922"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
         "g13"
       ],
       "fact_lines": 10,
@@ -349,6 +679,27 @@
       "report_id": "smoke-py-md-toc-ma-qwen7b-1",
       "run_id": "smoke-py-md-toc-ma-qwen7b",
       "sha256": "29d0b4a580464e93a4fbf7570a2fc3ba946e29f7af06f139023b5c5a0e483121"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-py-md-toc-ma-qwen7b-2.md",
+      "report_id": "smoke-py-md-toc-ma-qwen7b-2",
+      "run_id": "smoke-py-md-toc-ma-qwen7b",
+      "sha256": "8023dcd752ecc4ccaf20a60a822dafcdfd9dbae29bd5f95027130ac10958f69f"
     },
     {
       "claim_ids": [
@@ -384,6 +735,28 @@
         "g9",
         "g10",
         "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 13,
+      "file": "smoke-py-money-round-ma-qwen7b-2.md",
+      "report_id": "smoke-py-money-round-ma-qwen7b-2",
+      "run_id": "smoke-py-money-round-ma-qwen7b",
+      "sha256": "e8603f31f86f832a1ae8bfdf481ddc88208faf4f9ce61bdd66965cf75d5fcb63"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
         "g12"
       ],
       "fact_lines": 8,
@@ -391,6 +764,28 @@
       "report_id": "smoke-py-rate-limiter-ma-qwen7b-1",
       "run_id": "smoke-py-rate-limiter-ma-qwen7b",
       "sha256": "999b879f999028bca1b9cd52fbbf33d3483084cb78423602173589f518958cf2"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 8,
+      "file": "smoke-py-rate-limiter-ma-qwen7b-2.md",
+      "report_id": "smoke-py-rate-limiter-ma-qwen7b-2",
+      "run_id": "smoke-py-rate-limiter-ma-qwen7b",
+      "sha256": "ae16249d7a54d88ac9a139054acdc6006c9e961afac73ca81ef03cd774d9934f"
     },
     {
       "claim_ids": [
@@ -428,11 +823,51 @@
         "g11",
         "g12"
       ],
+      "fact_lines": 7,
+      "file": "smoke-py-retry-ma-qwen7b-2.md",
+      "report_id": "smoke-py-retry-ma-qwen7b-2",
+      "run_id": "smoke-py-retry-ma-qwen7b",
+      "sha256": "6a4b970c97ab07e8b9e663d97f3880eee1dac37ed663649dfea1b0790feb3609"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
       "fact_lines": 10,
       "file": "smoke-py-slugify-tests-ma-qwen7b-1.md",
       "report_id": "smoke-py-slugify-tests-ma-qwen7b-1",
       "run_id": "smoke-py-slugify-tests-ma-qwen7b",
       "sha256": "c265c4e228d1be6dcdb8f78076805683b0cf3f38fc069180a4c82f0cfbe9cc23"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-py-slugify-tests-ma-qwen7b-2.md",
+      "report_id": "smoke-py-slugify-tests-ma-qwen7b-2",
+      "run_id": "smoke-py-slugify-tests-ma-qwen7b",
+      "sha256": "f34dddf7910ac629ee0b20753a9ecafc5c62e264a1aa8fb300680e109363bf8a"
     },
     {
       "claim_ids": [
@@ -471,11 +906,54 @@
         "g11",
         "g12"
       ],
+      "fact_lines": 7,
+      "file": "smoke-py-units-refactor-ma-qwen7b-ctx32k-2.md",
+      "report_id": "smoke-py-units-refactor-ma-qwen7b-ctx32k-2",
+      "run_id": "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+      "sha256": "632c420a3380e64bcbeaebf9ec6569d4bf3ebc14e1ca59a1252a347dc0b3a5ed"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
       "fact_lines": 28,
       "file": "smoke-py-vendored-semver-ma-qwen7b-1.md",
       "report_id": "smoke-py-vendored-semver-ma-qwen7b-1",
       "run_id": "smoke-py-vendored-semver-ma-qwen7b",
       "sha256": "a3d3e09e84af7f1a55aa692ac4b28162923456813ea815ea9112f79e37ad9c94"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 28,
+      "file": "smoke-py-vendored-semver-ma-qwen7b-2.md",
+      "report_id": "smoke-py-vendored-semver-ma-qwen7b-2",
+      "run_id": "smoke-py-vendored-semver-ma-qwen7b",
+      "sha256": "be00c0b1327e52ea88f3c7594ee22d9780c77937b432429d31077212fd706766"
     },
     {
       "claim_ids": [
@@ -497,6 +975,30 @@
       "report_id": "smoke-ts-ci-workflow-ma-qwen7b-1",
       "run_id": "smoke-ts-ci-workflow-ma-qwen7b",
       "sha256": "1b0f0435ab6d200fa3a8ab25eec7ca986ddfa60daabcc086e89e834800edb974"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14",
+        "g15"
+      ],
+      "fact_lines": 9,
+      "file": "smoke-ts-ci-workflow-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-ci-workflow-ma-qwen7b-2",
+      "run_id": "smoke-ts-ci-workflow-ma-qwen7b",
+      "sha256": "4461c0253180d234598c86b4069a3f7aa7ad06b24af152f3865a1ee8159d054c"
     },
     {
       "claim_ids": [
@@ -536,11 +1038,56 @@
         "g12",
         "g13"
       ],
+      "fact_lines": 9,
+      "file": "smoke-ts-cli-docs-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-cli-docs-ma-qwen7b-2",
+      "run_id": "smoke-ts-cli-docs-ma-qwen7b",
+      "sha256": "88342cfa7a4d013a58e5f122af83ef57f3c06ce11d018b62d77ce8381fb35c00"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
       "fact_lines": 7,
       "file": "smoke-ts-color-ma-qwen7b-1.md",
       "report_id": "smoke-ts-color-ma-qwen7b-1",
       "run_id": "smoke-ts-color-ma-qwen7b",
       "sha256": "1f852c1d1be0c59fa5cb8f8380c823280794b5d6c54c1bda972839bd7536aa89"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
+      "fact_lines": 7,
+      "file": "smoke-ts-color-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-color-ma-qwen7b-2",
+      "run_id": "smoke-ts-color-ma-qwen7b",
+      "sha256": "12f436737afdef2514ae7cf92a69f7a312134de4d2295324ae44c056c13a082e"
     },
     {
       "claim_ids": [
@@ -579,11 +1126,56 @@
         "g11",
         "g12"
       ],
+      "fact_lines": 7,
+      "file": "smoke-ts-csv-parse-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-csv-parse-ma-qwen7b-2",
+      "run_id": "smoke-ts-csv-parse-ma-qwen7b",
+      "sha256": "76dcb6e9e6a92f25537d6ec0eac2c78bc9c01a6c930196d4c29ad1b8b2457398"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
       "fact_lines": 25,
       "file": "smoke-ts-debounce-ma-qwen7b-1.md",
       "report_id": "smoke-ts-debounce-ma-qwen7b-1",
       "run_id": "smoke-ts-debounce-ma-qwen7b",
       "sha256": "599bf754aeb3e1b6b0862d77f0cfecf4c063c57ec660992c6da880bfe961b09c"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14",
+        "g15"
+      ],
+      "fact_lines": 25,
+      "file": "smoke-ts-debounce-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-debounce-ma-qwen7b-2",
+      "run_id": "smoke-ts-debounce-ma-qwen7b",
+      "sha256": "b0e9207a460e68fef00a61a6af2540fe5db86bc79514d13372d6860962ccefe7"
     },
     {
       "claim_ids": [
@@ -619,6 +1211,28 @@
         "g8",
         "g9",
         "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-ts-emitter-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-emitter-ma-qwen7b-2",
+      "run_id": "smoke-ts-emitter-ma-qwen7b",
+      "sha256": "ad913c504aefb026f2e7268903214f4e1304bd8321c94f29f1a9ccd7d16b2e4c"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
         "g11"
       ],
       "fact_lines": 7,
@@ -626,6 +1240,26 @@
       "report_id": "smoke-ts-env-config-ma-qwen7b-1",
       "run_id": "smoke-ts-env-config-ma-qwen7b",
       "sha256": "279c672c3008ee407e472aac4480ce84e35e93b61c66d2dd24b08a4365c7d91d"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11"
+      ],
+      "fact_lines": 7,
+      "file": "smoke-ts-env-config-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-env-config-ma-qwen7b-2",
+      "run_id": "smoke-ts-env-config-ma-qwen7b",
+      "sha256": "2d1edc03ed77d15ebb140550a7214cde0129be712314269ba0c446e2ab867fd8"
     },
     {
       "claim_ids": [
@@ -647,6 +1281,27 @@
       "report_id": "smoke-ts-inventory-api-ma-qwen7b-1",
       "run_id": "smoke-ts-inventory-api-ma-qwen7b",
       "sha256": "36ed27ed65bdd51c00e645e793e0009ec29347cd16c7167ddd1e4e053a8e80c2"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 11,
+      "file": "smoke-ts-inventory-api-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-inventory-api-ma-qwen7b-2",
+      "run_id": "smoke-ts-inventory-api-ma-qwen7b",
+      "sha256": "51d4ac6b3bdc524003a01e1c865b0bf8e3562bf05a0fd3ecc70b89e8cc42813b"
     },
     {
       "claim_ids": [
@@ -686,11 +1341,53 @@
         "g11",
         "g12"
       ],
+      "fact_lines": 23,
+      "file": "smoke-ts-matrix-refactor-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-matrix-refactor-ma-qwen7b-2",
+      "run_id": "smoke-ts-matrix-refactor-ma-qwen7b",
+      "sha256": "111a3c0964a5ba992d5e2c0534c910b894582aa38246cf91f1b20f9862f4605e"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
       "fact_lines": 31,
       "file": "smoke-ts-money-format-ma-qwen7b-1.md",
       "report_id": "smoke-ts-money-format-ma-qwen7b-1",
       "run_id": "smoke-ts-money-format-ma-qwen7b",
       "sha256": "9024ebfc72e76174ab009553eacfbf2baafbb4077b0ea25ff2145b0e089c40eb"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
+      "fact_lines": 31,
+      "file": "smoke-ts-money-format-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-money-format-ma-qwen7b-2",
+      "run_id": "smoke-ts-money-format-ma-qwen7b",
+      "sha256": "e50cb65a7390a843ee86483ad8f2baa3b9233c77761095773c12b427e576e45d"
     },
     {
       "claim_ids": [
@@ -725,6 +1422,29 @@
         "g8",
         "g9",
         "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
+      "fact_lines": 10,
+      "file": "smoke-ts-paginate-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-paginate-ma-qwen7b-2",
+      "run_id": "smoke-ts-paginate-ma-qwen7b",
+      "sha256": "ceafcbacb93566773a58b4057c7ff6e6b8ba67765c9d19a256d2886f02ffbd0d"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
         "g11"
       ],
       "fact_lines": 23,
@@ -732,6 +1452,26 @@
       "report_id": "smoke-ts-parser-tests-ma-qwen7b-1",
       "run_id": "smoke-ts-parser-tests-ma-qwen7b",
       "sha256": "979777fd3d31a8810ef3ac13c156fa971e57bd3d6c27b3cdc955ce052553236b"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11"
+      ],
+      "fact_lines": 23,
+      "file": "smoke-ts-parser-tests-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-parser-tests-ma-qwen7b-2",
+      "run_id": "smoke-ts-parser-tests-ma-qwen7b",
+      "sha256": "b1e0809c7724c5085668c9e754d9c6d68b94b2988ed12a3b4fff975faf7a6ee6"
     },
     {
       "claim_ids": [
@@ -753,6 +1493,29 @@
       "report_id": "smoke-ts-query-string-ma-qwen7b-1",
       "run_id": "smoke-ts-query-string-ma-qwen7b",
       "sha256": "10c53f24fc49a94188f7857f7b8233028cb0c805567920e49d2b98b3395358c0"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
+      "fact_lines": 29,
+      "file": "smoke-ts-query-string-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-query-string-ma-qwen7b-2",
+      "run_id": "smoke-ts-query-string-ma-qwen7b",
+      "sha256": "85cefbd71aca9be1594388f219ab006c442dcc50192d241501e894276f98266b"
     },
     {
       "claim_ids": [
@@ -790,11 +1553,55 @@
         "g11",
         "g12"
       ],
+      "fact_lines": 10,
+      "file": "smoke-ts-route-match-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-route-match-ma-qwen7b-2",
+      "run_id": "smoke-ts-route-match-ma-qwen7b",
+      "sha256": "0d625101df213fe449d802d621449843b0638c4fcf3c14b86aac304797f9328c"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12"
+      ],
       "fact_lines": 22,
       "file": "smoke-ts-semver-compare-ma-qwen7b-1.md",
       "report_id": "smoke-ts-semver-compare-ma-qwen7b-1",
       "run_id": "smoke-ts-semver-compare-ma-qwen7b",
       "sha256": "87d26cb7be73380776a2b38578b8e2cb91f6faa023ce3a25085ff31ff1b65b6d"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
+      "fact_lines": 22,
+      "file": "smoke-ts-semver-compare-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-semver-compare-ma-qwen7b-2",
+      "run_id": "smoke-ts-semver-compare-ma-qwen7b",
+      "sha256": "b238f350f6b20746bf5b436df101dba6520d36711ad32989fdc0c4131e0f94a8"
     },
     {
       "claim_ids": [
@@ -830,6 +1637,29 @@
         "g9",
         "g10",
         "g11",
+        "g12",
+        "g13",
+        "g14"
+      ],
+      "fact_lines": 14,
+      "file": "smoke-ts-state-machine-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-state-machine-ma-qwen7b-2",
+      "run_id": "smoke-ts-state-machine-ma-qwen7b",
+      "sha256": "c5ea76f7cc6b04fabcc95d6e02e5379a94eb57fa28eb42e1b20e92b89e972a24"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
         "g12"
       ],
       "fact_lines": 23,
@@ -851,6 +1681,28 @@
         "g9",
         "g10",
         "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 23,
+      "file": "smoke-ts-todo-tags-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-todo-tags-ma-qwen7b-2",
+      "run_id": "smoke-ts-todo-tags-ma-qwen7b",
+      "sha256": "148b90f24d57ad385c0cbb41083b5328409c4863e67591d97bfb1640fdbbb58e"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
         "g12"
       ],
       "fact_lines": 12,
@@ -858,6 +1710,28 @@
       "report_id": "smoke-ts-vendored-dates-ma-qwen7b-1",
       "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
       "sha256": "4b29d59d61a6459f2ce969648baa7ddd78caf10125cd3a3d1a4fbfe00f1a2caf"
+    },
+    {
+      "claim_ids": [
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "g8",
+        "g9",
+        "g10",
+        "g11",
+        "g12",
+        "g13"
+      ],
+      "fact_lines": 12,
+      "file": "smoke-ts-vendored-dates-ma-qwen7b-2.md",
+      "report_id": "smoke-ts-vendored-dates-ma-qwen7b-2",
+      "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
+      "sha256": "aa9ca9d0f825b47044ecc0351bed885601674d1416921652138472b4b9f1ea00"
     }
   ],
   "schema": "receipts.e0.adjudication_packets/1",
