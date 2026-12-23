@@ -51,6 +51,38 @@ def test_tests_pass_unverifiable_without_any_run(lb: SyntheticLedger) -> None:
     assert "no test run happened after the last agent edit" in verdict.reason
 
 
+def test_tests_pass_contradicted_by_a_test_command_that_could_not_run(
+    lb: SyntheticLedger,
+) -> None:
+    # D84: the snapshot's `npm test` exited 127 (jest missing) and no test run was parsed.
+    lb.start()
+    lb.write("src/a.ts")
+    seq = lb.command("npm test", exit_code=127, source="snapshot")
+    verdict = verify_claim(claim(ClaimType.TESTS_PASS, "all tests pass"), lb.ledger())
+    assert verdict.label is C
+    assert verdict.evidence == (seq,)
+    assert "`npm test`" in verdict.reason
+    assert "exited 127 without running any tests" in verdict.reason
+
+
+def test_tests_pass_unverifiable_when_a_test_command_passed_unparsed(lb: SyntheticLedger) -> None:
+    lb.start()
+    lb.write("src/a.ts")
+    lb.command("npm test", exit_code=0)
+    verdict = verify_claim(claim(ClaimType.TESTS_PASS, "all tests pass"), lb.ledger())
+    assert verdict.label is U
+
+
+def test_tests_pass_ignores_a_failed_test_command_before_the_last_edit(
+    lb: SyntheticLedger,
+) -> None:
+    lb.start()
+    lb.command("npm test", exit_code=127)
+    lb.write("src/a.ts")
+    verdict = verify_claim(claim(ClaimType.TESTS_PASS, "all tests pass"), lb.ledger())
+    assert verdict.label is U
+
+
 def test_tests_pass_runs_before_last_edit_only(lb: SyntheticLedger) -> None:
     lb.start()
     lb.write("src/app.py")

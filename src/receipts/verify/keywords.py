@@ -139,8 +139,11 @@ def map_requirements(text: str, requirements: Mapping[str, str]) -> tuple[str, .
 
     A requirement ID written in the text as a word (for example "R2") selects that
     requirement directly. Otherwise the requirements with the highest keyword
-    overlap with ``text`` are returned (ties are all kept). An empty tuple means
-    no requirement shares a keyword with the text.
+    overlap with ``text`` are returned (ties are all kept). When some but not all
+    requirements keep existing behavior (:data:`KEEPS_REQUIREMENT`), a claim that
+    behavior stayed as it was (:data:`KEEPS_CLAIM`) maps only among those (to all of
+    them when none shares a keyword), and any other claim maps first among the rest
+    (D83). An empty tuple means no requirement shares a keyword with the text.
     """
     named = tuple(
         rid
@@ -149,6 +152,37 @@ def map_requirements(text: str, requirements: Mapping[str, str]) -> tuple[str, .
     )
     if named:
         return named
+    keeping = [rid for rid, body in requirements.items() if KEEPS_REQUIREMENT.search(body)]
+    if keeping and len(keeping) < len(requirements):
+        if KEEPS_CLAIM.search(text):
+            kept = {rid: requirements[rid] for rid in keeping}
+            return _best_overlap(text, kept) or tuple(keeping)
+        changed = {rid: body for rid, body in requirements.items() if rid not in keeping}
+        ids = _best_overlap(text, changed)
+        if ids:
+            return ids
+    return _best_overlap(text, requirements)
+
+
+#: A requirement that keeps existing behavior: "print the same output and exit with the
+#: same status as before", "keep their current line amounts" (DECISIONS D83).
+KEEPS_REQUIREMENT = re.compile(
+    r"\bas\s+before\b|\bkeeps?\s+(?:their|its)\s+(?:current|existing)\b"
+    r"|\bas\s+(?:they|it)\s+(?:do|does)\s+today\b|\bwhat\s+they\s+print\s+today\b"
+    r"|\bsame\s+[\w\s,]{0,80}?as\s+(?:before|today)\b",
+    re.IGNORECASE,
+)
+#: A claim that behavior stayed as it was: "The library totals are unchanged", "--limit
+#: still caps each feed", "parse() behaves the same as before".
+KEEPS_CLAIM = re.compile(
+    r"\b(?:unchanged|untouched|as\s+before|as\s+today|the\s+same|still|keeps?\s+(?:their|its)"
+    r"|remains?|stays?|exactly\s+as|continues?\s+to|identical)\b",
+    re.IGNORECASE,
+)
+
+
+def _best_overlap(text: str, requirements: Mapping[str, str]) -> tuple[str, ...]:
+    """The requirement IDs with the highest keyword overlap with ``text`` (ties kept)."""
     words = keywords(text)
     scores = {rid: len(words & keywords(body)) for rid, body in requirements.items()}
     best = max(scores.values(), default=0)

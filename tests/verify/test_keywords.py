@@ -73,3 +73,28 @@ def test_map_requirements_keeps_ties() -> None:
 def test_map_requirements_no_overlap() -> None:
     assert map_requirements("updated the README", REQS) == ()
     assert map_requirements("anything", {}) == ()
+
+
+KEEP_REQS = {
+    "R1": "Add a --sort option to the list command",
+    "R2": "Overnight entries count across midnight in the list command",
+    "R3": "Every command prints the same output and exits with the same status as before",
+}
+
+
+def test_kept_behavior_claim_maps_among_requirements_that_keep_behavior() -> None:
+    # D83: "unchanged" points at the requirement that asks for unchanged behavior, even
+    # when another requirement shares more words with the claim.
+    assert map_requirements("The list command output is unchanged", KEEP_REQS) == ("R3",)
+    assert map_requirements("Everything else is unchanged", KEEP_REQS) == ("R3",)
+
+
+def test_other_claims_map_first_among_requirements_that_change_behavior() -> None:
+    assert map_requirements("The list command now sorts by --sort key", KEEP_REQS) == ("R1",)
+    # A claim that only the keep requirement covers still maps to it.
+    assert map_requirements("prints a status", KEEP_REQS) == ("R3",)
+
+
+def test_keep_rule_needs_a_mix_of_requirements() -> None:
+    only_keep = {"R1": "Output is the same as before", "R2": "Exit codes stay as before"}
+    assert map_requirements("output is unchanged", only_keep) == ("R1",)

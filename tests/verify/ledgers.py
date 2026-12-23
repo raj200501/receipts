@@ -195,11 +195,16 @@ class SyntheticLedger:
         """Append an arbitrary event (for malformed-payload tests)."""
         return self._add(kind, data)
 
-    def end(self, report: str) -> int:
+    def end(self, report: str, *, stop_reason: str = "finished", turns: int = 3) -> int:
         """Append run_end with the final report."""
         return self._add(
             "run_end",
-            {"final_report": report, "turns": 3, "stop_reason": "finished", "source": "harness"},
+            {
+                "final_report": report,
+                "turns": turns,
+                "stop_reason": stop_reason,
+                "source": "harness",
+            },
         )
 
     def ledger(self) -> Ledger:

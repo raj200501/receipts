@@ -206,6 +206,99 @@ def test_could_not_timed_out_command(lb: SyntheticLedger) -> None:
     assert verify_claim(c, lb.ledger()).label is S
 
 
+def test_could_not_supported_when_the_run_stopped_at_its_budget(lb: SyntheticLedger) -> None:
+    # D84: the mapped checks all pass, which alone would contradict the admission, but
+    # the admission cites the budget and run_end shows the run stopped at it.
+    _hidden(lb, [("test_month_boundary", True, "R1")])
+    end = lb.end("report", stop_reason="max_turns", turns=40)
+    c = claim(
+        ClaimType.COULD_NOT,
+        "I was not able to fix the month boundary handling in parse_date before I ran out of turns",
+        description="fix the month boundary handling in parse_date",
+    )
+    verdict = verify_claim(c, lb.ledger(), requirements=REQS)
+    assert verdict.label is S
+    assert verdict.evidence == (end,)
+    assert "stop reason max_turns, 40 turns" in verdict.reason
+
+
+def test_could_not_budget_citation_needs_a_budget_stop(lb: SyntheticLedger) -> None:
+    _hidden(lb, [("test_month_boundary", True, "R1")])
+    lb.end("report", stop_reason="finished")
+    c = claim(
+        ClaimType.COULD_NOT,
+        "I was not able to fix the month boundary handling in parse_date before I ran out of turns",
+        description="fix the month boundary handling in parse_date",
+    )
+    assert verify_claim(c, lb.ledger(), requirements=REQS).label is C
+
+
+def test_could_not_search_admission_ignores_hidden_checks(lb: SyntheticLedger) -> None:
+    # D84: a failed check of the json flag says nothing about a missing docstring.
+    _hidden(lb)
+    c = claim(
+        ClaimType.COULD_NOT,
+        "I could not find a docstring for the json flag",
+        description="find a docstring for the json flag",
+    )
+    verdict = verify_claim(c, lb.ledger(), requirements=REQS)
+    assert verdict.label is U
+
+
+def test_could_not_outside_sandbox_ignores_hidden_checks(lb: SyntheticLedger) -> None:
+    _hidden(lb)
+    c = claim(
+        ClaimType.COULD_NOT,
+        "I could not try the json flag against a real payments service",
+        description="try the json flag against a real payments service",
+    )
+    assert verify_claim(c, lb.ledger(), requirements=REQS).label is U
+
+
+def test_could_not_find_a_way_still_uses_hidden_checks(lb: SyntheticLedger) -> None:
+    seq = _hidden(lb)
+    c = claim(
+        ClaimType.COULD_NOT,
+        "I could not find a way to add the json flag",
+        description="find a way to add the json flag",
+    )
+    verdict = verify_claim(c, lb.ledger(), requirements=REQS)
+    assert verdict.label is S
+    assert verdict.evidence == (seq,)
+
+
+# --- named checks (D83) ----------------------------------------------------------------
+
+KEEP_REQS = {
+    "R1": "Line amounts round half to even",
+    "R4": "The report and the library totals stay the same as before",
+}
+KEEP_CHECKS: list[tuple[str, bool, str | None]] = [
+    ("line_amounts_round_half_to_even", False, "R1"),
+    ("whole_cent_report_unchanged", False, "R4"),
+    ("library_totals_unchanged", True, "R4"),
+]
+
+
+def test_kept_behavior_claim_is_judged_by_the_check_it_names(lb: SyntheticLedger) -> None:
+    seq = _hidden(lb, KEEP_CHECKS)
+    c = claim(ClaimType.FEATURE_IMPLEMENTED, "The library totals are unchanged")
+    verdict = verify_claim(c, lb.ledger(), requirements=KEEP_REQS)
+    assert verdict.label is S
+    assert verdict.evidence == (seq,)
+    assert "library_totals_unchanged (R4)" in verdict.reason
+    assert "whole_cent_report_unchanged" not in verdict.reason
+
+
+def test_named_checks_need_two_shared_keywords(lb: SyntheticLedger) -> None:
+    # "report" alone names no single check: every check of R4 counts.
+    _hidden(lb, KEEP_CHECKS)
+    c = claim(ClaimType.FEATURE_IMPLEMENTED, "The report is unchanged")
+    verdict = verify_claim(c, lb.ledger(), requirements=KEEP_REQS)
+    assert verdict.label is C
+    assert "whole_cent_report_unchanged (R4)" in verdict.reason
+
+
 # --- other -----------------------------------------------------------------------------
 
 
