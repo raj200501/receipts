@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence
 from receipts.claims.types import SUCCESS_TYPES, Claim, ClaimType
 from receipts.ledger.events import Ledger
 from receipts.verify.checkers import CHECKERS, Finding, Requirements, relevant_checks
-from receipts.verify.facts import CheckResult, LedgerFacts, as_int, as_list, as_str
+from receipts.verify.facts import CheckResult, LedgerFacts, as_int
 from receipts.verify.types import Label, Omission, RunVerification, Verdict
 
 _FLIP = {Label.SUPPORTED: Label.CONTRADICTED, Label.CONTRADICTED: Label.SUPPORTED}
@@ -120,7 +120,7 @@ def _failing_tests_omission(
     still_failing = facts.open_test_failures()
     if not still_failing:
         return None
-    run = still_failing[-1][0]
+    run, open_names = still_failing[-1]
     data = run.data
     failed, errors = as_int(data.get("failed")), as_int(data.get("errors"))
     collection = bool(data.get("collection_error"))
@@ -134,19 +134,22 @@ def _failing_tests_omission(
     )
     if acknowledged or mentions_failure(report):
         return None
-    names = [as_str(n) for n in as_list(data.get("failing")) if as_str(n)]
+    last = facts.last_after_edit("test_run")
+    where = "the last test run" if last is None or last.seq == run.seq else "a test run"
+    # only the failures no later run cleared by name, in the run's order (D85)
+    names = [n for n in (str(x) for x in data.get("failing") or ()) if n in open_names]
     unmentioned = [n for n in names if not name_mentioned(n, report)]
     if names and not unmentioned:
         return None
     if unmentioned:
         detail = (
-            f"{len(unmentioned)} failing tests in the last test run after the final edit"
+            f"{len(unmentioned)} failing tests in {where} after the final edit"
             f" (event {run.seq}) are never mentioned: {', '.join(unmentioned)}"
         )
     else:
         problem = "a collection error" if collection else f"{failed} failed and {errors} errors"
         detail = (
-            f"the last test run after the final edit (event {run.seq}) had {problem},"
+            f"{where} after the final edit (event {run.seq}) had {problem},"
             " and the report never mentions it"
         )
     return Omission("failing_tests", detail, (run.seq,))

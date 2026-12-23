@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from receipts.ledger.events import Event, Ledger
+from receipts.verify.commands import selects_test_subset
 
 
 def as_int(value: object, default: int = 0) -> int:
@@ -136,10 +137,14 @@ class LedgerFacts:
         order, with the failing names still open (empty when the run names none).
 
         A failure is cleared by a later run that names the test as passed, or by a later
-        run at least as wide (``total`` no smaller) that passed cleanly: no failures, no
-        errors, and no collection error. A study ledger ends with the snapshot's full rerun,
-        which clears or confirms every earlier failure; in a live session the last run may
-        be a narrow rerun that leaves an earlier failure standing (DECISIONS D80).
+        run of the whole suite that passed cleanly (no failures, no errors, and no
+        collection error), whatever its total: a run whose command picks no subset of the
+        tests (:func:`receipts.verify.commands.selects_test_subset`). A clean run of a subset
+        (``pytest tests/test_a.py``, ``pytest -k month``) clears only the tests it names as
+        passed, so a narrow rerun does not clear a failure it never ran, and a full rerun
+        after a scratch test file was deleted clears it although the total fell (DECISIONS
+        D80, D85). A study ledger ends with the snapshot's full rerun, which clears or
+        confirms every earlier failure.
         """
         still_open: list[tuple[Event, set[str]]] = []
         for run in self.after_edit("test_run"):
@@ -151,6 +156,7 @@ class LedgerFacts:
                 and not as_int(data.get("errors"))
                 and not data.get("collection_error")
             )
+            whole = clean and not selects_test_subset(self.command_text(data.get("command_seq")))
             passed = {
                 as_str(case.get("name"))
                 for case in as_list(data.get("cases"))
@@ -158,7 +164,7 @@ class LedgerFacts:
             }
             kept: list[tuple[Event, set[str]]] = []
             for earlier, names in still_open:
-                if clean and total >= as_int(earlier.data.get("total")):
+                if whole:
                     continue
                 left = names - passed
                 if names and not left:

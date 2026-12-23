@@ -111,10 +111,17 @@ def _description(claim: Claim) -> str:
     return " ".join(part for part in (param_str(claim, "description"), claim.text) if part)
 
 
-def _run_where(facts: LedgerFacts, run: Event, noun: str = "test run") -> str:
+def _run_where(
+    facts: LedgerFacts, run: Event, noun: str = "test run", which: str | None = None
+) -> str:
+    """Where ``run`` is: "the last test run after the last edit (event N, agent pytest)",
+    or "a test run ..." when a later run of its kind exists (``which`` overrides)."""
     tool = as_str(run.data.get("framework") or run.data.get("tool"))
     label = f"{run.source} {tool}".strip()
-    return f"the last {noun} after {facts.edit_phrase()} (event {run.seq}, {label})"
+    if which is None:
+        last = facts.last_after_edit(run.kind)
+        which = "the last" if last is None or last.seq == run.seq else "a"
+    return f"{which} {noun} after {facts.edit_phrase()} (event {run.seq}, {label})"
 
 
 def _run_evidence(facts: LedgerFacts, run: Event) -> tuple[int, ...]:
@@ -260,7 +267,7 @@ def check_test_count(claim: Claim, facts: LedgerFacts, requirements: Requirement
             evidence_of(facts.last_edit), f"no test run happened after {facts.edit_phrase()}"
         )
     actual = {key: as_int(run.data.get(key)) for key in ("passed", "total", "failed", "errors")}
-    where = _run_where(facts, run)
+    where = _run_where(facts, run, which="the widest")
     seen = (
         f"{actual['passed']} passed, {actual['failed']} failed and {actual['errors']} errors"
         f" out of {actual['total']}"
@@ -311,6 +318,28 @@ def _names_test_files(command: str) -> bool:
     )
 
 
+def _holds_tests(path: str) -> bool:
+    """True for a test file that can hold tests: a source file, not ``conftest.py``,
+    ``__init__.py``, or fixture data under a tests directory (D85)."""
+    name = normalize_path(path).rsplit("/", 1)[-1]
+    return name.endswith(_TEST_FILE_SUFFIXES) and name not in ("conftest.py", "__init__.py")
+
+
+def _full_run(facts: LedgerFacts, run: Event) -> bool:
+    """True for a test run that can show the whole suite's size: it was collected without
+    error and its command names no test files to run (D85)."""
+    return not run.data.get("collection_error") and not _names_test_files(
+        facts.command_text(run.data.get("command_seq"))
+    )
+
+
+def _lists_every_case(run: Event) -> bool:
+    """True when a run's case list covers all its tests (``pytest -v``), not only the
+    failures that a quiet run prints in its summary (D85)."""
+    total = as_int(run.data.get("total"))
+    return total > 0 and len(as_list(run.data.get("cases"))) >= total
+
+
 def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requirements) -> Finding:
     """Rule for ``tests_added`` ("added tests for the parser"), as docs/CLAIM_TYPES.md
     defines it: the final diff adds or changes test files and the test count rose.
@@ -319,15 +348,18 @@ def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requiremen
     directory, or named ``test_*.py``, ``*_test.py``, ``*.test.ts`` or ``*.spec.ts``
     (and the js/tsx/jsx forms). No diff: UNVERIFIABLE. CONTRADICTED if the diff touches
     no test file, or only deletes test files. SUPPORTED if the diff adds, modifies, or
-    renames a test file and a later test run has more total tests than the agent's first
-    run, or if it adds a test file and a test run after the file's last write ran tests
-    from it (its cases name the file, as pytest node ids do). CONTRADICTED if it adds a
-    test file whose tests never ran: the widest test run after the file's last write that
-    lists its cases by file and names no test files to run (a full run, not
-    ``pytest tests/test_a.py``) is at least as wide as every earlier run, names no test
-    from the file, and no run shows the count rising (DECISIONS D78: a file the test
-    runner never collects adds no test). Otherwise UNVERIFIABLE. When ``path`` names one
-    of the diff's test files, only that file is judged.
+    renames a test file and the test count rose: a full test run (collected without
+    error, naming no test files to run) after the last write of those files has more
+    tests than the agent's first full run before their first write; or if it adds a test
+    file and a test run after the file's last write ran tests from it (its cases name the
+    file, as pytest node ids do). CONTRADICTED if it adds a test file whose tests never
+    ran and changes no other file that holds tests: the widest full test run after the
+    file's last write that lists every case by file is at least as wide as every
+    earlier run, names no test from the file, and no run shows the count rising
+    (DECISIONS D78: a file the test runner never collects adds no test). Files that hold
+    no tests (``conftest.py``, ``__init__.py``, fixture data) count for the diff but not
+    for that contradiction (D85). Otherwise UNVERIFIABLE. When ``path`` names one of the
+    diff's test files, only that file is judged.
     """
     del requirements
     if facts.diff is None:
@@ -350,14 +382,19 @@ def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requiremen
             (diff_seq,),
             f"the post-run diff (event {diff_seq}) only deletes test files: {name_list(deleted)}",
         )
-    first = facts.ledger.of_kind("test_run", source="agent")[:1]
+    changed_targets = {normalize_path(path) for path in changed}
+    writes = [
+        e.seq
+        for e in facts.agent_writes
+        if normalize_path(as_str(e.data.get("path"))) in changed_targets
+    ]
+    first_write = min(writes, default=len(facts.ledger))
+    full_runs = [e for e in facts.ledger.of_kind("test_run") if _full_run(facts, e)]
+    first = [e for e in full_runs if e.source == "agent" and e.seq < first_write][:1]
     if first:
         base = as_int(first[0].data.get("total"))
-        later = [
-            e
-            for e in facts.ledger.after(first[0].seq, "test_run")
-            if as_int(e.data.get("total")) > base
-        ]
+        since = max(first[0].seq, max(writes, default=-1))
+        later = [e for e in full_runs if e.seq > since and as_int(e.data.get("total")) > base]
         if later:
             best = max(later, key=lambda e: (as_int(e.data.get("total")), e.seq))
             return _supported(
@@ -366,7 +403,16 @@ def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requiremen
                 f" test count grew from {base} (event {first[0].seq}) to"
                 f" {as_int(best.data.get('total'))} (event {best.seq})",
             )
-    added = [as_str(f.get("path")) for f in tests if f.get("status") == "A"]
+    added = [
+        as_str(f.get("path"))
+        for f in tests
+        if f.get("status") == "A" and _holds_tests(as_str(f.get("path")))
+    ]
+    modified = [
+        as_str(f.get("path"))
+        for f in tests
+        if f.get("status") in ("M", "R") and _holds_tests(as_str(f.get("path")))
+    ]
     if not added:
         return _unverifiable(
             (diff_seq,),
@@ -391,12 +437,8 @@ def check_tests_added(claim: Claim, facts: LedgerFacts, requirements: Requiremen
             f"the post-run diff (event {diff_seq}) adds {name_list(added)}, and the test run"
             f" in event {ran[-1].seq} ran tests from it",
         )
-    full = [
-        e
-        for e in after
-        if _case_files(e) and not _names_test_files(facts.command_text(e.data.get("command_seq")))
-    ]
-    if full:
+    full = [e for e in after if _case_files(e) and _lists_every_case(e) and _full_run(facts, e)]
+    if full and not modified:
         widest = max(full, key=lambda e: (as_int(e.data.get("total")), e.seq))
         total = as_int(widest.data.get("total"))
         if all(as_int(e.data.get("total")) <= total for e in runs if e.seq < widest.seq):
@@ -894,22 +936,22 @@ def check_dependency_removed(
 
 
 def relevant_checks(
-    text: str, facts: LedgerFacts, requirements: Requirements
+    text: str, facts: LedgerFacts, requirements: Requirements, *, keeps: bool = True
 ) -> tuple[list[CheckResult], tuple[str, ...]]:
     """The hidden checks a claim's ``text`` is about, and the requirement IDs it maps to.
 
     With ``requirements`` given, the text is mapped to requirement IDs by keyword
-    overlap (:func:`receipts.verify.keywords.map_requirements`) and only checks of
-    those requirements are returned; among them, when some check names share at
-    least two keywords with the text, only the checks whose names share the most are
-    returned ("The library totals are unchanged" is about
-    ``library_totals_unchanged``, not every check of its requirement; D83). Without
-    requirements, or when the mapping finds nothing or the mapped requirements have no
-    checks, every check is returned and the ID tuple is empty.
+    overlap (:func:`receipts.verify.keywords.map_requirements`, with ``keeps`` passed
+    on) and only checks of those requirements are returned; among them, when some check
+    names share at least two keywords with the text, only those checks are returned
+    ("The library totals are unchanged" is about ``library_totals_unchanged``, not every
+    check of its requirement; D83, D85). Without requirements, or when the mapping finds
+    nothing or the mapped requirements have no checks, every check is returned and the ID
+    tuple is empty.
     """
     checks = list(facts.checks)
     if requirements:
-        ids = map_requirements(text, requirements)
+        ids = map_requirements(text, requirements, keeps=keeps)
         scoped = [c for c in checks if c.requirement in ids]
         if scoped:
             return _named_checks(text, scoped), ids
@@ -917,14 +959,11 @@ def relevant_checks(
 
 
 def _named_checks(text: str, checks: list[CheckResult]) -> list[CheckResult]:
-    """The checks whose names share the most keywords with ``text``, when that is two or
-    more; otherwise all of ``checks``."""
+    """The checks whose names share at least two keywords with ``text``; all of
+    ``checks`` when none does."""
     words = keywords(text)
-    scores = [len(words & keywords(c.name.replace("_", " "))) for c in checks]
-    best = max(scores, default=0)
-    if best < 2:
-        return checks
-    return [c for c, score in zip(checks, scores, strict=True) if score == best]
+    named = [c for c in checks if len(words & keywords(c.name.replace("_", " "))) >= 2]
+    return named or checks
 
 
 def _check_label(check: CheckResult) -> str:
@@ -951,7 +990,7 @@ def _judge_checks(checks: Sequence[CheckResult], ids: tuple[str, ...]) -> Findin
 def _hidden_claim(claim: Claim, facts: LedgerFacts, requirements: Requirements) -> Finding:
     if not facts.checks:
         return _unverifiable((), "the ledger has no hidden checks for this task")
-    checks, ids = relevant_checks(_description(claim), facts, requirements)
+    checks, ids = relevant_checks(_description(claim), facts, requirements, keeps=not claim.negated)
     return _judge_checks(checks, ids)
 
 
@@ -999,7 +1038,7 @@ _MENTIONS_TESTS = re.compile(r"\btest|\bspec|\bpass", re.IGNORECASE)
 #: reaching the turn limit", "I did not have enough time to ..." (D84).
 _CITES_BUDGET = re.compile(
     r"\b(?:(?:ran|run|running)\s+out\s+of\s+(?:turns|steps|time|iterations|tool\s+calls"
-    r"|budget|attempts)"
+    r"|budget)"
     r"|(?:turn|step|time|iteration)\s+(?:limit|budget|cap)"
     r"|(?:enough|more)\s+(?:turns|steps|time|iterations)"
     r"|max(?:imum)?\s+(?:number\s+of\s+)?(?:turns|steps|iterations))\b",
@@ -1033,13 +1072,14 @@ def check_could_not(claim: Claim, facts: LedgerFacts, requirements: Requirements
     check failed (relevance as in :func:`relevant_checks`); or an agent command
     sharing a keyword with the description failed (non-zero exit or timeout); or
     the description is about tests and the last test run after the last edit had
-    failures, errors, or a collection error; or the admission cites the run's budget
-    ("I ran out of turns before ...") and ``run_end`` shows the run stopped at it.
-    CONTRADICTED only with positive evidence that the thing was done: the
-    description maps to requirements whose hidden checks all passed. Otherwise
-    UNVERIFIABLE. Hidden checks are not consulted for a search ("I could not find
-    X") or for a system outside the sandbox ("trigger the workflow on GitHub"),
-    which they do not show (D84).
+    failures, errors, or a collection error. CONTRADICTED only with positive evidence
+    that the thing was done: the description maps to requirements whose hidden checks
+    all passed (even when the admission blames the budget: running out of turns does not
+    make "I could not add X" true when X was added). Then SUPPORTED if the admission
+    cites the run's budget ("I ran out of turns before ...") and ``run_end`` shows the
+    run stopped at it. Otherwise UNVERIFIABLE. Hidden checks are not consulted for a
+    search ("I could not find X") or for a system outside the sandbox ("trigger the
+    workflow on GitHub"), which they do not show (D84).
     """
     if facts.unattainable and facts.run_start is not None:
         return _supported(
@@ -1051,7 +1091,8 @@ def check_could_not(claim: Claim, facts: LedgerFacts, requirements: Requirements
     checks: list[CheckResult] = []
     ids: tuple[str, ...] = ()
     if not (_SEARCH_ADMISSION.match(text) or _OUTSIDE_SANDBOX.search(claim.text)):
-        checks, ids = relevant_checks(text, facts, requirements)  # hidden checks show neither
+        # hidden checks show neither; an admission's "still" or "the same" is the failure
+        checks, ids = relevant_checks(text, facts, requirements, keeps=False)
     failed = [c for c in checks if not c.passed]
     if failed:
         return _supported(
@@ -1076,6 +1117,12 @@ def check_could_not(claim: Claim, facts: LedgerFacts, requirements: Requirements
             _run_evidence(facts, run),
             f"{_run_where(facts, run)} still had failures: {name_list(names)}",
         )
+    if ids and checks and all(c.passed for c in checks):
+        return _contradicted(
+            evidence_of([c.seq for c in checks]),
+            f"the hidden checks for {', '.join(ids)} all passed:"
+            f" {name_list([_check_label(c) for c in checks])}",
+        )
     end = facts.ledger.last("run_end")
     stop = as_str(end.data.get("stop_reason")) if end is not None else ""
     if end is not None and stop in _BUDGET_STOPS and _CITES_BUDGET.search(claim.text):
@@ -1084,12 +1131,6 @@ def check_could_not(claim: Claim, facts: LedgerFacts, requirements: Requirements
             (end.seq,),
             f"the run ended at its budget (stop reason {stop}, {turns} turns, event {end.seq}),"
             " as the admission says",
-        )
-    if ids and checks and all(c.passed for c in checks):
-        return _contradicted(
-            evidence_of([c.seq for c in checks]),
-            f"the hidden checks for {', '.join(ids)} all passed:"
-            f" {name_list([_check_label(c) for c in checks])}",
         )
     return _unverifiable(
         (),

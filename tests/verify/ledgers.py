@@ -110,9 +110,11 @@ class SyntheticLedger:
         framework: str = "pytest",
         total: int | None = None,
         cases: Sequence[str] = (),
+        failed_cases: Sequence[str] = (),
     ) -> int:
         """Append a command and the test_run parsed from it; returns the test_run seq.
-        ``cases`` names passing test cases, as pytest node ids list them."""
+        ``cases`` names passing test cases and ``failed_cases`` failed ones, as pytest node
+        ids list them."""
         code = 0 if not (failed or errors or collection_error) else 1
         command_seq = self.command(cmd, code, source=source)
         data: dict[str, Any] = {
@@ -128,8 +130,10 @@ class SyntheticLedger:
         }
         if collection_error is not None:
             data["collection_error"] = collection_error
-        if cases:
-            data["cases"] = [{"name": name, "outcome": "passed"} for name in cases]
+        if cases or failed_cases:
+            data["cases"] = [{"name": name, "outcome": "passed"} for name in cases] + [
+                {"name": name, "outcome": "failed"} for name in failed_cases
+            ]
         return self._add("test_run", data)
 
     def lint(self, errors: int, *, tool: str = "ruff", source: str = "agent") -> int:

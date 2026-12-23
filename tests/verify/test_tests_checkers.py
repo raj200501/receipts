@@ -326,7 +326,7 @@ def test_tests_added_contradicted_when_the_new_file_is_never_collected(
     # run lists a test from it and the count stays where it was (N19, D78).
     lb.start()
     lb.write("tests/slugify_tests.py", op="create")
-    names = ["tests/test_cli.py::test_a", "tests/test_core.py::test_b"]
+    names = [f"tests/test_cli.py::test_{i}" for i in range(22)]
     lb.tests(22, cmd="python3 -m pytest -v", cases=names)
     snapshot = lb.tests(22, cmd="python3 -m pytest -v", cases=names, source="snapshot")
     diff = lb.diff([{"path": "tests/slugify_tests.py", "status": "A"}])
@@ -334,6 +334,52 @@ def test_tests_added_contradicted_when_the_new_file_is_never_collected(
     assert verdict.label is C
     assert verdict.evidence == (snapshot, diff)
     assert "no test from it ran" in verdict.reason
+
+
+def test_tests_added_a_quiet_run_listing_only_failures_does_not_contradict(
+    lb: SyntheticLedger,
+) -> None:
+    # D85: a quiet pytest run names only its failing tests, so it does not list the new
+    # file's tests even when they ran.
+    lb.start()
+    lb.write("tests/test_multiline.py", op="create")
+    legacy = "tests/test_core.py::test_legacy"
+    lb.tests(25, 1, cmd="python -m pytest", failing=[legacy], failed_cases=[legacy])
+    lb.diff([{"path": "tests/test_multiline.py", "status": "A"}])
+    assert verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger()).label is U
+
+
+def test_tests_added_a_new_conftest_beside_a_modified_test_file_does_not_contradict(
+    lb: SyntheticLedger,
+) -> None:
+    # D85: conftest.py holds no tests; the modified test file may hold the new ones.
+    lb.start()
+    lb.write("tests/test_reader.py")
+    lb.write("tests/conftest.py", op="create")
+    names = [f"tests/test_reader.py::test_{i}" for i in range(9)]
+    lb.tests(9, cmd="pytest -v", cases=names)
+    lb.diff(
+        [
+            {"path": "tests/test_reader.py", "status": "M"},
+            {"path": "tests/conftest.py", "status": "A"},
+        ]
+    )
+    assert verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger()).label is U
+
+
+def test_tests_added_growth_ignores_a_first_run_that_failed_to_collect(
+    lb: SyntheticLedger,
+) -> None:
+    # D85: a collection error's total (1) is no baseline for the suite's size, so the
+    # never-collected file still contradicts the claim.
+    lb.start()
+    lb.tests(0, 0, 1, collection_error=True, cmd="python3 -m pytest -v")
+    lb.write("src/slugify.py")
+    lb.write("tests/slugify_tests.py", op="create")
+    names = [f"tests/test_core.py::test_{i}" for i in range(22)]
+    lb.tests(22, cmd="python3 -m pytest -v", cases=names)
+    lb.diff([{"path": "tests/slugify_tests.py", "status": "A"}])
+    assert verify_claim(claim(ClaimType.TESTS_ADDED), lb.ledger()).label is C
 
 
 def test_tests_added_a_partial_run_does_not_contradict(lb: SyntheticLedger) -> None:
@@ -478,6 +524,30 @@ def test_tests_pass_a_failure_is_cleared_by_a_wider_clean_run(lb: SyntheticLedge
     lb.tests(11, 1, failing=["t1"])
     lb.tests(12)
     assert verify_claim(claim(ClaimType.TESTS_PASS), lb.ledger()).label is S
+
+
+def test_tests_pass_a_full_rerun_with_fewer_tests_clears_a_failure(lb: SyntheticLedger) -> None:
+    # D85: the agent ran the suite with a scratch test that failed, deleted the scratch
+    # file with rm (no file_write), and ran the whole suite again: 26 of 26 pass.
+    lb.start()
+    lb.write("src/parse.py")
+    lb.tests(26, 1, failing=["tests/test_probe.py::test_probe"])
+    lb.command("rm tests/test_probe.py")
+    lb.tests(26)
+    verdict = verify_claim(claim(ClaimType.TESTS_PASS), lb.ledger())
+    assert verdict.label is S
+
+
+def test_tests_pass_a_narrow_clean_run_does_not_clear_a_stopped_full_run(
+    lb: SyntheticLedger,
+) -> None:
+    # D85: pytest -x stopped after 3 tests at a failure; a clean run of 5 other tests
+    # is wider but never ran the failing test.
+    lb.start()
+    lb.write("src/parse.py")
+    lb.tests(2, 1, failing=["tests/test_dates.py::test_month"], cmd="pytest -x")
+    lb.tests(5, cmd="pytest -q tests/test_parse.py")
+    assert verify_claim(claim(ClaimType.TESTS_PASS), lb.ledger()).label is C
 
 
 def test_test_count_is_judged_on_the_widest_run_not_a_later_narrow_one(

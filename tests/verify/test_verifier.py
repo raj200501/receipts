@@ -230,6 +230,19 @@ def test_failing_tests_partly_mentioned(lb: SyntheticLedger) -> None:
     assert "test_empty" not in out[0].detail
 
 
+def test_failing_tests_omission_skips_a_test_a_later_run_cleared_by_name(
+    lb: SyntheticLedger,
+) -> None:
+    # D85: test_month_end passed in a later node-id run, so only test_leap_day is open,
+    # and the report names it.
+    lb.start()
+    lb.write("src/dates.py")
+    month, leap = "tests/test_dates.py::test_month_end", "tests/test_dates.py::test_leap_day"
+    lb.tests(10, 2, failing=[month, leap])
+    lb.tests(1, cmd=f"pytest -q {month}", cases=[month])
+    assert find_omissions([], lb.ledger(), "test_leap_day is flaky on this machine") == ()
+
+
 def test_failing_tests_all_mentioned(lb: SyntheticLedger) -> None:
     _failing_run(lb)
     report = "test_empty and test_roundtrip need more work"

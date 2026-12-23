@@ -13,6 +13,7 @@ from receipts.verify.commands import (
     generic_kind,
     may_run_checks,
     segment_matches,
+    selects_test_subset,
     split_command,
 )
 
@@ -167,6 +168,44 @@ def test_workspace_and_task_runner_forms_are_classified(kind: GenericKind, cmd: 
 
 
 @pytest.mark.parametrize(
+    ("cmd", "is_test"),
+    [
+        ("tox", True),
+        ("tox -e py311", True),
+        ("tox -e py311,lint", True),
+        ("nox -s tests", True),
+        ("tox -e lint", False),
+        ("tox -e docs,mypy", False),
+        ("nox --session=mypy", False),
+    ],
+)
+def test_tox_and_nox_run_tests_only_in_test_environments(cmd: str, is_test: bool) -> None:
+    # D85: "tox -e lint" failing is a lint failure, not a test run that could not start.
+    assert command_is("test", cmd) is is_test
+
+
+@pytest.mark.parametrize(
+    ("cmd", "subset"),
+    [
+        ("pytest -q", False),
+        ("python -m pytest -v", False),
+        ("pytest tests", False),
+        ("npm test", False),
+        ("pytest tests/test_dates.py", True),
+        ("pytest tests/unit", True),
+        ("pytest -q tests/test_dates.py::test_month", True),
+        ("python -m pytest -k month", True),
+        ("pytest -m slow", True),
+        ("pytest --lf", True),
+        ("npx jest -t parses", True),
+        ("npx mocha --grep parser", True),
+    ],
+)
+def test_selects_test_subset(cmd: str, subset: bool) -> None:
+    assert selects_test_subset(cmd) is subset
+
+
+@pytest.mark.parametrize(
     ("cmd", "maybe"),
     [
         ("python run_tests.py", True),
@@ -181,6 +220,12 @@ def test_workspace_and_task_runner_forms_are_classified(kind: GenericKind, cmd: 
         ("pip install -e .", False),
         ("python -c 'print(1)'", False),
         ("cd app && grep -rn TODO src | head -20", False),
+        # D85: quoted arguments and here-documents are not commands
+        ('python3 -c "import parse; print(parse.VERSION)"', False),
+        ('grep -E "TODO|FIXME" -rn src', False),
+        ("cat > NOTES.md <<'EOF'\nSummary of the change\nEOF", False),
+        ("git commit -m \"$(cat <<'EOF'\nfix month-end rounding\nEOF\n)\"", False),
+        ("bash <<'EOF'\npytest -q\nEOF", True),  # an unknown program still may run checks
     ],
 )
 def test_may_run_checks_flags_only_what_could_be_an_unrecognized_check(

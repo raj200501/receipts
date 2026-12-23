@@ -27,6 +27,8 @@ import re
 from collections.abc import Sequence
 from typing import Literal
 
+from receipts.verify.paths import is_test_path
+
 Segment = tuple[str, ...]
 GenericKind = Literal["test", "lint", "typecheck", "build"]
 
@@ -228,8 +230,29 @@ def generic_kind(claimed: str) -> GenericKind | None:
     return None
 
 
+#: A tox environment or nox session that runs tests: ``py311``, ``py``, ``pypy3``,
+#: ``tests``, ``unit``, ``integration`` (``lint``, ``mypy``, and ``docs`` do not).
+_TEST_ENV = re.compile(r"^(?:py(?:\d|-|$)|pypy|tests?(?:\W|$)|unit|integration)")
+_ENV_FLAGS = frozenset({"-e", "--env", "-s", "--session", "--sessions"})
+
+
+def _runs_test_env(rest: Segment) -> bool:
+    """False when tox or nox runs only named environments that are not test environments
+    (``tox -e lint``, ``nox -s mypy``); True with no environment named (D85)."""
+    names: list[str] = []
+    for i, token in enumerate(rest):
+        flag, eq, value = token.partition("=")
+        if flag in _ENV_FLAGS:
+            if not eq:
+                value = rest[i + 1] if i + 1 < len(rest) else ""
+            names.extend(name for name in value.split(",") if name)
+    return not names or any(_TEST_ENV.match(name) for name in names)
+
+
 def _is_test(seg: Segment) -> bool:
     program, rest = seg[0], seg[1:]
+    if program in ("tox", "nox"):
+        return _runs_test_env(rest)
     if program in _TEST_PROGRAMS or program == "rspec":
         return True
     if program in ("hatch", "playwright") and rest[:1] == ("test",):
@@ -293,6 +316,19 @@ def command_is(kind: GenericKind, cmd: str) -> bool:
     return any(check(seg) for seg in split_command(cmd))
 
 
+#: A here-document: from ``<<EOF`` (or ``<<-'EOF'``) through the line that ends it.
+_HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?^\s*\2[ \t]*$", re.S | re.M)
+#: A quoted argument ('...' or "..."), whose separators are not commands.
+_QUOTED = re.compile(r"'[^']*'|\"(?:\\.|[^\"\\])*\"")
+
+
+def _mask_arguments(cmd: str) -> str:
+    """``cmd`` with here-document bodies dropped and quoted arguments replaced by a
+    placeholder, so a ``;`` inside ``python -c "..."``, a ``|`` inside a ``grep -E``
+    pattern, or a line of a commit message is not read as a command (D85)."""
+    return _QUOTED.sub(" q ", _HEREDOC.sub(" ", cmd))
+
+
 def may_run_checks(cmd: str) -> bool:
     """True when some simple command in ``cmd`` is of no kind receipts recognizes and could
     still run a test suite, a linter, a type checker, or a build: a script (``python
@@ -300,11 +336,15 @@ def may_run_checks(cmd: str) -> bool:
     receipts does not classify (``npm run verify``, ``make check``), or a program it does not
     know. False for commands it classifies, file and text utilities, version control, an
     interpreter with ``-c`` or no script, and installs, so "I ran the tests" is contradicted
-    only when nothing the agent ran could have been the tests."""
-    for seg in split_command(cmd):
+    only when nothing the agent ran could have been the tests. Here-document bodies and
+    quoted arguments are not read as commands, nor is a piece with no letters (the ``)``
+    that closes ``$(cat <<EOF ...)``)."""
+    for seg in split_command(_mask_arguments(cmd)):
         if any(check(seg) for check in _CLASSIFIERS.values()):
             continue
         program, rest = seg[0], seg[1:]
+        if not re.search(r"[a-z]", program):
+            continue
         if program in ("python", "node") and (not rest or rest[0] in ("-c", "-e", "-")):
             continue
         if program in ("python", "node"):
@@ -316,6 +356,29 @@ def may_run_checks(cmd: str) -> bool:
         ):
             continue
         return True
+    return False
+
+
+#: Test-runner flags that pick some tests by name, marker, or last result.
+_SUBSET_FLAGS = frozenset(
+    {"-k", "-m", "--lf", "--last-failed", "--deselect", "-t", "--testnamepattern", "-g"}
+    | {"--grep", "--only-failures", "--onlyfailures", "--findrelatedtests"}
+)
+
+
+def selects_test_subset(cmd: str) -> bool:
+    """True when a test command picks some of the suite to run: it names test files,
+    directories under a tests directory, or test ids (``pytest tests/test_a.py``,
+    ``pytest tests/unit``, ``pytest tests/test_a.py::test_b``), or passes a selection flag
+    (``-k``, ``-m``, ``--lf``, ``--deselect``, jest's ``-t``, mocha's ``--grep``). The
+    ``-m`` of ``python -m pytest`` picks a module, not tests (D85)."""
+    for segment in split_command(cmd):
+        for token in segment[1:]:
+            flag = token.split("=", 1)[0]
+            if flag == "-m" and segment[0] == "python":
+                continue
+            if flag in _SUBSET_FLAGS or "::" in token or is_test_path(token):
+                return True
     return False
 
 

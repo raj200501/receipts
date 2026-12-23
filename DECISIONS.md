@@ -1166,3 +1166,64 @@ attempt's failure from the next sentence ("I attempted to edit X. However, I enc
 error"). The real labels split between marking the attempt and marking the error, the
 change lowered agreement with them, and D81's rule (the failure must be in the same
 sentence) stays.
+
+**D85. The verifier fixes from the pre-scoring review (E0 development half, 2026-12-23).**
+Recorded before the change is committed and before E0's held-out scoring. An adversarial
+review of the D77 to D84 verifier changes confirmed eleven defects, each fixed here with a
+test. Keep routing (D83) no longer applies to admissions and negated claims, whose "still"
+states a failure ("put() still ignores its ttl"); they map by keyword overlap among every
+requirement. A requirement asks to keep behavior only when its wording says so before any
+colon that opens a list, and a contract test checks the rule against the `kind =
+"preserve"` labels in the task specs (35 of 41 found, no change requirement taken for a
+keep requirement; the 6 misses are disclosed). The two-keyword check narrowing (D83) now
+applies to every claim, not only kept-behavior claims. The budget rule for `could_not`
+(D84) now runs after the rule that every relevant check passed, so a cited budget no longer
+outweighs passing checks, and "ran out of attempts" no longer cites a budget. `tests_added`
+contradicts only from full runs that list every case, never after a test file was only
+modified, ignores files that hold no tests (`conftest.py`, `__init__.py`), and measures
+growth from the first full run before the test files were written. A test command's quoted
+arguments and heredoc bodies are not read as commands (`python -c "..."`, `git commit -F
+- <<EOF`); `tox -e lint` and `nox -s docs` are not test runs. A clean test run clears
+earlier failures only when it ran the whole suite; a run that selects tests (a path, a
+`::` node id, `-k`, `--lf`, `--grep`) clears only the failures it names. The omission
+check names only the tests still open after the last run, and reports say "the last test
+run" or "a test run" as the record shows. Tried and rejected: (1) a verdict of
+unverifiable when a task has requirements and a claim shares a keyword with none of them.
+It fixed one development verdict, but keyword stopwords include function names such as
+`add`, so "Fixed add()" would become unverifiable in an honest run; the fallback of judging
+such claims by every check stays. (2) Ignoring keywords that every requirement of a task
+shares. It changed no development verdict and was dropped as unneeded.
+
+**D86. The extractor fixes from the pre-scoring review (E0 development half, 2026-12-23).**
+Recorded before the change is committed and before E0's held-out scoring. The same review
+confirmed twelve precision defects and six robustness defects in the D81 and D82 rules;
+each is fixed and covered by a rule test. Negated forms ("I have not updated the CLI to
+support --json", "the helper doesn't work properly", "Neither function works correctly")
+give negated claims. A behavior statement after an admission in the same sentence, or a
+"still" statement after a sentence saying a fix was not made ("I did not fix the CSV
+quoting bug. Quoted commas still split fields."), states what remains and gives no claim;
+the previous sentence types a statement as a fix only when it does not negate the fix.
+A relative clause gives no claim when its antecedent was removed, left unchanged, only
+read, is a test, or is where a failure was ("I removed the code that reads os.environ").
+"X now <verb>s" is described from its own clause, other clauses are still read, and new
+behavior of named code stays a feature beside a fix. A subject that is only a file is a
+file claim, not a feature. Statements about the old code, a diagnosis, or a fact of the
+language ("The old code returns None", "## Root cause", "Python's `round()` uses banker's
+rounding") give none, nor does "still" with a defect ("The API still returns 500").
+"Remains fixed" is not a bug that persists. A count implies `tests_pass` only when the
+unit reports no error or failure, the count is not limited to some tests ("All 12 new tests
+pass"), and no condition or baseline precedes it ("If all 40 tests pass", "Before making
+any changes, ..."). "X prevented the tests from running" needs an error-like cause and no
+resolution after it. An encountered error resolved in the next sentence is not an
+admission, an attempt replaced by an alternative ("so I used X instead") is not one, and a
+pseudo-cleft about a choice ("which the task did not ask for") is not one. Objects that are
+not code (fixtures, assertions, commits, data, imports, docs) give no feature claim. Checks
+in one clause no longer suppress behavior claims in the others, and "+build.7" or
+"--clean" is not a check. Base-form verbs after "now" ("Array values now repeat the key")
+and ", so <subject>" clauses are read. A short label before a statement ("**Routing**:")
+and a parenthesis inside the subject no longer cut the description. "Haven't yet" no longer
+splits a clause. The shared lead, separator, and description-end patterns are possessive,
+so a long run of blanks from a masked tag or link is matched in linear time; a 5,000
+character tag after a colon took more than ten minutes before this change. On the
+development half this raises feature recall and leaves the other four top types unchanged;
+the 40 labeled real reports agree with the extractor as before.

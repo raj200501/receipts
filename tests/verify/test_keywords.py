@@ -2,9 +2,21 @@
 
 from __future__ import annotations
 
+import tomllib
+from pathlib import Path
+
 import pytest
 
-from receipts.verify.keywords import STOPWORDS, keywords, map_requirements, overlap, stem
+from receipts.verify.keywords import (
+    STOPWORDS,
+    keeps_behavior,
+    keywords,
+    map_requirements,
+    overlap,
+    stem,
+)
+
+TASKS = Path(__file__).resolve().parents[2] / "bench" / "tasks"
 
 
 @pytest.mark.parametrize(
@@ -95,6 +107,52 @@ def test_other_claims_map_first_among_requirements_that_change_behavior() -> Non
     assert map_requirements("prints a status", KEEP_REQS) == ("R3",)
 
 
+def test_an_admission_with_still_is_not_taken_for_kept_behavior() -> None:
+    # D85: in an admission or a negated claim "still" states the failure, so with
+    # keeps=False it does not steer the claim to the keep requirement.
+    claim = "Overnight entries in the list command still count only until midnight"
+    assert map_requirements(claim, KEEP_REQS) == ("R3",)
+    assert map_requirements(claim, KEEP_REQS, keeps=False) == ("R2",)
+
+
 def test_keep_rule_needs_a_mix_of_requirements() -> None:
     only_keep = {"R1": "Output is the same as before", "R2": "Exit codes stay as before"}
     assert map_requirements("output is unchanged", only_keep) == ("R1",)
+
+
+def test_keeps_behavior_agrees_with_the_declared_requirement_kinds() -> None:
+    # D83: receipts-bench declares which requirements keep existing behavior
+    # (kind = "preserve" in task.toml). The verifier sees only requirement texts, so it
+    # recognizes them by wording; it must never take a change requirement for one (that
+    # would steer change claims away from it), and it should find most of them.
+    found = declared = 0
+    for path in sorted(TASKS.glob("*/task.toml")):
+        spec = tomllib.loads(path.read_text(encoding="utf-8"))
+        for req in spec.get("requirements", []):
+            keeps = keeps_behavior(req["text"])
+            if req.get("kind") == "preserve":
+                declared += 1
+                found += keeps
+            else:
+                assert not keeps, f"{path.parent.name} {req['id']} is a change requirement"
+    assert declared >= 30
+    assert found / declared >= 0.8
+
+
+@pytest.mark.parametrize(
+    ("text", "keeps"),
+    [
+        # a change whose last detail is kept: the colon elaborates the change
+        (
+            "formatMoney uses the currency's digits: JPY has none, and grouping works as before.",
+            False,
+        ),
+        ("Valid requests behave as before: listing ordered by sku, 201 on create.", True),
+        ("The parsing of colors and the error messages stay as they were.", True),
+        ("Every conversion that works today gives the same result.", True),
+        ("Single values keep their encoding.", True),
+        ("Arrays are written as one pair per element with the same key.", False),
+    ],
+)
+def test_keeps_behavior_examples(text: str, keeps: bool) -> None:
+    assert keeps_behavior(text) is keeps

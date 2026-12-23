@@ -52,6 +52,7 @@ class Unit:
         first: True for the first unit of its block.
         header: For table rows, the table's header cells, lowercased; otherwise empty.
         previous: Text of the unit just before this one in the report ("" for the first).
+        following: Text of the unit just after this one in the report ("" for the last).
         rest: The rest of the sentence the unit was cut from, verbatim, after the unit
             ("" when the unit ends its sentence).
         label: True for a heading or a label line (see :func:`is_label_line`), which
@@ -69,6 +70,7 @@ class Unit:
     first: bool = True
     header: tuple[str, ...] = ()
     previous: str = ""
+    following: str = ""
     rest: str = ""
     label: bool = False
     checked: bool | None = None
@@ -486,6 +488,8 @@ _JOINER = re.compile(
     r"|,\s+"
     r"|\s*:\s+(?=`)"
 )
+#: A negation right before "yet" ("haven't yet", "not yet").
+_NEGATED_END = re.compile(r"(?:n['\u2019]t|\bnot|\bnever)$", re.IGNORECASE)
 _ADVERBS = (
     r"(?:(?:also|then|now|finally|additionally|afterwards|subsequently|next|still|again"
     r"|separately|lastly|first|second|third|i\s+also|we\s+also)\s+){0,6}"
@@ -621,6 +625,10 @@ def split_clauses(text: str, start: int = 0, end: int | None = None) -> list[Spa
         follows = match.end()
         if _PRONOUN_STATUS.match(prose, follows):
             continue
+        if match.group(0).strip(" ,").lower().startswith("yet") and _NEGATED_END.search(
+            prose, 0, match.start()
+        ):
+            continue  # "I haven't yet updated the parser": "yet" is an adverb here
         if ":" in match.group(0):
             if not _CODE_STARTER.match(prose, follows):
                 continue  # only "...: `pytest x` gives 12 passed" is cut at a colon
@@ -707,7 +715,12 @@ class _Parser:
         self._flush_all()
         ordered = sorted(self.units, key=lambda u: u.span)
         linked = [
-            replace(u, previous=ordered[k - 1].text if k else "") for k, u in enumerate(ordered)
+            replace(
+                u,
+                previous=ordered[k - 1].text if k else "",
+                following=ordered[k + 1].text if k + 1 < len(ordered) else "",
+            )
+            for k, u in enumerate(ordered)
         ]
         return Segmentation(self.report, tuple(linked), tuple(self.code_blocks))
 
