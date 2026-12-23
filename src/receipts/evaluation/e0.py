@@ -2696,9 +2696,13 @@ def heldout_counts(counts: object, instrument: Mapping[str, Any]) -> dict[str, i
 def log_attempt(root: Path, result: Mapping[str, Any], command: str) -> int:
     """Append one held-out evaluation to ``ATTEMPTS`` and return its attempt number.
 
-    The line records when it ran, the command, the instrument's commit and trees, and the
-    per-type counts and passes of the top five, so every scoring of the held-out half
-    stays visible once committed.
+    The line records when it ran, the command, the instrument's commit and trees, the
+    per-type counts and passes of the top five, and what else the scoring rested on: the
+    top five themselves, the SHA-256 of the claim-type counts they were ranked from, and
+    the SHA-256 of ``report_requirements`` as canonical JSON (each scored report's task
+    and requirement-text digest), so every scoring of the held-out half stays visible
+    once committed and two attempts can be compared on more than their code (review
+    N26).
     """
     path = root / ATTEMPTS
     earlier = path.read_text(encoding="utf-8").split("\n") if path.is_file() else []
@@ -2716,6 +2720,11 @@ def log_attempt(root: Path, result: Mapping[str, Any], command: str) -> int:
             name: {key: per_type[name][key] for key in ("correct", "predicted", "gold")}
             for name in result["top5"]
         },
+        "top5": list(result["top5"]),
+        "claim_type_counts_sha256": result.get("claim_type_counts_sha256"),
+        "report_requirements_sha256": sha256_text(
+            canonical_json(result.get("report_requirements") or {})
+        ),
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:

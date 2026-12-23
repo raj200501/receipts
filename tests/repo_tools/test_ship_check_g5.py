@@ -254,6 +254,8 @@ def seeded_eval(
         },
         "attempt": 1,
         "attempts_log": ATTEMPTS,
+        "claim_type_counts_sha256": "c" * 64,
+        "report_requirements": {"SYNTHETIC-r1": {"task_id": "t1", "requirements_sha256": "a" * 64}},
         "provenance": PROV,
     }
     data.update(over)
@@ -283,12 +285,14 @@ def put_evaluation(
     dirty: bool = False,
     paths: Sequence[str] = CHECKED_PATHS,
     trees: Mapping[str, str | None] | None = None,
+    **over: Any,
 ) -> dict[str, Any]:
     """Write a SYNTHETIC held-out evaluation of the stand-in instrument at ``instrument``
     and log it as the next held-out attempt with receipts.evaluation.e0.log_attempt, as
-    ``tools/e0.py evaluate`` does. ``trees`` default to git's trees at ``instrument``."""
+    ``tools/e0.py evaluate`` does. ``trees`` default to git's trees at ``instrument``;
+    ``over`` replaces fields of the evaluation before it is logged."""
     recorded = trees_at(root, instrument, paths) if trees is None else dict(trees)
-    data = seeded_eval(items, instrument, dirty=dirty, paths=paths, trees=recorded)
+    data = seeded_eval(items, instrument, dirty=dirty, paths=paths, trees=recorded, **over)
     data["attempt"] = e0.log_attempt(root, data, "SYNTHETIC python tools/e0.py evaluate")
     put(root, EVAL, data)
     return data
@@ -1416,6 +1420,12 @@ def _drop_first(key: str) -> Callable[[str], str]:
         pytest.param(_set_first(per_type=list(TYPES)), id="per-type-not-an-object"),
         pytest.param(_set_first(per_type={"tests_pass": {"correct": 1}}), id="counts-missing"),
         pytest.param(_set_first(commit=""), id="no-commit"),
+        pytest.param(_drop_first("top5"), id="no-top5"),
+        pytest.param(_set_first(top5="tests_pass"), id="top5-not-a-list"),
+        pytest.param(_drop_first("claim_type_counts_sha256"), id="no-counts-digest"),
+        pytest.param(_set_first(claim_type_counts_sha256="abc"), id="counts-digest-not-hex"),
+        pytest.param(_drop_first("report_requirements_sha256"), id="no-requirements-digest"),
+        pytest.param(_set_first(report_requirements_sha256=None), id="requirements-digest-null"),
     ],
 )
 def test_a_malformed_attempt_log_fails(
@@ -1615,6 +1625,50 @@ def test_a_rescore_on_the_same_instrument_passes(git_repo: Path, commit: Commit)
     assert (
         "held-out attempt 2 (1 earlier attempt on the same instrument), its scoring re-run "
         "in the clone" in evidence
+    )
+
+
+@pytest.mark.parametrize(
+    ("over", "what"),
+    [
+        pytest.param(
+            {
+                "report_requirements": {
+                    "SYNTHETIC-r1": {"task_id": "t1", "requirements_sha256": "b" * 64}
+                }
+            },
+            "requirement texts",
+            id="requirements",
+        ),
+        pytest.param({"claim_type_counts_sha256": "d" * 64}, "claim-type counts", id="counts"),
+    ],
+)
+def test_an_earlier_attempt_against_other_inputs_fails(
+    git_repo: Path, commit: Commit, over: dict[str, Any], what: str
+) -> None:
+    # Old code: PASS. Both attempts scored the same instrument, but the second scored the
+    # held-out half against other requirement texts or other claim-type counts, so the
+    # half was scored twice against different answers (review N26).
+    _, evaluated = project(git_repo, commit)
+    put_evaluation(git_repo, perfect_items(DOCS), evaluated, **over)
+    sha = commit(git_repo, "score the held-out half again against changed inputs")
+    assert logged(git_repo)[0]["commit"] == logged(git_repo)[1]["commit"] == evaluated
+    with pytest.raises(
+        GateError,
+        match=rf"^attempt 1 of {re.escape(ATTEMPTS)} scored other {what} than attempt 2: the "
+        r"held-out half was scored again against changed inputs, so it is no longer untouched "
+        r"\(review N26\)$",
+    ):
+        ship_check.g5(context(git_repo, sha))
+
+
+def test_the_attempt_log_records_the_inputs_of_each_scoring(git_repo: Path, commit: Commit) -> None:
+    project(git_repo, commit)
+    (entry,) = logged(git_repo)
+    assert entry["top5"] == list(TYPES)
+    assert entry["claim_type_counts_sha256"] == "c" * 64
+    assert entry["report_requirements_sha256"] == ship_check.json_digest(
+        {"SYNTHETIC-r1": {"task_id": "t1", "requirements_sha256": "a" * 64}}
     )
 
 

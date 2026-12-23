@@ -1004,3 +1004,14 @@ the main session, which no cap in code meters. On 2026-11-25, finishing the repo
 Raj's request, this session ran one subagent review per fixed commit (1f6f662, 1650c79,
 cec6701, and the commit that logs N27 and N28), each only after the previous review's
 findings were fixed, so no two reviews looked at the same code.
+
+**D76. Each held-out attempt records what it was scored against (review N26).** Recorded
+2026-12-23, before the change is committed and before any held-out scoring. G5 compared
+two held-out attempts by the instrument's code only, so a requirement text or a blind
+claim-type count changed between them would have passed, although the held-out half would
+then have been scored twice against different answers. `log_attempt` now also records the
+attempt's `top5`, the SHA-256 of the claim-type counts they were ranked from
+(`claim_type_counts_sha256`), and the SHA-256 of its `report_requirements` as canonical JSON
+(`report_requirements_sha256`). G5 requires every attempt line to carry them, attempt n to
+log the evaluation's values, and every earlier attempt to equal attempt n in all three. No
+held-out attempt exists yet, so no logged line predates the rule.

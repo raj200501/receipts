@@ -9,6 +9,7 @@ tests/evaluation/test_e0_labels.py and tests/repo_tools/test_e0_cli.py.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import itertools
 import json
@@ -2219,7 +2220,22 @@ def test_every_heldout_evaluation_is_logged_and_numbered(git_repo: Path, commit:
         "passes",
         "all_top5_pass",
         "per_type",
+        "top5",
+        "claim_type_counts_sha256",
+        "report_requirements_sha256",
     }
+    # What the scoring rested on besides the code (review N26): the top five, the counts
+    # they were ranked from, and the requirement texts of every scored report.
+    assert entry["top5"] == first["top5"]
+    assert entry["claim_type_counts_sha256"] == first["claim_type_counts_sha256"]
+    assert (
+        entry["report_requirements_sha256"]
+        == hashlib.sha256(
+            json.dumps(first["report_requirements"], sort_keys=True, separators=(",", ":")).encode(
+                "utf-8"
+            )
+        ).hexdigest()
+    )
     # Scoring again before the first attempt is committed would let it vanish unseen.
     with pytest.raises(e0.E0Error, match="commit the earlier held-out attempt"):
         e0.evaluate(git_repo, "heldout", command="second")

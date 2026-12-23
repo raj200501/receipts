@@ -359,7 +359,9 @@ where `requirements` are the requirement texts (`TaskSpec.requirement_texts()`) 
 task in `bench/tasks/<task_id>/` that the ledger's `run_start` names; a ledger that names
 no task, or a task that does not load, stops the evaluation. Every held-out evaluation
 then appends one line to `heldout_attempts.jsonl` (`attempt`, `created`, `command`,
-`commit`, `trees`, `passes`, `all_top5_pass`, and `per_type` counts of the top five), so
+`commit`, `trees`, `passes`, `all_top5_pass`, `per_type` counts of the top five, `top5`,
+`claim_type_counts_sha256`, and `report_requirements_sha256`, the SHA-256 of the
+evaluation's `report_requirements` as canonical JSON; review N26), so
 committing each attempt before the next keeps every scoring of the held-out half
 visible. `seeded_eval.json` holds `split`, `heldout_manifest` and
 `heldout_manifest_sha256`, `claim_type_counts` with its SHA-256 and `method`
@@ -419,8 +421,10 @@ evaluation checked for uncommitted changes, so trees that leave a path out canno
 change to it; every attempt's trees must be git's trees at its commit; and every earlier
 attempt must have scored the same instrument as attempt n: each file of the scoring
 step's import closure (the instrument G5 binds, DECISIONS D36) at either attempt's
-commit must be the same git blob at both commits, and the earlier attempt's trees must
-name the same paths as attempt n's. The logged trees are of whole directories, which
+commit must be the same git blob at both commits, the earlier attempt's trees must
+name the same paths as attempt n's, and it must have scored the same requirement texts and
+ranked the same top five from the same claim-type counts (equal
+`report_requirements_sha256`, `claim_type_counts_sha256`, and `top5`; review N26, D76). The logged trees are of whole directories, which
 also hold code that the scoring never loads (E2 and E3 code, completeness code, the
 ledger recorder and parsers, the rest of the benchmark code); a change to that code
 between two attempts does not fail the gate, as it does not after the evaluation. A

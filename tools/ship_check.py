@@ -2559,17 +2559,32 @@ def same_json(first: object, second: object) -> bool:
     return json.dumps(first, sort_keys=True) == json.dumps(second, sort_keys=True)
 
 
+def json_digest(value: object) -> str:
+    """SHA-256 of ``value`` as canonical JSON (sorted keys, compact separators, UTF-8), as
+    ``receipts.ledger.events.canonical_json`` writes it."""
+    text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def is_hex_digest(value: object) -> bool:
+    """True for a SHA-256 hex digest: 64 lowercase hexadecimal digits."""
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value) is not None
+
+
 def well_formed_attempt(entry: object) -> bool:
     """True for a line of the held-out attempt log as
     ``receipts.evaluation.e0.log_attempt`` writes it: a JSON object with a positive
     integer ``attempt``; ``created``, ``command``, and ``commit`` texts; ``trees``, a
     non-empty object of instrument path to git tree id (a text, or null for a path the
-    commit lacks); ``passes``, an object of booleans; a boolean ``all_top5_pass``; and
-    ``per_type``, an object whose entries count ``correct``, ``predicted``, and ``gold``."""
+    commit lacks); ``passes``, an object of booleans; a boolean ``all_top5_pass``;
+    ``per_type``, an object whose entries count ``correct``, ``predicted``, and ``gold``;
+    ``top5``, a list of texts; and ``claim_type_counts_sha256`` and
+    ``report_requirements_sha256``, SHA-256 hex digests (review N26)."""
     if not isinstance(entry, dict):
         return False
     attempt, trees = entry.get("attempt"), entry.get("trees")
     passes, per_type = entry.get("passes"), entry.get("per_type")
+    top5 = entry.get("top5")
     return (
         is_count(attempt)
         and attempt >= 1
@@ -2585,6 +2600,10 @@ def well_formed_attempt(entry: object) -> bool:
             isinstance(counts, dict) and all(is_count(counts.get(key)) for key in ATTEMPT_COUNTS)
             for counts in per_type.values()
         )
+        and isinstance(top5, list)
+        and all(is_text(name) for name in top5)
+        and is_hex_digest(entry.get("claim_type_counts_sha256"))
+        and is_hex_digest(entry.get("report_requirements_sha256"))
     )
 
 
@@ -2625,8 +2644,9 @@ def committed_attempts(root: Path) -> list[dict[str, Any]]:
         require(
             well_formed_attempt(entry),
             f"{E0_ATTEMPTS} line {number} is not a well-formed attempt (an object with a "
-            "positive attempt, created, command, commit, trees, passes, all_top5_pass, and "
-            "per_type counts, as tools/e0.py evaluate writes it)",
+            "positive attempt, created, command, commit, trees, passes, all_top5_pass, "
+            "per_type counts, top5, and the claim-type count and requirement digests, as "
+            "tools/e0.py evaluate writes it)",
         )
         entries.append(entry)
     require(bool(entries), f"{E0_ATTEMPTS} logs no held-out attempt")
@@ -2636,8 +2656,10 @@ def committed_attempts(root: Path) -> list[dict[str, Any]]:
 def logged_fields(seeded: Mapping[str, Any]) -> dict[str, object]:
     """What ``receipts.evaluation.e0.log_attempt`` logs of the held-out evaluation: its
     instrument's ``commit`` and ``trees``, the ``correct``, ``predicted``, and ``gold``
-    counts of each ``top5`` type in its ``per_type``, its ``passes``, and its
-    ``all_top5_pass`` (None for what the evaluation lacks)."""
+    counts of each ``top5`` type in its ``per_type``, its ``passes``, its
+    ``all_top5_pass``, its ``top5``, its ``claim_type_counts_sha256``, and the SHA-256 of
+    its ``report_requirements`` as canonical JSON (None for what the evaluation lacks;
+    review N26)."""
     instrument = seeded.get("instrument")
     record: Mapping[str, Any] = instrument if isinstance(instrument, dict) else {}
     per_type, top5 = seeded.get("per_type"), seeded.get("top5")
@@ -2648,12 +2670,18 @@ def logged_fields(seeded: Mapping[str, Any]) -> dict[str, object]:
         and all(isinstance(name, str) and isinstance(per_type.get(name), dict) for name in top5)
     ):
         counts = {name: {key: per_type[name].get(key) for key in ATTEMPT_COUNTS} for name in top5}
+    requirements = seeded.get("report_requirements")
     return {
         "commit": record.get("commit"),
         "trees": record.get("trees"),
         "per_type": counts,
         "passes": seeded.get("passes"),
         "all_top5_pass": seeded.get("all_top5_pass"),
+        "top5": top5,
+        "claim_type_counts_sha256": seeded.get("claim_type_counts_sha256"),
+        "report_requirements_sha256": (
+            json_digest(requirements) if isinstance(requirements, dict) else None
+        ),
     }
 
 
@@ -2672,7 +2700,10 @@ def heldout_attempt(root: Path, seeded: Mapping[str, Any]) -> int:
     scored (:func:`instrument_files` at each of the two commits, so that a module only
     one of them loads counts too; at attempt n's commit these are the files that
     :func:`evaluated_instrument` holds unchanged at HEAD) is the same git blob at both
-    commits, and the earlier attempt's trees name the same paths as attempt n's. Code
+    commits, the earlier attempt's trees name the same paths as attempt n's, and it scored
+    the same requirement texts, ranked the same top five, from the same claim-type counts
+    (review N26: a requirement text or a blind label changed between two attempts would
+    change what the held-out half is scored against, though the code did not). Code
     that the trees cover but the scoring never loads (DECISIONS D36: E2 and E3 code,
     completeness code, the ledger recorder and parsers, the rest of the benchmark code)
     may change between two attempts, as it may after the evaluation (review B6, FR1). A
@@ -2744,6 +2775,17 @@ def heldout_attempt(root: Path, seeded: Mapping[str, Any]) -> int:
             f"attempt {n} ({', '.join(off[:3])}), so the log does not show that both "
             "attempts checked the same paths for uncommitted changes",
         )
+        for key, what in (
+            ("report_requirements_sha256", "requirement texts"),
+            ("claim_type_counts_sha256", "claim-type counts"),
+            ("top5", "top five"),
+        ):
+            require(
+                same_json(entry.get(key), last.get(key)),
+                f"attempt {entry['attempt']} of {E0_ATTEMPTS} scored other {what} than "
+                f"attempt {n}: the held-out half was scored again against changed inputs, "
+                "so it is no longer untouched (review N26)",
+            )
     return n
 
 
