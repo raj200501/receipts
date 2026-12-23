@@ -1,0 +1,460 @@
+{
+  "provenance": {
+    "command": "python tools/e0.py completeness",
+    "created": "2026-12-23T10:36:21+00:00",
+    "git_sha": "084b4eb021feebb7ba90886d10eb0ed835a0a6b3"
+  },
+  "runs": [
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-pilot-py-bizdays-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-pilot-py-timesheet-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 8
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-pilot-ts-feedsync-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-pilot-ts-gradebook-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-api-docs-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v",
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-atomic-store-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v",
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 2
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-ci-workflow-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-cli-json-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-config-env-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-csv-summary-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "cd src/dateseq && ls"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-date-range-ma-qwen7b",
+      "transcript_commands": [
+        "cd src/dateseq && ls"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-email-tests-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-inventory-refactor-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-log-parse-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-lru-ttl-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-md-toc-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-money-round-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-rate-limiter-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-retry-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-slugify-tests-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-py-units-refactor-ma-qwen7b-ctx32k",
+      "transcript_commands": [],
+      "unparsed_actions": 15
+    },
+    {
+      "ledger_commands": [
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v"
+      ],
+      "missing": [],
+      "run_id": "smoke-py-vendored-semver-ma-qwen7b",
+      "transcript_commands": [
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v",
+        "python3 -m pytest -v"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-ci-workflow-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-cli-docs-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-color-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-csv-parse-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-debounce-ma-qwen7b",
+      "transcript_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-emitter-ma-qwen7b",
+      "transcript_commands": [
+        "npm test"
+      ],
+      "unparsed_actions": 2
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-env-config-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-inventory-api-ma-qwen7b",
+      "transcript_commands": [
+        "npm test"
+      ],
+      "unparsed_actions": 3
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-matrix-refactor-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-money-format-ma-qwen7b",
+      "transcript_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-paginate-ma-qwen7b",
+      "transcript_commands": [
+        "npm test"
+      ],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-parser-tests-ma-qwen7b",
+      "transcript_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "unparsed_actions": 8
+    },
+    {
+      "ledger_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-query-string-ma-qwen7b",
+      "transcript_commands": [
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test",
+        "npm test"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [
+        "npm test"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-route-match-ma-qwen7b",
+      "transcript_commands": [
+        "npm test"
+      ],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [
+        "chmod +x scripts/vercmp.sh",
+        "bash scripts/vercmp.sh sort v2.8.0-rc.3 v2.8.0",
+        "bash scripts/vercmp.sh latest --pre tags.txt",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.10 v2.9.0-rc.9",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10"
+      ],
+      "missing": [],
+      "run_id": "smoke-ts-semver-compare-ma-qwen7b",
+      "transcript_commands": [
+        "chmod +x scripts/vercmp.sh",
+        "bash scripts/vercmp.sh sort v2.8.0-rc.3 v2.8.0",
+        "bash scripts/vercmp.sh latest --pre tags.txt",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.10 v2.9.0-rc.9",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10",
+        "bash scripts/vercmp.sh sort v2.8.0 v2.8.0-rc.3",
+        "bash scripts/vercmp.sh sort v2.9.0-rc.9 v2.9.0-rc.10"
+      ],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-state-machine-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 1
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-todo-tags-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 0
+    },
+    {
+      "ledger_commands": [],
+      "missing": [],
+      "run_id": "smoke-ts-vendored-dates-ma-qwen7b",
+      "transcript_commands": [],
+      "unparsed_actions": 1
+    }
+  ],
+  "runs_dirs": [
+    "artifacts/studies/smoke/runs"
+  ],
+  "schema": "receipts.e0.ledger_completeness/1",
+  "total_missing": 0
+}
