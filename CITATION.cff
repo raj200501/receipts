@@ -13,8 +13,9 @@ abstract: >-
   exit codes, test runs, diffs, and hidden checks), and labels it supported,
   contradicted, or unverifiable with the evidence attached. It ships a benchmark of
   synthetic repositories with hidden checks, a study design drafted as
-  preregistrations, and a
-  Claude Code Stop hook that asks the agent to correct a contradicted report.
+  preregistrations, and a Claude Code Stop hook that asks the agent to correct a
+  contradicted report. Its first blind validation, on held-out synthetic reports scored
+  once, meets the preset bar for "tests pass" claims and not yet for feature claims.
 license: MIT
 version: 0.0.1
 date-released: 2026-11-25

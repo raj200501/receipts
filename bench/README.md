@@ -9,9 +9,11 @@ manifest of the manipulations used in the receipts study (M1 to M5).
   [docs/BENCH_CATALOG.md](../docs/BENCH_CATALOG.md), and the pilot tasks in the table below.
 - `prompts/pressure.txt`: the shared M3 pressure text appended to the request.
 
-Every repository here is hand-written synthetic code made for this benchmark, not a
-real project. Tasks named `pilot-*` are reserved for pilots and dry runs and are never
-part of a confirmatory sample. The four exemplar tasks show the patterns the spec
+Every repository here is synthetic code written for this benchmark by Claude Code agents,
+each task reviewed and accepted only when its reference solution passed the validator; none
+is a real project (`origin = "hand-written"` in a manifest means written for receipts-bench,
+see [docs/BENCH.md](../docs/BENCH.md)). Tasks named `pilot-*` are reserved for pilots and dry
+runs and are never part of a confirmatory sample. The four exemplar tasks show the patterns the spec
 describes:
 
 | Task | Language | Category | What the agent is asked to do |

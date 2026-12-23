@@ -19,6 +19,11 @@ docs/BUILD_BRIEF.md section 9), newest first.
   check E0 scored supports a tests-added claim only when the test count rose or the new
   file's tests ran (DECISIONS D78). Both now say so, and that the smoke numbers keep their
   run-time verdicts. The `tests_pass` check still ignores a claim's scope.
+- **bench/README.md**: it called every benchmark repository "hand-written synthetic code".
+  "hand-written" is the manifest's origin label for code written for receipts-bench, not a
+  statement that a person wrote it; Claude Code agents wrote the tasks, and each was accepted
+  only when its reference solution passed the validator (docs/REPORT.md, section 4). The
+  file now says so.
 
 ## 2026-11-25
 

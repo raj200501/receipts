@@ -124,7 +124,8 @@ def test_grouped_bar_chart_draws_groups_legend_and_reference_lines() -> None:
         refs=((0.95, 0, "bar 0.95"), (0.9, 1, "bar 0.90")),
     )
     assert out.count('class="ref"') == 2 and "stroke-dasharray" in out
-    assert out.count("<rect") == 4 + 2  # four bars and two legend swatches
+    assert out.count("<rect") == 1 + 4 + 2  # background, four bars, two legend swatches
+    assert out.count('class="value"') == 4 and ">0.90</text>" in out and ">0.50</text>" in out
     assert "41 gold claims" in out and "&lt;b&gt;" in out and "A &amp; B" in out
 
 

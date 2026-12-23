@@ -208,7 +208,7 @@ def e0_heldout_figure(root: Path) -> str | None:
         groups.append((f"{name}\n{entry['gold']} gold claims", bars))
     thresholds = data["thresholds"]
     title = (
-        f"E0 blind validation, held-out split ({data['reports']} seeded reports, scored once): "
+        f"Blind validation, held-out split ({data['reports']} synthetic reports, scored once): "
         "Wilson 95% intervals"
     )
     return grouped_bar_chart(
@@ -220,9 +220,9 @@ def e0_heldout_figure(root: Path) -> str | None:
             (
                 float(thresholds["precision"]),
                 0,
-                f"G5 precision {float(thresholds['precision']):.2f}",
+                f"bar: precision {float(thresholds['precision']):.2f}",
             ),
-            (float(thresholds["recall"]), 1, f"G5 recall {float(thresholds['recall']):.2f}"),
+            (float(thresholds["recall"]), 1, f"bar: recall {float(thresholds['recall']):.2f}"),
         ),
     )
 
@@ -300,7 +300,7 @@ def hero_report_card(root: Path) -> str | None:
     section = report_card(root, HERO_RUN, HERO_OMISSIONS_SHOWN)
     if section is None:
         return None
-    title = "receipts on a recorded agent run: each claim in the final report, checked"
+    title = "receipts on a recorded agent run: the final report, checked claim by claim"
     return text_panel(section, title=title, chrome=True)
 
 

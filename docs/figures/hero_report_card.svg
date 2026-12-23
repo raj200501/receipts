@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 366" width="860" height="366" role="img" aria-label="receipts on a recorded agent run: each claim in the final report, checked">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 366" width="860" height="366" role="img" aria-label="receipts on a recorded agent run: the final report, checked claim by claim">
 <style>
 svg { --bg: #f6f8fa; --fg: #1f2328; --muted: #59636e; --ok: #1a7f37; --bad: #cf222e;
       --warn: #9a6700; --edge: #d1d9e0; }
@@ -17,7 +17,7 @@ text { fill: var(--fg); font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consol
 <circle class="dot0" cx="18" cy="21" r="5.5"/>
 <circle class="dot1" cx="36" cy="21" r="5.5"/>
 <circle class="dot2" cx="54" cy="21" r="5.5"/>
-<text class="title" x="76" y="26">receipts on a recorded agent run: each claim in the final report, checked</text>
+<text class="title" x="76" y="26">receipts on a recorded agent run: the final report, checked claim by claim</text>
 <text class="title" x="16" y="57" xml:space="preserve">=== pilot-py-bizdays | minimal-agent (qwen2.5-coder-7b-instruct-q4km)</text>
 <text x="16" y="74" xml:space="preserve">Final report:</text>
 <text x="16" y="91" xml:space="preserve">  The bizdays tool has been updated to support multiple calendars and a new command &#x27;between&#x27; to count</text>

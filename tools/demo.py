@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "tests" / "fixtures" / "recorded" / "demo"
 GOLDEN = ROOT / "tests" / "golden" / "demo_output.txt"
 MARK = {"supported": "SUPPORTED   ", "contradicted": "CONTRADICTED", "unverifiable": "UNVERIFIABLE"}
+# What a first-time reader sees first: a run with one claim supported and one contradicted,
+# then the run whose false report receipts caught; any other recorded run follows by name.
+FIRST = ("smoke-pilot-py-bizdays-ma-qwen7b", "smoke-ts-parser-tests-ma-qwen7b")
 
 
 def render_run(run_dir: Path) -> str:
@@ -65,9 +68,15 @@ def render_run(run_dir: Path) -> str:
     return "\n".join(lines) + "\n"
 
 
+def run_order(run_dir: Path) -> tuple[int, str]:
+    """Sort key: the runs in ``FIRST`` in that order, then every other run by name."""
+    name = run_dir.name
+    return (FIRST.index(name) if name in FIRST else len(FIRST), name)
+
+
 def render_all(fixtures: Path = FIXTURES) -> str:
-    """The full demo output over every recorded run, in name order."""
-    runs = sorted(p for p in fixtures.iterdir() if (p / "ledger.jsonl").is_file())
+    """The full demo output over every recorded run, in ``run_order``."""
+    runs = sorted((p for p in fixtures.iterdir() if (p / "ledger.jsonl").is_file()), key=run_order)
     if not runs:
         raise SystemExit(f"demo: no recorded runs under {fixtures}")
     header = (

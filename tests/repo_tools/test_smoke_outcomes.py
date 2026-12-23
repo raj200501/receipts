@@ -136,12 +136,19 @@ def test_text_panel_wraps_and_colors_verdicts() -> None:
     lines = [
         "=== run | agent",
         "  [SUPPORTED   ] tests_pass: all tests pass.",
+        "  [CONTRADICTED] tests_added: I added tests.",
         "  [NOT MENTIONED] hidden check " + "x" * 200 + " failed",
         "Summary: success reported=True",
     ]
     out = text_panel(lines, title="A & B")
-    assert 'class="ok"' in out and 'class="bad"' in out and 'class="title"' in out
+    assert 'class="ok"' in out and 'class="title"' in out
+    # A contradicted claim is red; a failure the report leaves out is amber, so the two differ.
+    assert out.count('class="bad"') == 1 and 'class="warn"' in out
     assert "A &amp; B" in out and out.count("<text") > len(lines) + 1
+    assert (
+        "dot0" not in out.split("</style>")[1]
+        and "dot0" in text_panel(lines, title="t", chrome=True).split("</style>")[1]
+    )
 
 
 def test_demo_report_card_is_cut_from_the_golden_demo_output(tmp_path: Path) -> None:

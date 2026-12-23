@@ -1248,3 +1248,21 @@ results, and are not listed as figures, so they cannot stand in for the headline
 (4) A line that starts with a number marker begins an HTML block in CommonMark, which breaks
 the paragraph around it on GitHub; 13 such lines were in the committed README. `make
 claimcheck` now reports such a line, and the existing ones are joined to the line before.
+
+**D88. Fixes from the first-visit audit (2026-12-23).** Recorded before the commit that makes
+them. A read-only audit of the README as a first-time visitor would see it found wording and
+presentation problems; none changes a number. (1) The README's opening line and the report
+card title said receipts checks "every claim"; E0 measured high recall for `tests_pass` claims
+and low recall for feature claims, so they now say it checks the claims in a report, and the
+comparison table says "each claim it extracts" with a pointer to the recall by type. That line
+was never on `main`, so it needs no CORRECTIONS entry; the benchmark's authorship line does
+(CORRECTIONS.md, 2026-12-23). (2) Charts draw their own background, so they stay readable when
+GitHub's theme and the browser's color scheme differ, and label each bar with its value,
+because an image's tooltips do not show on GitHub; the reference lines read "bar: precision
+0.95" and "bar: recall 0.90" instead of a gate id. (3) `make demo` prints the pilot-py-bizdays
+run first (one claim supported, one contradicted), then the run receipts caught, then any
+other recorded run by name; the golden output changes order only, and G4 compares against the
+regenerated file. (4) The hook's latency is described as measured on the smoke study's
+recorded local-agent runs, which is what `tools/hook_latency.py` replays. (5) Outcome codes
+and bare decision ids in the README become plain words with one link to this file, and
+STATUS.md states project facts without session notes.

@@ -34,7 +34,7 @@ which asks the agent to correct a report its own record contradicts.
 
 https://github.com/raj200501/receipts
 
-## Notes for Raj
+## Notes before posting
 
 - The small-model result says more about the instrument and the benchmark than about
   capable agents; the README's Limitations section says so, and a reader will ask.

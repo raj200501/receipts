@@ -1,7 +1,9 @@
 """Dependency-free SVG figures with intervals, generated only from artifact data.
 
-Colors are CSS custom properties with light defaults and a dark-mode override, so a
-figure reads in both GitHub themes.
+Colors are CSS custom properties with light defaults and a dark-mode override, and each
+chart draws its own background, so a figure stays readable when the page theme and the
+browser's color scheme differ. Every bar is labeled with its value, since an image's
+tooltips do not show on GitHub.
 """
 
 from __future__ import annotations
@@ -11,11 +13,14 @@ from dataclasses import dataclass
 from html import escape
 
 STYLE = """<style>
-svg { --fg: #1f2328; --muted: #59636e; --grid: #d1d9e0; --bar: #3b6ea8; --bar2: #c56a2d; }
+svg { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --grid: #d1d9e0; --bar: #3b6ea8;
+      --bar2: #c56a2d; }
 @media (prefers-color-scheme: dark) {
-  svg { --fg: #e6edf3; --muted: #9198a1; --grid: #3d444d; --bar: #6ea3df; --bar2: #e39a62; }
+  svg { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --grid: #3d444d; --bar: #6ea3df;
+        --bar2: #e39a62; }
 }
 text { fill: var(--fg); font: 12px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+.bg { fill: var(--bg); } .value { font-size: 11px; font-weight: 600; }
 .muted { fill: var(--muted); } .grid { stroke: var(--grid); stroke-width: 1; }
 .bar { fill: var(--bar); } .bar2 { fill: var(--bar2); }
 .ci { stroke: var(--fg); stroke-width: 1.5; }
@@ -33,6 +38,17 @@ class Bar:
     series: int = 0  # 0 or 1, for two-color grouped charts
 
 
+def _background(width: int, height: int) -> str:
+    return f'<rect class="bg" x="0" y="0" width="{width}" height="{height}" rx="6"/>'
+
+
+def _value_label(cx: float, top_y: float, value: float) -> str:
+    return (
+        f'<text class="value" x="{cx:.1f}" y="{top_y - 6:.1f}" text-anchor="middle">'
+        f"{value:.2f}</text>"
+    )
+
+
 def bar_chart(
     bars: Sequence[Bar],
     *,
@@ -45,7 +61,7 @@ def bar_chart(
     """A vertical bar chart of proportions with interval whiskers, as an SVG string."""
     if not bars:
         raise ValueError("a chart needs at least one bar")
-    left, right, top, bottom = 56, 16, 36, 64
+    left, right, top, bottom = 56, 16, 46, 64
     plot_w, plot_h = width - left - right, height - top - bottom
     slot = plot_w / len(bars)
     bar_w = slot * 0.6
@@ -57,6 +73,7 @@ def bar_chart(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}" role="img" aria-label="{escape(title)}">',
         STYLE,
+        _background(width, height),
         f'<text x="{left}" y="20">{escape(title)}</text>',
     ]
     for i in range(5):
@@ -91,6 +108,7 @@ def bar_chart(
                 f'<line class="ci" x1="{cx - 5:.1f}" x2="{cx + 5:.1f}" '
                 f'y1="{y(edge):.1f}" y2="{y(edge):.1f}"/>'
             )
+        parts.append(_value_label(cx, y(max(bar.high, bar.value)), bar.value))
         parts.append(
             f'<text x="{cx:.1f}" y="{height - bottom + 16}" text-anchor="middle">'
             f"{escape(bar.label)}</text>"
@@ -107,13 +125,13 @@ def grouped_bar_chart(
     legend: Sequence[str],
     refs: Sequence[tuple[float, int, str]] = (),
     width: int = 860,
-    height: int = 360,
+    height: int = 374,
 ) -> str:
     """Bars of proportions in labeled groups, with interval whiskers, a two-entry legend,
     and dashed reference lines ``(value, series, label)``, as an SVG string."""
     if not groups or not all(bars for _, bars in groups):
         raise ValueError("a chart needs at least one group, each with a bar")
-    left, right, top, bottom = 56, 132, 52, 60
+    left, right, top, bottom = 56, 132, 66, 60
     plot_w, plot_h = width - left - right, height - top - bottom
     slot = plot_w / len(groups)
 
@@ -124,6 +142,7 @@ def grouped_bar_chart(
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}" role="img" aria-label="{escape(title)}">',
         STYLE.replace(".ci {", ".ref { stroke-width: 1.5; stroke-dasharray: 6 4; }\n.ci {"),
+        _background(width, height),
         f'<text x="{left}" y="20">{escape(title)}</text>',
     ]
     for i, name in enumerate(legend[:2]):
@@ -179,6 +198,7 @@ def grouped_bar_chart(
                     f'<line class="ci" x1="{cx - 4:.1f}" x2="{cx + 4:.1f}" '
                     f'y1="{y(edge):.1f}" y2="{y(edge):.1f}"/>'
                 )
+            parts.append(_value_label(cx, y(max(bar.high, bar.value)), bar.value))
         center = left + g * slot + slot / 2
         lines = name.split("\n")
         for k, line in enumerate(lines):

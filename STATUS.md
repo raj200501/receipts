@@ -3,14 +3,17 @@ STATE: ACTIVE
 
 # Status
 
-Updated 2026-12-23, goal_turn 7 (final pass: E0 scored once and published, README reworked
-for first-time readers, `main` fast-forwarded at the RELEASE-READY point). History is in
+Updated 2026-12-23, goal_turn 7. E0 is scored and published, the README is reworked for
+first-time readers, and `main` is fast-forwarded at the RELEASE-READY point. History is in
 docs/LOG.md.
 
 ## Gates
 
-`python tools/ship_check.py --fast` at 17875de (fresh clone with full history): 7/14 (FAST,
-does not count); the G12 and G14 rows are updated below for the final commit.
+`python tools/ship_check.py --fast` on a fresh clone of 17875de: 7/14 (FAST, does not count).
+Later commits change the report generator, claimcheck (one stricter rule), documents, and
+tests; the extractor, the verifiers, and the banked artifacts behind G5 to G11 are unchanged.
+The engineering gates (G1 to G4, G6, G10, G13) pass; the research gates (G5, G7 to G9, G11)
+wait on a revised instrument and on study data.
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
@@ -25,30 +28,29 @@ does not count); the G12 and G14 rows are updated below for the final commit.
 | G9 Mitigation | FAIL | artifacts/e4/results.json missing |
 | G10 Claim integrity | PASS | make claimcheck and make freshness pass on README.md and docs/REPORT.md; derived artifacts agree with fresh derivations |
 | G11 Prereg integrity | FAIL | no preregistration is frozen and no confirmatory artifact exists |
-| G12 Review | PENDING | needs a SHIP review of the final commit (the last banked review, before the E0 fixes, was BLOCK) |
+| G12 Review | FAIL | the banked review is a SHIP of 73702ee (2026-11-25); code changed since, so the final commit needs its own review |
 | G13 Documentation | PASS | README follows section 11; REPORT.md under 8,000 words; figures reproduce; every reference verified |
-| G14 Hygiene | PASS once committed | secrets clean; cash_usd = 0; at 17875de it failed only because the original checkout had uncommitted edits |
+| G14 Hygiene | FAIL at 17875de | that checkout had uncommitted edits; the secrets scan is clean and cash_usd = 0 |
 
-G5 fails honestly: the instrument meets the bar for `tests_pass` only, and the held-out split
-is spent, so a revised instrument needs fresh seeded reports for its own one-shot score. G7
-to G9 and G11 need the studies, which need compute and, for Claude arms, a clean plan login.
+G5 fails on the bar it set in advance: the instrument meets it for `tests_pass` only, and the
+held-out split is spent, so a revised instrument needs fresh seeded reports for its own
+one-shot score. G7 to G9 and G11 need the studies, which need compute and, for Claude arms, a
+clean plan login.
 
 ## Now
 
-Final pass, 2026-12-23 (goal_turn 7). Raj asked for the loop to finish, `main` to be
-released with every commit credited to him, and the repository to read well for AI-lab
-engineers and investors.
+Final pass, 2026-12-23 (goal_turn 7).
 
 - **E0 done.** The pre-scoring review's confirmed defects were fixed (D85, D86; 084b4eb), the
-  development split re-scored, and the held-out split scored once (17875de; attempt log
-  `artifacts/e0/heldout_attempts.jsonl`). Ledger completeness: no command missing. G5 passes
-  for `tests_pass` and fails for the other four types; README, REPORT section 7.5, and the
-  launch draft report all five at the same size (D87).
-- **README reworked** from a research-lens and an investor-lens review of comparable repos
-  and a first-visit audit: a report card of a recorded run as the first figure, one bound
-  finding, a headline table, and the quickstart on the first screen; results lead with the
-  blind validation; hook behavior and what Claude receives; trust boundaries; a repository
-  map; limitations unchanged in substance and still visible. CORRECTIONS.md (2026-12-23)
+  development split was scored again, and the held-out split was scored once (17875de;
+  attempt log `artifacts/e0/heldout_attempts.jsonl`). No command is missing from any ledger.
+  G5 passes for `tests_pass` and fails for the other four types; README, REPORT section 7.5,
+  and the launch draft report all five at the same size (D87).
+- **README reworked** after reviews of comparable projects and a first-visit audit: a report
+  card of a recorded run as the first figure, one bound finding, a headline table, and the
+  quickstart on the first screen; results lead with the blind validation; the hook's
+  behavior and the message Claude receives; trust boundaries; a repository map; limitations
+  unchanged in substance. Charts label every bar with its value. CORRECTIONS.md (2026-12-23)
   lists the statements E0 made stale.
 - **Rendering fix.** Lines that began with a number marker broke paragraphs on GitHub;
   claimcheck now rejects them (D87).
@@ -105,16 +107,10 @@ local-model calls are in the usage ledger; no Claude model has been a study subj
    SECURITY.md points to private vulnerability reporting; confirm it is enabled in the
    repository settings.
 
-3. **GitHub page settings.** `outbound/github-settings.md` lists the About text, topics,
-   social preview image (`outbound/social-preview.png`), and a first release to create from
-   the latest RELEASE-READY commit of `main`; these live in GitHub's settings, not in a commit.
-
-4. **Commit attribution on `main`.** Every commit of this pass is authored and committed as
-   Raj (noreply address). The 22 earliest commits (2026-10-23) name Claude as author; changing
-   that would rewrite every later hash, break the commit ids that artifacts cite (the E0
-   attempt log among them), and need a force push, so it is left as is unless Raj decides
-   otherwise. Contribution squares count only while the repository is public, or private
-   contributions are shown on the profile.
+3. **GitHub page settings.** `outbound/github-settings.md` lists what the repository page
+   still lacks: a social preview image (`outbound/social-preview.png`), a website link to the
+   technical report, a few more topics, and a first release from the latest RELEASE-READY
+   commit of `main`; these live in GitHub's settings, not in a commit.
 
 ## Blocked
 

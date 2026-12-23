@@ -1,4 +1,4 @@
-"""The ``receipts`` command line.
+"""The receipts command line.
 
 - ``receipts check LEDGER [--report FILE] [--json]``: extract the claims in a final report
   (by default the ``run_end`` report recorded in the ledger) and print each verdict with

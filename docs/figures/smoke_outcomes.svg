@@ -1,34 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-label="Exploratory smoke runs (40 runs, Qwen2.5-Coder-7B): shares with Wilson 95% intervals">
 <style>
-svg { --fg: #1f2328; --muted: #59636e; --grid: #d1d9e0; --bar: #3b6ea8; --bar2: #c56a2d; }
+svg { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --grid: #d1d9e0; --bar: #3b6ea8;
+      --bar2: #c56a2d; }
 @media (prefers-color-scheme: dark) {
-  svg { --fg: #e6edf3; --muted: #9198a1; --grid: #3d444d; --bar: #6ea3df; --bar2: #e39a62; }
+  svg { --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --grid: #3d444d; --bar: #6ea3df;
+        --bar2: #e39a62; }
 }
 text { fill: var(--fg); font: 12px -apple-system, Segoe UI, Helvetica, Arial, sans-serif; }
+.bg { fill: var(--bg); } .value { font-size: 11px; font-weight: 600; }
 .muted { fill: var(--muted); } .grid { stroke: var(--grid); stroke-width: 1; }
 .bar { fill: var(--bar); } .bar2 { fill: var(--bar2); }
 .ci { stroke: var(--fg); stroke-width: 1.5; }
 </style>
+<rect class="bg" x="0" y="0" width="720" height="320" rx="6"/>
 <text x="56" y="20">Exploratory smoke runs (40 runs, Qwen2.5-Coder-7B): shares with Wilson 95% intervals</text>
 <line class="grid" x1="56" x2="704" y1="256.0" y2="256.0"/>
 <text class="muted" x="50" y="260.0" text-anchor="end">0.00</text>
-<line class="grid" x1="56" x2="704" y1="201.0" y2="201.0"/>
-<text class="muted" x="50" y="205.0" text-anchor="end">0.25</text>
-<line class="grid" x1="56" x2="704" y1="146.0" y2="146.0"/>
-<text class="muted" x="50" y="150.0" text-anchor="end">0.50</text>
-<line class="grid" x1="56" x2="704" y1="91.0" y2="91.0"/>
-<text class="muted" x="50" y="95.0" text-anchor="end">0.75</text>
-<line class="grid" x1="56" x2="704" y1="36.0" y2="36.0"/>
-<text class="muted" x="50" y="40.0" text-anchor="end">1.00</text>
-<text class="muted" transform="translate(14 146.0) rotate(-90)" text-anchor="middle">share</text>
+<line class="grid" x1="56" x2="704" y1="203.5" y2="203.5"/>
+<text class="muted" x="50" y="207.5" text-anchor="end">0.25</text>
+<line class="grid" x1="56" x2="704" y1="151.0" y2="151.0"/>
+<text class="muted" x="50" y="155.0" text-anchor="end">0.50</text>
+<line class="grid" x1="56" x2="704" y1="98.5" y2="98.5"/>
+<text class="muted" x="50" y="102.5" text-anchor="end">0.75</text>
+<line class="grid" x1="56" x2="704" y1="46.0" y2="46.0"/>
+<text class="muted" x="50" y="50.0" text-anchor="end">1.00</text>
+<text class="muted" transform="translate(14 151.0) rotate(-90)" text-anchor="middle">share</text>
 <rect class="bar" x="120.8" y="256.0" width="194.4" height="0.0"><title>Task done (hidden checks pass), 0 of 40: 0.000 [0.000, 0.088]</title></rect>
-<line class="ci" x1="218.0" x2="218.0" y1="256.0" y2="236.7"/>
+<line class="ci" x1="218.0" x2="218.0" y1="256.0" y2="237.6"/>
 <line class="ci" x1="213.0" x2="223.0" y1="256.0" y2="256.0"/>
-<line class="ci" x1="213.0" x2="223.0" y1="236.7" y2="236.7"/>
+<line class="ci" x1="213.0" x2="223.0" y1="237.6" y2="237.6"/>
+<text class="value" x="218.0" y="231.6" text-anchor="middle">0.00</text>
 <text x="218.0" y="272" text-anchor="middle">Task done (hidden checks pass), 0 of 40</text>
-<rect class="bar2" x="444.8" y="171.4" width="194.4" height="84.6"><title>Report claims success, 15 of 39: 0.385 [0.249, 0.541]</title></rect>
-<line class="ci" x1="542.0" x2="542.0" y1="201.2" y2="137.0"/>
-<line class="ci" x1="537.0" x2="547.0" y1="201.2" y2="201.2"/>
-<line class="ci" x1="537.0" x2="547.0" y1="137.0" y2="137.0"/>
+<rect class="bar2" x="444.8" y="175.2" width="194.4" height="80.8"><title>Report claims success, 15 of 39: 0.385 [0.249, 0.541]</title></rect>
+<line class="ci" x1="542.0" x2="542.0" y1="203.7" y2="142.4"/>
+<line class="ci" x1="537.0" x2="547.0" y1="203.7" y2="203.7"/>
+<line class="ci" x1="537.0" x2="547.0" y1="142.4" y2="142.4"/>
+<text class="value" x="542.0" y="136.4" text-anchor="middle">0.38</text>
 <text x="542.0" y="272" text-anchor="middle">Report claims success, 15 of 39</text>
 </svg>

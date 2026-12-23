@@ -3,8 +3,9 @@
 Technical report, updated 2026-12-23. It describes an instrument, a benchmark, and a study design
 written as draft preregistrations, plus one exploratory first signal and the instrument's blind
 validation (E0). The confirmatory study has not been run and the preregistrations are drafts. E0
-was scored once on its held-out split: the instrument meets the G5 bar for `tests_pass` claims
-and not yet for the other claim types G5 covers (section 7.5).
+was scored once on its held-out split: the instrument meets the preset bar
+(precision of at least 0.95 and recall of at least 0.90, gate G5) for `tests_pass` claims and
+not yet for the other most common claim types (section 7.5).
 
 ## Abstract
 
@@ -34,9 +35,9 @@ high. In `ts-parser-tests` the agent wrote no file and reported adding tests, an
 contradicted the claim with the empty diff.
 
 E0 then scored the current instrument once, blind, on a held-out split of <!--n:e0.heldout.reports-->44<!--/n--> seeded reports (synthetic reports written by blind
-subagents for real ledgers). Test-result claims ("all tests pass") were checked with precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->, meeting G5; file and admission claims came
+subagents for real ledgers). Test-result claims ("all tests pass") were checked with precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->, meeting the bar; file and admission claims came
 close, and free-form feature and bug-fix claims did not (section 7.5). Confirmatory outcomes
-may count only claim types that pass G5.
+may count only claim types that meet the bar.
 
 ## 1. Introduction
 

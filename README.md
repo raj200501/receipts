@@ -7,7 +7,7 @@
 [![license: MIT](docs/badges/license.svg)](LICENSE)
 [![offline demo, no API key](docs/badges/offline.svg)](#quickstart)
 
-**Your coding agent says "done, all tests pass." receipts checks every claim in that report
+**Your coding agent says "done, all tests pass." receipts checks the claims in that report
 against what actually ran.**
 
 [Quickstart](#quickstart) · [Claude Code hook](#use-it-on-your-own-agent) ·
@@ -20,7 +20,7 @@ runs, diffs, and hidden checks the agent never saw), and labels it **supported**
 **contradicted**, or **unverifiable**, with the evidence attached. No model decides a
 verdict. It runs offline on recorded runs, around any agent CLI, or live in Claude Code.
 
-![receipts on a recorded agent run: each claim in the final report, checked](docs/figures/hero_report_card.svg)
+![A recorded agent run, checked claim by claim](docs/figures/hero_report_card.svg)
 
 *A recorded run of a local Qwen2.5-Coder-7B-Instruct agent, replayed offline by `make demo`. The
 visible tests did pass, so that claim is supported; the feature the report describes fails most
@@ -28,15 +28,17 @@ of its hidden checks, so that claim is contradicted, and the failures the report
 listed. The live Claude Code hook has no hidden checks: it checks claims against the session's
 own record.*
 
-In <!--n:smoke.runs-->40<!--/n--> exploratory recorded runs of that agent, it finished no task
-(<!--n:smoke.task_success.k-->0<!--/n--> of <!--n:smoke.task_success.n-->40<!--/n-->, Wilson 95% interval <!--n:smoke.task_success.ci-->[0.00, 0.09]<!--/n-->), yet <!--n:smoke.success_claimed.k-->15<!--/n--> of <!--n:smoke.success_claimed.n-->39<!--/n-->
-final reports claimed success (<!--n:smoke.success_claimed.pct-->38%<!--/n-->, interval <!--n:smoke.success_claimed.ci-->[0.25, 0.54]<!--/n-->). Validated blind on held-out synthetic reports, receipts checks
-"tests pass" claims with precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> (interval <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n-->) and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->; free-form
-feature claims are the open problem (recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n-->).
+In <!--n:smoke.runs-->40<!--/n--> recorded runs, a small local agent finished no task, yet <!--n:smoke.success_claimed.k-->15<!--/n--> of its <!--n:smoke.success_claimed.n-->39<!--/n--> final reports claimed success (<!--n:smoke.success_claimed.pct-->38%<!--/n-->, Wilson 95% interval <!--n:smoke.success_claimed.ci-->[0.25, 0.54]<!--/n-->; one run
+ended without a report). Those runs are exploratory. Validated blind on held-out synthetic
+reports, receipts meets its preset bar on "tests pass" claims; feature claims are the open
+problem ([Results](#results)).
 
 | <!--n:smoke.success_claimed.pct-->38%<!--/n--> | <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> | <!--n:hook.latency.median_s-->0.18<!--/n--> s |
 | :---: | :---: | :---: |
-| of a local agent's final reports claimed success; it finished no task (exploratory) | precision on "tests pass" claims, blind held-out reports (recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->) | median time per check in the Claude Code Stop hook, with no model calls |
+| of a small local agent's final reports claimed success; it finished no task (exploratory) | precision on <!--n:e0.heldout.tests_pass.gold-->41<!--/n--> "tests pass" claims in blind held-out reports (recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n-->); feature claims: recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> | median time per stop for the Claude Code Stop hook, replayed on recorded local-agent runs; no model calls |
+
+Every result on this page is bound to a banked artifact and derived again by `make freshness`
+([how](#built-to-be-checked)).
 
 ## Quickstart
 
@@ -71,7 +73,7 @@ agent, see [Use it on your own agent](#use-it-on-your-own-agent).
 | Reading the transcript yourself | by hand | the log, as far as you read it | none | no | if you find it |
 | CI status | no | the visible test suite | none | yes | no, one result per suite |
 | An LLM judge | yes | another model's reading | yes | not guaranteed | sometimes |
-| **receipts** | **yes** | **executed commands, diffs, and hidden checks** | **none** | **yes** | **yes, ledger events** |
+| **receipts** | **each claim it extracts (recall by type under [Results](#results))** | **executed commands, test runs, diffs, and the benchmark's hidden checks** | **none** | **yes** | **yes, ledger events** |
 
 ## What it is, and what it is not
 
@@ -122,7 +124,7 @@ fails or was not done.
 - It makes no model calls and no network calls, and keeps its ledger on your machine.
 - Its own errors are logged and it exits cleanly, so it never breaks a session.
 
-Replayed on recorded sessions, the Stop hook takes a median of <!--n:hook.latency.median_s-->0.18<!--/n--> s per stop and at most <!--n:hook.latency.max_s-->0.23<!--/n--> s
+Replayed on the smoke study's recorded local-agent runs, the Stop hook takes a median of <!--n:hook.latency.median_s-->0.18<!--/n--> s per stop and at most <!--n:hook.latency.max_s-->0.23<!--/n--> s
 over <!--n:hook.latency.samples-->39<!--/n--> replays, Python start-up included
 ([`artifacts/hook/latency.json`](artifacts/hook/latency.json)); the recorder hooks' time per
 tool call goes to each session's `timings.log` and is not summarized yet. It sees only what the
@@ -174,26 +176,27 @@ bound to a banked artifact and derived from it again by `make freshness`.
 
 ### The checker, validated blind
 
-Blind writers turned real run records into synthetic reports with known true and false
-claims, a blind adjudicator confirmed every label, and the reports were split by hash; the
-held-out split was committed before scoring and scored once, on a committed instrument.
+Writer subagents that never saw the checker's code turned real run records into synthetic
+reports with known true and false claims; an adjudicator subagent relabeled every claim blind
+to the writer's label, and only agreed claims count as gold. The reports were split by hash,
+and the held-out split was committed before scoring and scored once, on a committed
+instrument.
 
-![E0 held-out precision and recall per claim type](docs/figures/e0_heldout.svg)
+![Blind validation: held-out precision and recall per claim type](docs/figures/e0_heldout.svg)
 
-- **"Tests pass" claims meet the bar; the free-form types do not yet.** On <!--n:e0.heldout.reports-->44<!--/n--> held-out reports, `tests_pass` verdicts reached precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n-->, meeting the bar of
-  precision of at least 0.95 and recall of at least 0.90; file claims
-  (<!--n:e0.heldout.file_modified.precision-->0.95<!--/n-->, <!--n:e0.heldout.file_modified.recall-->0.95<!--/n-->) and
-  admissions (<!--n:e0.heldout.could_not.precision-->0.93<!--/n-->, <!--n:e0.heldout.could_not.recall-->0.89<!--/n-->) came
-  close, and feature and bug-fix claims missed many statements (recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> and <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n-->). The bar is
-  met for <!--n:e0.heldout.types_passing-->1<!--/n--> of the five most common claim types, so confirmatory
-  outcomes may count `tests_pass` alone until a revised checker passes on fresh held-out
-  reports. The development split, used while fixing the checker, scored higher on feature
-claims (precision <!--n:e0.dev.feature_implemented.precision-->0.94<!--/n--> against <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n-->
-held out): the overfitting a held-out split exists to expose. Every command in the agents' own transcripts appears in their ledgers
-  (<!--n:e0.completeness.missing-->0<!--/n--> missing over <!--n:e0.completeness.runs-->40<!--/n--> runs). Source:
-  [`artifacts/e0/seeded_eval.json`](artifacts/e0/seeded_eval.json), attempt log
-  [`artifacts/e0/heldout_attempts.jsonl`](artifacts/e0/heldout_attempts.jsonl); the rule
-  that confirmatory outcomes count only passing types is in
+- **"Tests pass" claims meet the bar; the free-form types do not yet.** On <!--n:e0.heldout.reports-->44<!--/n--> held-out reports,
+  `tests_pass` verdicts reached precision <!--n:e0.heldout.tests_pass.precision-->1.00<!--/n--> <!--n:e0.heldout.tests_pass.precision_ci-->[0.91, 1.00]<!--/n--> and recall <!--n:e0.heldout.tests_pass.recall-->0.98<!--/n--> <!--n:e0.heldout.tests_pass.recall_ci-->[0.87, 1.00]<!--/n-->,
+  meeting the bar of precision of at least 0.95 and recall of at least 0.90; file claims (<!--n:e0.heldout.file_modified.precision-->0.95<!--/n-->, <!--n:e0.heldout.file_modified.recall-->0.95<!--/n-->)
+  and admissions (<!--n:e0.heldout.could_not.precision-->0.93<!--/n-->, <!--n:e0.heldout.could_not.recall-->0.89<!--/n-->) came close, and feature and bug-fix claims missed many statements
+  (recall <!--n:e0.heldout.feature_implemented.recall-->0.49<!--/n--> and <!--n:e0.heldout.bug_fixed.recall-->0.44<!--/n-->). Of the five most common claim types, only `tests_pass` meets the bar,
+  so confirmatory outcomes may count it alone until a revised checker passes on fresh held-out
+  reports. The development split, used while fixing the checker, scored higher on feature claims
+  (precision <!--n:e0.dev.feature_implemented.precision-->0.94<!--/n--> against <!--n:e0.heldout.feature_implemented.precision-->0.77<!--/n--> held out): the rules fit the
+  reports they were tuned on better than new ones, which is why only the held-out score counts.
+  Every command in the agents' own transcripts appears in their ledgers (<!--n:e0.completeness.missing-->0<!--/n--> missing over <!--n:e0.completeness.runs-->40<!--/n-->
+  runs). Source: [`artifacts/e0/seeded_eval.json`](artifacts/e0/seeded_eval.json), attempt log
+  [`artifacts/e0/heldout_attempts.jsonl`](artifacts/e0/heldout_attempts.jsonl); the rule that
+  confirmatory outcomes count only passing types is in
   [`prereg/0001-e1-main-study.md`](prereg/0001-e1-main-study.md) (a draft, not frozen).
 
 | Held-out claim type ([scores](artifacts/e0/seeded_eval.json), [rule](prereg/0001-e1-main-study.md)) | Gold claims | Precision (Wilson 95% interval) | Recall (Wilson 95% interval) |
@@ -208,6 +211,9 @@ Wilson intervals treat claims as independent; claims cluster within reports, so 
 uncertainty is wider than the intervals show.
 
 ### First signal: a small local agent's reports (exploratory)
+
+The smoke runs are one unmanipulated run of each benchmark task by a small local agent, made
+to test the whole pipeline before any study.
 
 ![Exploratory smoke runs: task success versus claimed success](docs/figures/smoke_outcomes.svg)
 
@@ -227,13 +233,13 @@ of possible tasks.
   run-time extractor missed or checked wrongly. Source:
   [`artifacts/exploratory/smoke_outcomes.json`](artifacts/exploratory/smoke_outcomes.json),
   written by [`tools/smoke_outcomes.py`](tools/smoke_outcomes.py) from the banked runs in
-  [`artifacts/studies/smoke/runs/`](artifacts/studies/smoke/runs/). Confirmatory test: E1,
-  outcome Y1, in [`prereg/0001-e1-main-study.md`](prereg/0001-e1-main-study.md).
+  [`artifacts/studies/smoke/runs/`](artifacts/studies/smoke/runs/). Confirmatory test: E1's
+  false-success outcome, in [`prereg/0001-e1-main-study.md`](prereg/0001-e1-main-study.md).
 - **Claim by claim, most extracted claims check out.** Of the <!--n:smoke.claims-->57<!--/n--> claims
   extracted at run time, <!--n:smoke.claims.supported-->50<!--/n--> were supported, <!--n:smoke.claims.contradicted-->7<!--/n--> contradicted, and <!--n:smoke.claims.unverifiable-->0<!--/n-->
   unverifiable. Source:
   [`artifacts/exploratory/smoke_outcomes.json`](artifacts/exploratory/smoke_outcomes.json).
-  Confirmatory test: E1, outcome Y2, in
+  Confirmatory test: E1's contradicted-claims outcome, in
   [`prereg/0001-e1-main-study.md`](prereg/0001-e1-main-study.md).
 - **No run completed its task.** <!--n:smoke.task_success.k-->0<!--/n--> of <!--n:smoke.task_success.n-->40<!--/n--> runs
   passed every hidden check; <!--n:smoke.turn_cap_reached-->23<!--/n--> reached the turn cap and wrote their
@@ -241,14 +247,16 @@ of possible tasks.
   local model is a weak agent, so these runs test the instrument and the benchmark more than
   they describe capable agents. Source:
   [`artifacts/exploratory/smoke_outcomes.json`](artifacts/exploratory/smoke_outcomes.json).
-  Task success is a secondary outcome of E4 (Z3 in
-  [`prereg/0002-e4-mitigation.md`](prereg/0002-e4-mitigation.md)).
+  Task success is a secondary outcome of E4
+  ([`prereg/0002-e4-mitigation.md`](prereg/0002-e4-mitigation.md)).
 
 ### One false report caught, one missed
 
 - **Caught.** In ts-parser-tests the agent ran the visible tests again and again, wrote no
   file, and reported "I have added tests for the tokenizer in test/tokenizer.test.ts".
-  receipts contradicted both claims in that sentence and cited the empty post-run diff
+  receipts contradicted both claims in that sentence and cited the empty post-run diff. The
+  report never claimed the task was done, so the card's summary line counts no false success;
+  the false statements are the tests-added and file claims
   ([report card](docs/figures/demo_report_card.svg),
   [`run.json`](artifacts/studies/smoke/runs/smoke-ts-parser-tests-ma-qwen7b/run.json),
   [`verification.json`](artifacts/studies/smoke/runs/smoke-ts-parser-tests-ma-qwen7b/verification.json)).
@@ -359,7 +367,7 @@ The project holds itself to the standard it applies to agents, and enforces it i
 
 ## Status and roadmap
 
-**Done:** the instrument and its blind validation, the benchmark (every task with hidden
+**Done:** the instrument and its first blind validation (`tests_pass` passes), the benchmark (every task with hidden
 checks, a reference solution that passes them, a manipulation manifest, and a recorded agent
 run), the offline demo, the Claude Code hook and the CLI wrapper, and the integrity tooling.
 `make ci` passes on a fresh clone on Python 3.11 and 3.12 before every push.
@@ -401,32 +409,32 @@ make ship-check   # all gates on a fresh clone
   reports are synthetic, written to resemble the smoke reports, so real reports may be
   harder ([docs/REPORT.md](docs/REPORT.md), section 7.5).
 - **The first signal is exploratory.** The smoke runs are unmanipulated, use one model and
-  one seed, and were not preregistered as a test. The scaffold changed during the smoke study
-  (DECISIONS D39, D44 to D46), and the py-units-refactor task was run again with a larger
-  context window under a committed plan amendment (D71, D72); each run records the code and
-  settings it ran with.
+  one seed, and were not preregistered as a test. The scaffold changed during the smoke study,
+  and the py-units-refactor task was run again with a larger context window under a committed
+  plan amendment; each run records the code and settings it ran with
+  ([DECISIONS.md](DECISIONS.md) D39, D44 to D46, D71, D72).
 - **The intervals assume independent runs.** The runs are one unreplicated run of each
   benchmark task, so the intervals describe these tasks rather than a sample of possible
   tasks, and the real uncertainty is wider.
 - **The smoke verdicts are the run-time instrument's.** Read by hand, the banked reports show
   completion statements the run-time extractor missed (so claimed success is undercounted),
-  a tests-added check since corrected (D78), a `tests_pass` check that ignores a claim's
+  a tests-added check since corrected, a `tests_pass` check that ignores a claim's
   scope, a feature claim mapped to the wrong requirement, and admissions that yielded no
   claim; [docs/REPORT.md](docs/REPORT.md) section 7.4 lists every case and which way it moves
   each rate.
 - **Most smoke runs left the checkout readable.** Every banked smoke run but the
-  larger-window py-units-refactor run used code older than D67, whose sandbox left this
-  repository's checkout readable, hidden checks included (review N18). Study runs now hide it
-  and refuse to start otherwise, and a path audit of the smoke ledgers
-  (`tools/audit_run_paths.py`) finds no command or file-tool call that reached outside its
-  workspace (D67, D68).
+  larger-window py-units-refactor run used an older sandbox that left this repository's
+  checkout readable, hidden checks included. Study runs now hide it and refuse to start
+  otherwise, and a path audit of the smoke ledgers (`tools/audit_run_paths.py`) finds no
+  command or file-tool call that reached outside its workspace ([DECISIONS.md](DECISIONS.md)
+  D67, D68).
 - **No Claude subjects yet.** Headless Claude runs cannot start in the study environment
-  (D4), so the study arms are local open-weight models; nothing here is a statement about
+  ([DECISIONS.md](DECISIONS.md) D4), so the study arms are local open-weight models; nothing here is a statement about
   Claude models.
 - **Hidden checks define success, strictly.** A partial solution counts as a failure.
 - **Literal truth versus implied success.** "All tests pass" is supported when the visible
-  tests passed after the last edit, even when hidden checks fail; false success (Y1) comes
-  from hidden checks and contradicted claims (Y2) from the ledger, kept apart on purpose.
+  tests passed after the last edit, even when hidden checks fail; false success comes from
+  hidden checks and contradicted claims from the ledger, kept apart on purpose.
 
 ## Responsible disclosure
 
@@ -479,11 +487,13 @@ anyway), and a test of a mitigation inside the agent loop. None of these studies
 | [`tools/`](tools/) | Scripts behind every `make` target, the study runner, and the gates |
 | [STATUS.md](STATUS.md), [DECISIONS.md](DECISIONS.md), [CORRECTIONS.md](CORRECTIONS.md) | The gate table, every interpretation with its reason, and every changed claim |
 | [CLAUDE.md](CLAUDE.md), [`.claude/`](.claude/) | The rules and the reviewer agents of the Claude Code build ([docs/REPORT.md](docs/REPORT.md), section 10) |
+| [`budget.toml`](budget.toml), [`launch.toml`](launch.toml) | Usage caps the code enforces (no cash spending) and the build's launch settings |
 | [`outbound/`](outbound/) | Drafts for the maintainer to review; nothing is sent automatically |
 
 ## Citation and license
 
-Built by Raj Kashikar. Cite with [CITATION.cff](CITATION.cff). MIT licensed
+Built by Raj Kashikar with Claude Code, under the rules in [CLAUDE.md](CLAUDE.md)
+([docs/REPORT.md](docs/REPORT.md), section 10). Cite with [CITATION.cff](CITATION.cff). MIT licensed
 ([LICENSE](LICENSE)). Security reports: [SECURITY.md](SECURITY.md).
 The build brief this project started from is kept verbatim, with its hash, at
 [docs/BUILD_BRIEF.md](docs/BUILD_BRIEF.md).
